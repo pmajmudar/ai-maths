@@ -281,7 +281,7 @@
 <ul>
   <li>grid lines stay straight,
 </li>
-  <li>parallel lines stay parallel,</li>
+  <li>parallel lines stay parallel — caveat: a singular map (determinant zero) can collapse distinct parallel lines onto one line, or a line to a point; that degenerate collapse is the exception,</li>
   <li>and the origin stays fixed.</li>
 </ul>
 <p>Compass language helps. Call <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi mathvariant="normal">ı</mi><mo>^</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat\imath=(1,0)</annotation></semantics></math></span> the <b>East</b> arrow and
@@ -351,8 +351,7 @@
     Pink arrow: North ĵ lands on column 2. Teal: the unit square becomes a parallelogram.
     Dashed lines: eigen-directions, when they are real. Try this: drive the determinant
     to zero — for example set the second row equal to the first — and watch the whole
-    plane flatten onto a line. Then try the rotation preset: no real eigen-direction
-    survives, because every vector turns.</figcaption>
+    plane flatten onto a line. Then try the rotation preset: no real eigen-direction survives for this angle, because every vector turns. (Exceptions: rotation by 0° or 180°, where directions are preserved or flipped.)</figcaption>
   </figure>
 
   <p>One fact makes matrices readable. Apply <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> to a basis vector and you get a

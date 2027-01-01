@@ -203,7 +203,7 @@
   <nav class="chapnav">
     <a href="chapter-04.html">← Previous: Gradients, Jacobians, Hessians</a>
     <a href="index.html">Contents</a>
-    <a href="index.html">Contents →</a>
+    <a href="index.html">Back to contents →</a>
   </nav>
   <div class="toc">
     <a href="#hook">1 · The training run that spikes</a><br>
@@ -257,7 +257,7 @@
   <div class="tag">2 · The model surface</div>
   <h2>The quadratic model</h2>
   <p>Near any point, a smooth loss looks like its Taylor expansion (Chapter 4):
-  constant, plus linear, plus quadratic. Dropping the constant and keeping the
+  constant, plus linear, plus quadratic. Sections 2–4 study the resulting quadratic as an exact laboratory surface, where statements are proved exactly; Section 5 returns to real losses, where it is only a local Taylor approximation near a point — exact for quadratics, approximate for real losses. Dropping the constant and keeping the
   linear and quadratic terms gives the <b>quadratic model</b>:</p>
   <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>x</mi><mi mathvariant="normal">⊤</mi></msup><mi>H</mi><mi>x</mi><mo>−</mo><msup><mi>b</mi><mi mathvariant="normal">⊤</mi></msup><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(x)=\tfrac12 x^\top Hx-b^\top x+c</annotation></semantics></math></span></div>
   <p>Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">x\in\mathbb{R}^d</annotation></semantics></math></span> is the parameter vector, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> is a symmetric
@@ -713,7 +713,7 @@
     <tr><td>Why</td><td>Conditioning repair is real</td>
     <td>Debated: noise as implicit regulariser, flatter minima, decay distortion</td></tr>
   </table>
-  <p>An empirical, task-dependent tradeoff. Not a theorem. The <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span> term is not
+  <p>An empirical, task-dependent tradeoff. Not a theorem, and Adam is not universally superior: well-tuned SGD with momentum still wins on some vision benchmarks and can generalise differently. The <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span> term is not
   purely numerical either: when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mover accent="true"><mi>v</mi><mo>^</mo></mover></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\hat v}</annotation></semantics></math></span> is comparable to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span>, steps shrink, so
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span> acts as a floor on adaptivity — occasionally worth tuning for
   half-precision training.</p>
@@ -1100,7 +1100,7 @@
   <nav class="chapnav">
     <a href="chapter-04.html">← Previous: Gradients, Jacobians, Hessians</a>
     <a href="index.html">Contents</a>
-    <a href="index.html">Contents →</a>
+    <a href="index.html">Back to contents →</a>
   </nav>
 </section>
 
