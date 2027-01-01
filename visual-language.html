@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual language · Essential Maths for AI</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b24; --panel2:#1c2330; --ink:#e8ecf3; --muted:#a7b3c4;
+    --line:#2a3345; --radius:16px;
+    --data:#8ab4ff; --param:#ffb454; --act:#6ee7c8; --grad:#ff8ab0;
+    --loss:#ff6b6b; --truth:#a3e635; --pred:#c4b5fd; --noise:#9aa7ba;
+    --prob:#2dd4bf; --train:#4ade80; --frozen:#64748b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1d2a44 0,var(--bg) 55%);
+       color:var(--ink);font:17px/1.7 Georgia,'Times New Roman',serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+  header{padding:52px 0 8px}
+  .kicker{font:600 12px/1.4 system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--param)}
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:14px 0 10px;font-weight:600}
+  h2{font-size:clamp(24px,4vw,32px);margin:0 0 10px;font-weight:600}
+  h3{font:600 15px system-ui;margin:22px 0 8px}
+  .sub{color:var(--muted);font-size:19px;max-width:44em}
+  section{background:linear-gradient(180deg,var(--panel),var(--panel2));
+          border:1px solid var(--line);border-radius:var(--radius);
+          padding:28px;margin:26px 0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .tag{font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--act)}
+  ul,ol{margin:8px 0;padding-left:24px} li{margin:7px 0}
+  li::marker{color:var(--param)}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font:14.5px/1.5 system-ui}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:rgba(255,255,255,.05)}
+  figure{width:min(1080px,94vw);margin:26px 0 26px 50%;transform:translateX(-50%)}
+  figure svg{width:100%;height:auto;display:block;background:#0b0e13;
+             border:1px solid var(--line);border-radius:12px}
+  figcaption{font:14.5px/1.6 system-ui;color:var(--muted);text-align:center;
+             max-width:840px;margin:10px auto 0}
+  figcaption b{color:var(--ink)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+  .sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03)}
+  .sw .chip{height:54px}
+  .sw .meta{padding:12px 14px;font:14px/1.5 system-ui}
+  .sw .meta b{display:block;font-size:15px}
+  .sw code{color:var(--muted);font-size:12.5px}
+  .shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+  .shape{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0b0e13}
+  .shape svg{width:100%;height:auto;display:block}
+  .shape p{font:13.5px/1.55 system-ui;color:var(--muted);margin:10px 0 0}
+  .shape p b{color:var(--ink)}
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.dodont{grid-template-columns:1fr}
+    figure{width:100%;margin:20px 0;transform:none}}
+  .do{border:1px solid var(--train);border-radius:14px;padding:16px}
+  .dont{border:1px solid var(--loss);border-radius:14px;padding:16px}
+  .do h3{color:var(--train);margin-top:0}.dont h3{color:var(--loss);margin-top:0}
+  .note{border-left:3px solid var(--param);padding:6px 0 6px 16px;color:var(--muted)}
+  .note b{color:var(--ink)}
+  button{font:600 14px system-ui;background:var(--param);color:#1a1206;border:0;
+         padding:10px 16px;border-radius:10px;cursor:pointer;margin-right:8px}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  input[type=range]{width:100%;accent-color:var(--param)}
+  .controls{font:500 14px system-ui;color:var(--muted);display:grid;gap:12px;max-width:560px}
+  .controls output{color:var(--ink);font-weight:700}
+  footer{color:var(--muted);font:14px system-ui;text-align:center;padding:24px 0}
+  nav.chapnav{display:flex;justify-content:space-between;gap:12px;margin:28px 0;font:14px system-ui}
+  nav.chapnav a{color:var(--data);text-decoration:none;border:1px solid var(--line);
+    border-radius:10px;padding:8px 14px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<style>
+  /* Mobile layout */
+  @media (max-width:700px){
+    body{font-size:16.5px;line-height:1.65}
+    main{padding:20px 16px 48px !important}
+    h1{font-size:32px !important;line-height:1.15}
+    h2{font-size:24px !important;margin-top:36px}
+    figure{width:calc(100vw - 16px);margin:22px 0 22px 50%;transform:translateX(-50%)}
+    figcaption{font-size:14px;text-align:left;padding:0 4px}
+    .grid{grid-template-columns:1fr !important;gap:14px}
+    .controls{gap:10px}
+    .controls label{display:block}
+    input[type=range]{width:100%;height:36px;accent-color:var(--accent2,#6ab0f5)}
+    button{min-height:44px;padding:10px 16px;font-size:15px}
+    .def,.proof,.q,.cheat,.toc{padding:16px !important}
+    table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+    .eq{overflow-x:auto;padding:6px 2px}
+    nav.chapnav{flex-wrap:wrap}
+    nav.chapnav a{flex:1 1 auto;text-align:center}
+    figure svg text{font-size:19px}
+  }
+</style>
+
+<style>
+  /* Mobile layout v2 */
+  html,body{overflow-x:hidden}
+  @media (max-width:700px){
+    figure{width:100%;margin:22px 0;transform:none}
+    figcaption{max-width:100%}
+    .controls{grid-template-columns:1fr !important}
+    .controls label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+    .controls input[type=range]{flex:1 1 100%;order:3}
+    .eq{font-size:.92em;text-align:left}
+    .eq math{max-width:100%}
+    section{padding:20px 16px !important}
+  }
+</style>
+
+<style>
+  /* Mobile layout v3 */
+  @media (max-width:700px){
+    figure svg text{font-size:16px}
+    .def figure,.proof figure{width:calc(100% + 24px);margin-left:-12px}
+    .eq{font-size:.84em}
+    .def,.proof{padding:16px 14px !important}
+  }
+</style>
+
+<style>
+  figcaption{font-size:15.5px;line-height:1.55}
+  @media (max-width:700px){figcaption{font-size:15px}}
+</style>
+
+<style>
+  /* Stretch MathML matrix fences to enclose the matrix */
+  math mo[fence="true"]{display:inline-block;transform:scaleY(2.3);transform-origin:center}
+</style>
+
+<style>
+  table.aligned-eq{border-collapse:collapse;margin:0 auto}
+  table.aligned-eq td{padding:3px 4px;vertical-align:middle}
+  table.aligned-eq td.al-l{text-align:right}
+  table.aligned-eq td.al-r{text-align:center}
+  table.aligned-eq td.al-rhs{text-align:left}
+  .eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;justify-items:center}
+  @media (max-width:700px){.eq-grid{gap:14px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Essential Maths for AI</div>
+  <h1>The visual language</h1>
+  <p class="sub">One colour, one meaning, everywhere. A reader who learns this page can
+  read any figure in the book at a glance: blue is data, amber is parameters, pink flows
+  backwards. Shape, label and line style repeat what colour says, so no figure depends
+  on colour alone.</p>
+</header>
+<nav class="chapnav"><a href="index.html">Contents</a><a href="chapter-01.html">Chapter 1 →</a></nav>
+
+<section>
+  <div class="tag">1 · Semantic colour</div>
+  <h2>Colour means something</h2>
+  <p>Colour is assigned by role, never by decoration. The same object keeps its colour
+  across every panel, chapter and animation. If a quantity changes role — a prediction
+  becomes the next step's input — the caption says so.</p>
+
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#8ab4ff"></div><div class="meta"><b>Data / inputs</b><code>#8ab4ff</code><br>Examples, tokens, features, queries. Given, not learned.</div></div>
+    <div class="sw"><div class="chip" style="background:#ffb454"></div><div class="meta"><b>Parameters / weights</b><code>#ffb454</code><br>Weights, biases, matrices being learned. The knobs.</div></div>
+    <div class="sw"><div class="chip" style="background:#6ee7c8"></div><div class="meta"><b>Activations / hidden</b><code>#6ee7c8</code><br>Intermediate values inside a model. Computed, transient.</div></div>
+    <div class="sw"><div class="chip" style="background:#ff8ab0"></div><div class="meta"><b>Gradients / adjoints</b><code>#ff8ab0</code><br>Anything flowing backwards. Always pink, always labelled ∇ or with a bar.</div></div>
+    <div class="sw"><div class="chip" style="background:#ff6b6b"></div><div class="meta"><b>Loss / error</b><code>#ff6b6b</code><br>Loss values, residuals, divergence, warnings.</div></div>
+    <div class="sw"><div class="chip" style="background:#a3e635"></div><div class="meta"><b>Target / truth</b><code>#a3e635</code><br>Labels, ground truth, the minimum, the correct answer. Often a star ★.</div></div>
+    <div class="sw"><div class="chip" style="background:#c4b5fd"></div><div class="meta"><b>Prediction</b><code>#c4b5fd</code><br>Model outputs, estimates, fitted curves. Dashed when uncertain.</div></div>
+    <div class="sw"><div class="chip" style="background:#9aa7ba"></div><div class="meta"><b>Noise / randomness</b><code>#9aa7ba</code><br>Noise, samples, randomness. Grey and dashed or dotted, always.</div></div>
+    <div class="sw"><div class="chip" style="background:#2dd4bf"></div><div class="meta"><b>Probability mass</b><code>#2dd4bf</code><br>Distributions, densities, attention weights. Filled area = mass.</div></div>
+    <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#ffb454 50%,#6ee7c8 50%)"></div><div class="meta"><b>Eigen / singular pair</b><code>#ffb454 / #6ee7c8</code><br>First direction amber, second teal, tracked across panels. Never swapped mid-figure.</div></div>
+    <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#2dd4bf 50%,#ff8ab0 50%)"></div><div class="meta"><b>Positive / negative</b><code>#2dd4bf / #ff8ab0</code><br>Diverging pair for signed quantities: curvature, correlation, advantage. Zero is neutral grey.</div></div>
+    <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#4ade80 50%,#64748b 50%)"></div><div class="meta"><b>Trainable / frozen</b><code>#4ade80 / #64748b</code><br>Green updates, slate does not. Architecture diagrams only; labelled in a legend.</div></div>
+  </div>
+
+  <h3>Rules</h3>
+  <ul>
+    <li><b>Never colour alone.</b> Every coloured element also carries a label, a shape,
+    or a line style. A reader with colour-vision deficiency loses nothing essential.</li>
+    <li><b>Red–green is never the only contrast.</b> Loss (red) vs target (green) also
+    differ by marker: error is a gap or bar, truth is a star or solid line.</li>
+    <li><b>Line style carries certainty.</b> Solid = exact or observed. Dashed = prediction,
+    approximation or target contour. Dotted = noise or sampling.</li>
+    <li><b>Fill means mass or area.</b> Filled regions are probability, area scaling, or
+    energy captured. Outlines are boundaries and level sets.</li>
+    <li><b>Backgrounds stay neutral.</b> Panels sit on near-black <code>#0b0e13</code>;
+    grids and axes are slate at low opacity so data colours carry the figure.</li>
+    <li><b>Contrast floor:</b> text and labels meet 4.5:1 against the panel background.
+    Muted text is for captions, never for values a reader must read.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">2 · Shape grammar</div>
+  <h2>Shapes carry type</h2>
+  <p>A reader should know what kind of object something is before reading its label.
+  Scalars are chips, vectors are arrows or bars, matrices are grids, distributions are
+  filled curves. Shapes under blocks state dimensions.</p>
+
+  <div class="shapes">
+    <div class="shape">
+      <svg viewBox="0 0 200 90" role="img" aria-label="Scalar chip">
+        <rect x="55" y="22" width="90" height="46" rx="23" fill="#ffb454"/>
+        <text x="100" y="52" text-anchor="middle" font="700 20px system-ui" fill="#1a1206">η = 0.1</text>
+      </svg>
+      <p><b>Scalar — chip.</b> One number, pill-shaped, value inside. Colour = role.</p>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 200 90" role="img" aria-label="Vector arrow">
+        <defs><marker id="ah1" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8ab4ff"/></marker></defs>
+        <line x1="25" y1="70" x2="150" y2="25" stroke="#8ab4ff" stroke-width="4" marker-end="url(#ah1)"/>
+        <circle cx="25" cy="70" r="4" fill="#e8ecf3"/>
+        <text x="95" y="30" font="700 17px Georgia" fill="#8ab4ff">x</text>
+        <text x="25" y="88" font="12px system-ui" fill="#a7b3c4">origin</text>
+      </svg>
+      <p><b>Vector — arrow.</b> Origin dot, shaft, head. Length is magnitude; label at the shaft.</p>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 200 90" role="img" aria-label="Matrix grid">
+        <g>
+          <rect x="45" y="12" width="30" height="22" fill="#ffb454"/><rect x="77" y="12" width="30" height="22" fill="#ffb454" opacity=".65"/><rect x="109" y="12" width="30" height="22" fill="#ffb454" opacity=".4"/>
+          <rect x="45" y="36" width="30" height="22" fill="#ffb454" opacity=".55"/><rect x="77" y="36" width="30" height="22" fill="#ffb454" opacity=".9"/><rect x="109" y="36" width="30" height="22" fill="#ffb454" opacity=".3"/>
+        </g>
+        <text x="92" y="78" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">W · 2 × 3</text>
+      </svg>
+      <p><b>Matrix — grid.</b> Cells shaded by magnitude, sign by hue. Shape labelled underneath: rows × cols.</p>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 200 90" role="img" aria-label="Tensor block">
+        <polygon points="55,30 135,30 155,15 75,15" fill="#6ee7c8" opacity=".45"/>
+        <polygon points="135,30 155,15 155,60 135,75" fill="#6ee7c8" opacity=".3"/>
+        <rect x="55" y="30" width="80" height="45" fill="#6ee7c8" opacity=".7"/>
+        <text x="100" y="89" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">H · B × T × C</text>
+      </svg>
+      <p><b>Tensor — block.</b> Extruded grid. Every axis named in the shape label, in order.</p>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 200 90" role="img" aria-label="Distribution curve">
+        <path d="M15,78 C60,78 70,18 100,18 C130,18 140,78 185,78 Z" fill="#2dd4bf" opacity=".45"/>
+        <path d="M15,78 C60,78 70,18 100,18 C130,18 140,78 185,78" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+        <line x1="100" y1="18" x2="100" y2="78" stroke="#a3e635" stroke-dasharray="4 4"/>
+        <text x="106" y="30" font="13px system-ui" fill="#a3e635">mean</text>
+      </svg>
+      <p><b>Distribution — filled curve.</b> Area is mass. Mean marked, spread visible. Bars for discrete.</p>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 200 90" role="img" aria-label="Contour ellipses">
+        <g fill="none" stroke="#8ab4ff">
+          <ellipse cx="100" cy="45" rx="80" ry="32" opacity=".35"/>
+          <ellipse cx="100" cy="45" rx="55" ry="22" opacity=".6"/>
+          <ellipse cx="100" cy="45" rx="30" ry="12" opacity=".9"/>
+        </g>
+        <text x="100" y="50" text-anchor="middle" font-size="16" fill="#a3e635">★</text>
+      </svg>
+      <p><b>Contours — level sets.</b> Nested, brighter inward. Minimum is a green star.</p>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 200 90" role="img" aria-label="Computational graph forward and backward">
+        <defs>
+          <marker id="ah2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker>
+          <marker id="ah3" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8ab0"/></marker>
+        </defs>
+        <circle cx="35" cy="38" r="15" fill="#8ab4ff"/><circle cx="100" cy="38" r="15" fill="#6ee7c8"/><circle cx="165" cy="38" r="15" fill="#ff6b6b"/>
+        <line x1="52" y1="32" x2="82" y2="32" stroke="#6ee7c8" stroke-width="3" marker-end="url(#ah2)"/>
+        <line x1="117" y1="32" x2="147" y2="32" stroke="#6ee7c8" stroke-width="3" marker-end="url(#ah2)"/>
+        <line x1="147" y1="52" x2="117" y2="52" stroke="#ff8ab0" stroke-width="3" marker-end="url(#ah3)"/>
+        <line x1="82" y1="52" x2="52" y2="52" stroke="#ff8ab0" stroke-width="3" marker-end="url(#ah3)"/>
+        <text x="100" y="80" text-anchor="middle" font="12px system-ui" fill="#a7b3c4">forward → · ← backward</text>
+      </svg>
+      <p><b>Graph — nodes and edges.</b> Forward teal above, backward pink below. Values on forward edges, adjoints on backward.</p>
+    </div>
+    <div class="shape">
+      <svg viewBox="0 0 200 90" role="img" aria-label="Architecture blocks frozen and trainable">
+        <rect x="18" y="25" width="70" height="40" rx="8" fill="#64748b"/>
+        <text x="53" y="50" text-anchor="middle" font="600 13px system-ui" fill="#e8ecf3">W₀ frozen</text>
+        <rect x="112" y="25" width="70" height="40" rx="8" fill="#4ade80"/>
+        <text x="147" y="50" text-anchor="middle" font="600 13px system-ui" fill="#10240f">BA train</text>
+      </svg>
+      <p><b>Architecture — blocks.</b> Slate frozen, green trainable, shapes inside or under each block.</p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Dot product, matrix grid and gradient in the visual language">
+      <defs>
+        <marker id="mA" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8ab4ff"/></marker>
+        <marker id="mB" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker>
+        <marker id="mG" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8ab0"/></marker>
+      </defs>
+      <!-- dot product -->
+      <text x="40" y="36" font="600 15px system-ui" fill="#e8ecf3">Dot product</text>
+      <line x1="60" y1="230" x2="250" y2="230" stroke="#2a3345"/>
+      <line x1="60" y1="230" x2="60" y2="60" stroke="#2a3345"/>
+      <line x1="60" y1="230" x2="235" y2="120" stroke="#8ab4ff" stroke-width="4" marker-end="url(#mA)"/>
+      <line x1="60" y1="230" x2="215" y2="230" stroke="#ffb454" stroke-width="4" marker-end="url(#mB)"/>
+      <line x1="235" y1="120" x2="215" y2="230" stroke="#6ee7c8" stroke-width="3" stroke-dasharray="5 5"/>
+      <text x="205" y="105" font="700 18px Georgia" fill="#8ab4ff">x (data)</text>
+      <text x="150" y="255" font="700 18px Georgia" fill="#ffb454">w (weights)</text>
+      <text x="228" y="180" font="13px system-ui" fill="#6ee7c8">projection</text>
+      <!-- matrix -->
+      <text x="370" y="36" font="600 15px system-ui" fill="#e8ecf3">Matrix × vector</text>
+      <g>
+        <rect x="380" y="70" width="42" height="34" fill="#ffb454"/><rect x="424" y="70" width="42" height="34" fill="#ffb454" opacity=".6"/><rect x="468" y="70" width="42" height="34" fill="#ffb454" opacity=".35"/>
+        <rect x="380" y="106" width="42" height="34" fill="#ffb454" opacity=".5"/><rect x="424" y="106" width="42" height="34" fill="#ffb454" opacity=".9"/><rect x="468" y="106" width="42" height="34" fill="#ffb454" opacity=".3"/>
+        <rect x="380" y="142" width="42" height="34" fill="#ffb454" opacity=".35"/><rect x="424" y="142" width="42" height="34" fill="#ffb454" opacity=".45"/><rect x="468" y="142" width="42" height="34" fill="#ffb454" opacity=".8"/>
+      </g>
+      <text x="445" y="200" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">W · 3 × 3</text>
+      <text x="535" y="128" font="20px system-ui" fill="#e8ecf3">×</text>
+      <g><rect x="565" y="70" width="34" height="34" fill="#8ab4ff"/><rect x="565" y="106" width="34" height="34" fill="#8ab4ff" opacity=".7"/><rect x="565" y="142" width="34" height="34" fill="#8ab4ff" opacity=".45"/></g>
+      <text x="582" y="200" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">x · 3</text>
+      <text x="620" y="128" font="20px system-ui" fill="#e8ecf3">=</text>
+      <g><rect x="650" y="70" width="34" height="34" fill="#6ee7c8"/><rect x="650" y="106" width="34" height="34" fill="#6ee7c8" opacity=".65"/><rect x="650" y="142" width="34" height="34" fill="#6ee7c8" opacity=".85"/></g>
+      <text x="667" y="200" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">h · 3</text>
+      <!-- gradient -->
+      <text x="740" y="36" font="600 15px system-ui" fill="#e8ecf3">Gradient step</text>
+      <g fill="none" stroke="#8ab4ff">
+        <ellipse cx="810" cy="150" rx="72" ry="86" opacity=".35"/>
+        <ellipse cx="810" cy="150" rx="46" ry="55" opacity=".6"/>
+        <ellipse cx="810" cy="150" rx="22" ry="27" opacity=".9"/>
+      </g>
+      <text x="810" y="157" text-anchor="middle" font-size="18" fill="#a3e635">★</text>
+      <circle cx="862" cy="88" r="6" fill="#c4b5fd"/>
+      <line x1="862" y1="88" x2="828" y2="128" stroke="#ff8ab0" stroke-width="4" marker-end="url(#mG)"/>
+      <text x="838" y="80" font="13px system-ui" fill="#ff8ab0">−∇L</text>
+    </svg>
+    <figcaption><b>The language in one figure.</b> Data blue, weights amber, activations
+    teal, gradients pink, truth a green star. Notice the shapes under every block and
+    the dashed projection: derived, not observed.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="tag">3 · Typography and labelling</div>
+  <h2>Labels do the teaching</h2>
+  <table>
+    <tr><th>Element</th><th>Convention</th></tr>
+    <tr><td>Figure caption</td><td><b>Bold lead-in naming the idea.</b> Then what to notice. Then a try-this instruction for interactives. Three sentences maximum.</td></tr>
+    <tr><td>Notation</td><td>Scalars italic lowercase (<i>η</i>), vectors bold lowercase (<b>x</b>), matrices capital (<i>W</i>), tensors capital with named axes. Same symbol, same meaning, every chapter.</td></tr>
+    <tr><td>Shapes</td><td>Under every block and grid: <code>4096 × 8</code>, <code>B × T × C</code>. Order matches the operation.</td></tr>
+    <tr><td>Axes</td><td>Named with units where units exist. Tick values readable at figure size; no axis without a label.</td></tr>
+    <tr><td>Readouts</td><td>Live values in a fixed place, tabular numbers, units attached. Readout names match slider names.</td></tr>
+    <tr><td>Legends</td><td>Inside the figure, top corner, colour chip plus words. Never colour alone.</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="tag">4 · Motion</div>
+  <h2>Motion shows change</h2>
+  <p>Animation is for transformations, travel and accumulation. It is not decoration.
+  If nothing changes mathematically, nothing moves.</p>
+  <ul>
+    <li><b>Transformations morph.</b> Presets tween parameters over 600–800 ms,
+    ease-in-out. The grid warps; it does not jump.</li>
+    <li><b>Points travel.</b> A point moving through panels (SVD filmstrip, diffusion
+    noising) keeps its colour and leaves a fading trail.</li>
+    <li><b>Paths draw.</b> Descent paths appear step by step, one step per beat,
+    so zig-zag and crawl are felt, not just seen.</li>
+    <li><b>Sweeps cross boundaries.</b> Play buttons sweep one parameter across a
+    qualitative change: bowl to saddle, rank drop, divergence.</li>
+    <li><b>Controls are standard:</b> Play/Pause, Reset, preset buttons. Sliders show
+    label, value and units. Draggable points get a ring handle and a hover cursor.</li>
+    <li><b>Reduced motion is respected.</b> <code>prefers-reduced-motion</code> disables
+    autoplay and transitions; every animation also has a static end state and a caption
+    that states the conclusion in words.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 900 220" role="img" aria-label="Animated point descending contour ellipses toward the minimum">
+      <g fill="none" stroke="#8ab4ff">
+        <ellipse cx="450" cy="110" rx="380" ry="88" opacity=".25"/>
+        <ellipse cx="450" cy="110" rx="270" ry="63" opacity=".45"/>
+        <ellipse cx="450" cy="110" rx="165" ry="39" opacity=".7"/>
+        <ellipse cx="450" cy="110" rx="70" ry="18" opacity=".95"/>
+      </g>
+      <text x="450" y="118" text-anchor="middle" font-size="20" fill="#a3e635">★</text>
+      <polyline id="trail" points="" fill="none" stroke="#ff8ab0" stroke-width="3"/>
+      <circle id="walker" cx="90" cy="60" r="8" fill="#c4b5fd" stroke="#e8ecf3" stroke-width="2"/>
+      <text x="90" y="42" font="13px system-ui" fill="#c4b5fd">iterate</text>
+      <text x="466" y="118" font="13px system-ui" fill="#a3e635">minimum</text>
+    </svg>
+    <figcaption><b>Motion demo.</b> The iterate zig-zags across the valley walls and
+    crawls along the floor. Notice the trail: pink, because descent follows the gradient.</figcaption>
+  </figure>
+  <p><button id="playBtn" type="button">Play descent</button>
+     <button id="resetBtn" type="button" class="ghost">Reset</button></p>
+  <div class="controls">
+    <label>Condition number κ <output id="kappaOut">30</output>
+      <input id="kappa" type="range" min="1" max="60" step="1" value="30"
+             aria-label="Condition number"></label>
+  </div>
+</section>
+
+<section>
+  <div class="tag">5 · Figure anatomy</div>
+  <h2>Every figure, same skeleton</h2>
+  <ul>
+    <li><b>Breakout width.</b> Figures span up to 1080px, wider than the text column.
+    Definition mini-panels stay inside their box.</li>
+    <li><b>Panel pairs and filmstrips</b> for before/after and multi-step transforms.
+    Arrows and colours track identity across panels; panel titles state the step.</li>
+    <li><b>Caption structure:</b> bold lead-in, what to notice, try-this. The caption
+    states the conclusion so the figure works in print and for screen readers.</li>
+    <li><b>Controls below the figure,</b> readouts beside sliders, presets as buttons.
+    Nothing essential hides behind hover.</li>
+  </ul>
+  <div class="dodont">
+    <div class="do">
+      <h3>Do</h3>
+      <svg viewBox="0 0 320 150" role="img" aria-label="Good figure example with labelled coloured vectors">
+        <defs><marker id="dA" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8ab4ff"/></marker>
+        <marker id="dB" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker></defs>
+        <line x1="40" y1="120" x2="240" y2="45" stroke="#8ab4ff" stroke-width="4" marker-end="url(#dA)"/>
+        <line x1="40" y1="120" x2="230" y2="120" stroke="#ffb454" stroke-width="4" marker-end="url(#dB)"/>
+        <text x="200" y="38" font="600 14px system-ui" fill="#8ab4ff">x · data</text>
+        <text x="160" y="142" font="600 14px system-ui" fill="#ffb454">w · weights</text>
+      </svg>
+      <ul>
+        <li>Semantic colours, direct labels</li>
+        <li>Shape and role stated</li>
+        <li>Caption says what to notice</li>
+      </ul>
+    </div>
+    <div class="dont">
+      <h3>Don't</h3>
+      <svg viewBox="0 0 320 150" role="img" aria-label="Bad figure example with unlabelled similar colours">
+        <line x1="40" y1="120" x2="240" y2="45" stroke="#7dd87d" stroke-width="3"/>
+        <line x1="40" y1="120" x2="230" y2="120" stroke="#d87d7d" stroke-width="3"/>
+        <text x="250" y="50" font="12px system-ui" fill="#a7b3c4">series 1</text>
+        <text x="250" y="122" font="12px system-ui" fill="#a7b3c4">series 2</text>
+      </svg>
+      <ul>
+        <li>Decorative red/green, no meaning</li>
+        <li>Legend names instead of labels</li>
+        <li>Colour as the only distinction</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">6 · Accessibility</div>
+  <h2>Readable by everyone</h2>
+  <ul>
+    <li><b>Contrast:</b> labels and values at 4.5:1 or better on the dark panel.</li>
+    <li><b>Redundancy:</b> colour plus label, shape or line style, every time.</li>
+    <li><b>Keyboard:</b> native sliders and buttons; every interactive reachable and
+    operable without a pointer.</li>
+    <li><b>Text alternatives:</b> each figure has an <code>aria-label</code> and a caption
+    that states its conclusion in words.</li>
+    <li><b>Motion:</b> no autoplay loops; play is opt-in; reduced-motion settings honoured.</li>
+    <li><b>Size:</b> figure text stays legible at breakout width and on mobile;
+    nothing essential below 12px.</li>
+  </ul>
+  <p class="note"><b>The test:</b> cover the caption. If a reader who knows this page
+  cannot say what each colour, shape and arrow means, the figure is not finished.</p>
+</section>
+
+<nav class="chapnav"><a href="index.html">Contents</a><a href="chapter-01.html">Chapter 1 →</a></nav>
+<footer>Essential Maths for AI · visual language</footer>
+</div>
+
+<script>
+(function(){
+  var walker=document.getElementById('walker'), trail=document.getElementById('trail');
+  var play=document.getElementById('playBtn'), reset=document.getElementById('resetBtn');
+  var kappa=document.getElementById('kappa'), out=document.getElementById('kappaOut');
+  var raf=null, pts=[];
+  function path(k){
+    // zig-zag descent on elongated contours: x contracts slowly, y flips fast
+    var p=[], x=90, y=60, cx=450, cy=110;
+    var shrinkX=1-2/(k+1), shrinkY=-(1-2/(k+1))*0+ (k===1?0.5:-0.82);
+    for(var i=0;i<26;i++){
+      p.push([x,y]);
+      x=cx+(x-cx)*shrinkX;
+      y=cy+(y-cy)*(k===1?0.5:-0.82);
+    }
+    p.push([cx,cy]); return p;
+  }
+  function draw(ptsUpTo){
+    trail.setAttribute('points',ptsUpTo.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' '));
+    var last=ptsUpTo[ptsUpTo.length-1];
+    walker.setAttribute('cx',last[0]); walker.setAttribute('cy',last[1]);
+  }
+  function stop(){ if(raf) cancelAnimationFrame(raf); raf=null; play.textContent='Play descent'; }
+  function resetFn(){ stop(); pts=path(+kappa.value); draw([pts[0]]); }
+  play.addEventListener('click',function(){
+    if(raf){ stop(); return; }
+    pts=path(+kappa.value); var i=0; play.textContent='Pause';
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){ draw(pts); stop(); return; }
+    var step=function(){
+      i++; draw(pts.slice(0,i+1));
+      if(i<pts.length-1){ raf=requestAnimationFrame(function(){ setTimeout(step,90); }); }
+      else stop();
+    };
+    step();
+  });
+  reset.addEventListener('click',resetFn);
+  kappa.addEventListener('input',function(){ out.textContent=kappa.value; resetFn(); });
+  resetFn();
+})();
+</script>
+</body>
+</html>

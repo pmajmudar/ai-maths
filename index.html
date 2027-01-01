@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essential Maths for AI</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b24; --panel2:#1c2330; --ink:#e8ecf3; --muted:#9aa7ba;
+    --accent:#ffb454; --accent2:#6ee7c8; --accent3:#8ab4ff; --accent4:#ff8ab0;
+    --line:#2a3345; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1d2a44 0,var(--bg) 55%);
+       color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+  header{padding:56px 0 8px}
+  .kicker{font:600 12px/1.4 system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0 10px;font-weight:600}
+  h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px;font-weight:600}
+  h3{font:600 15px system-ui;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:19px;max-width:44em}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px;font:500 13px system-ui}
+  nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);
+        padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.03)}
+  nav a:hover{border-color:var(--accent);color:var(--accent)}
+  section{background:linear-gradient(180deg,var(--panel),var(--panel2));
+          border:1px solid var(--line);border-radius:var(--radius);
+          padding:28px;margin:26px 0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .tag{font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+  .eq{font-size:20px;text-align:center;padding:14px 10px;margin:16px 0;
+      background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;
+      overflow-x:auto;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  canvas{width:100%;height:auto;background:#0b0e13;border:1px solid var(--line);border-radius:12px}
+  .controls{font:500 14px system-ui;color:var(--muted);display:grid;gap:14px}
+  .controls label{display:grid;gap:6px}
+  .controls output{color:var(--ink);font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  button{font:600 14px system-ui;background:var(--accent);color:#1a1206;border:0;
+         padding:10px 16px;border-radius:10px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .note{border-left:3px solid var(--accent);padding:6px 0 6px 16px;color:var(--muted)}
+  .note b{color:var(--ink)}
+  .bars{display:grid;gap:10px;font:500 14px system-ui}
+  .bar{display:grid;grid-template-columns:92px 1fr 58px;gap:10px;align-items:center}
+  .track{height:18px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;transition:width .18s ease}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.03);
+        cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+  .card:hover,.card.active{border-color:var(--accent)}
+  .card .loss{font-size:22px;margin:4px 0}
+  .card p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+  .chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;
+            font:500 14.5px system-ui}
+  .ch{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.03)}
+  .ch b{color:var(--accent)}
+  .ch span{display:block;color:var(--muted);margin-top:3px}
+  .q{background:rgba(110,231,200,.07);border:1px solid rgba(110,231,200,.35);
+     border-radius:12px;padding:16px 18px;margin-top:18px}
+  details{margin-top:10px} summary{cursor:pointer;font:600 14px system-ui;color:var(--accent2)}
+  details.breakout{border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;
+                   background:rgba(255,255,255,.02)}
+  details.breakout>summary{color:var(--accent3);font-size:15px}
+  details.breakout[open]>summary{margin-bottom:8px}
+  footer{color:var(--muted);font:500 13.5px system-ui;text-align:center;padding-top:10px}
+  .def{background:rgba(138,180,255,.08);border:1px solid rgba(138,180,255,.4);
+       border-radius:12px;padding:16px 18px;margin:18px 0}
+  .def h3{color:var(--accent3)}
+  .proof{background:rgba(255,180,84,.06);border:1px solid rgba(255,180,84,.35);
+         border-radius:12px;padding:16px 18px;margin:18px 0}
+  .proof h3{color:var(--accent)}
+  .principle{background:rgba(255,138,176,.07);border:1px solid rgba(255,138,176,.4);
+             border-radius:12px;padding:16px 18px;margin:18px 0}
+  .principle h3{color:var(--accent4)}
+  math{font-size:1.08em} .eq math{font-size:1.25em}
+  .stat{font:700 26px system-ui}
+  .stat small{display:block;font:500 12px system-ui;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+</style>
+<style>
+  nav.chapnav{display:flex;justify-content:space-between;gap:12px;margin:28px 0;
+    font:14px system-ui}
+  nav.chapnav a{color:var(--accent2);text-decoration:none;border:1px solid var(--line);
+    border-radius:10px;padding:8px 14px}
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px 24px;margin:24px 0;font:15px/1.9 system-ui}
+  .toc a{color:var(--ink);text-decoration:none}
+  .cheat{background:var(--panel);border:1px solid var(--accent3);border-radius:14px;
+    padding:20px 26px;margin:28px 0}
+  table{border-collapse:collapse;margin:18px auto;font:15px system-ui}
+  th,td{border:1px solid var(--line);padding:8px 14px;text-align:left}
+  th{background:var(--panel)}
+</style>
+
+<style>
+  /* Figures break out wider than the text column */
+  figure{width:min(1080px,94vw);margin:28px 0 28px 50%;transform:translateX(-50%)}
+  figure svg{width:100%;height:auto;display:block}
+  figure canvas{width:100%;height:auto;display:block}
+  figcaption{font-size:15px;max-width:820px}
+  .def figure,.breakout figure{width:100%;margin:16px 0;transform:none}
+  @media (max-width:820px){figure{width:100%;margin:20px 0;transform:none}}
+</style>
+
+<style>
+  /* Mobile layout */
+  @media (max-width:700px){
+    body{font-size:16.5px;line-height:1.65}
+    main{padding:20px 16px 48px !important}
+    h1{font-size:32px !important;line-height:1.15}
+    h2{font-size:24px !important;margin-top:36px}
+    figure{width:calc(100vw - 16px);margin:22px 0 22px 50%;transform:translateX(-50%)}
+    figcaption{font-size:14px;text-align:left;padding:0 4px}
+    .grid{grid-template-columns:1fr !important;gap:14px}
+    .controls{gap:10px}
+    .controls label{display:block}
+    input[type=range]{width:100%;height:36px;accent-color:var(--accent2,#6ab0f5)}
+    button{min-height:44px;padding:10px 16px;font-size:15px}
+    .def,.proof,.q,.cheat,.toc{padding:16px !important}
+    table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+    .eq{overflow-x:auto;padding:6px 2px}
+    nav.chapnav{flex-wrap:wrap}
+    nav.chapnav a{flex:1 1 auto;text-align:center}
+    figure svg text{font-size:19px}
+  }
+</style>
+
+<style>
+  /* Mobile layout v2 */
+  html,body{overflow-x:hidden}
+  @media (max-width:700px){
+    figure{width:100%;margin:22px 0;transform:none}
+    figcaption{max-width:100%}
+    .controls{grid-template-columns:1fr !important}
+    .controls label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+    .controls input[type=range]{flex:1 1 100%;order:3}
+    .eq{font-size:.92em;text-align:left}
+    .eq math{max-width:100%}
+    section{padding:20px 16px !important}
+  }
+</style>
+
+<style>
+  /* Mobile layout v3 */
+  @media (max-width:700px){
+    figure svg text{font-size:16px}
+    .def figure,.proof figure{width:calc(100% + 24px);margin-left:-12px}
+    .eq{font-size:.84em}
+    .def,.proof{padding:16px 14px !important}
+  }
+</style>
+
+<style>
+  figcaption{font-size:15.5px;line-height:1.55}
+  @media (max-width:700px){figcaption{font-size:15px}}
+</style>
+
+<style>
+  /* Stretch MathML matrix fences to enclose the matrix */
+  math mo[fence="true"]{display:inline-block;transform:scaleY(2.3);transform-origin:center}
+</style>
+
+<style>
+  table.aligned-eq{border-collapse:collapse;margin:0 auto}
+  table.aligned-eq td{padding:3px 4px;vertical-align:middle}
+  table.aligned-eq td.al-l{text-align:right}
+  table.aligned-eq td.al-r{text-align:center}
+  table.aligned-eq td.al-rhs{text-align:left}
+  .eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;justify-items:center}
+  @media (max-width:700px){.eq-grid{gap:14px 6px}}
+</style>
+</head><body><main>
+<header>
+  <div class="kicker">An interactive mini-book</div>
+  <h1>Essential Maths for AI</h1>
+  <p class="lede"><i>Intuition, derivations and practice.</i> The mathematics that
+  actually recurs in modern ML/AI engineering, explained through geometry, physics
+  and information. Every concept is defined before it is used, every load-bearing
+  result is derived line by line, and every chapter ends with practice questions
+  and worked solutions. Every visualisation is live: drag the sliders and watch
+  the mathematics move.</p>
+</header>
+<nav class="toc">
+  <a href="chapter-01.html"><b>Chapter 1 — Vectors, dot products, norms, projections.</b>
+  Similarity is geometry; cosine versus magnitude. Embeddings, attention scores, retrieval.</a><br>
+  <a href="chapter-02.html"><b>Chapter 2 — Matrices as transformations.</b>
+  Stretching and rotating space; eigenvalues; quadratic forms and the bowl. Definiteness, curvature.</a><br>
+  <a href="chapter-03.html"><b>Chapter 3 — Rank, SVD and PCA.</b>
+  Low rank as compressed structure. LoRA, compression, conditioning.</a><br>
+  <a href="chapter-04.html"><b>Chapter 4 — Gradients, Jacobians, Hessians; backprop.</b>
+  Sensitivity and the chain rule as message passing. Autograd, dead and exploding gradients.</a><br>
+  <a href="chapter-05.html"><b>Chapter 5 — Optimisation landscapes and curvature.</b>
+  Energy surfaces, conditioning, momentum as physics. Learning rates, Adam, warmup, clipping.</a>
+</nav>
+<p>Read in order: each chapter uses only what earlier chapters defined. Chapters 6–14 —
+probability, the objective-function family tree, information theory, softmax geometry,
+statistics for evaluation, high-dimensional geometry, RL maths, numerical maths, and
+generative maths including diffusion — complete the book.</p>
+<footer>Essential Maths for AI · intuition, derivations and practice</footer>
+</main></body></html>
