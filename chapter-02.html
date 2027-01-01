@@ -221,6 +221,18 @@
   figure.mmfig .defpanels svg{flex:1 1 0;min-width:0}
   @media (max-width:700px){figure.mmfig{width:100%}figure.mmfig .defpanels{flex-wrap:wrap}}
 </style>
+<style>
+  /* Interactive figures: controls/readout stay inside the card */
+  figure.gwfig,figure.amx{width:min(860px,94vw);box-sizing:border-box}
+  figure.gwfig .ix-controls,figure.amx .amx-controls,
+  figure.gwfig .ix-presets,figure.amx .ix-presets,
+  figure.gwfig .ix-readout,figure.amx .ix-readout{max-width:100%;box-sizing:border-box}
+  figure.gwfig .ix-controls,figure.amx .amx-controls{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+  figure.gwfig .ix-controls label,figure.amx .amx-controls label{min-width:0}
+  figure.gwfig input[type=range],figure.amx input[type=number]{width:100%;min-width:0;box-sizing:border-box}
+  figure.gwfig .ix-readout,figure.amx .ix-readout{overflow-wrap:anywhere}
+  @media (max-width:700px){figure.gwfig,figure.amx{width:100%}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -342,7 +354,7 @@
     <figcaption>Figure — left: shape counts rows then columns. Right: column 1 is where e₁ lands, column 2 is where e₂ lands. Read a matrix by its columns.</figcaption></figure>
 </div>
 
-  <figure>
+  <figure class="gwfig">
     <canvas id="gwCanvas" width="760" height="440" aria-label="Interactive grid warp playground"></canvas>
     <div class="ix-controls">
       <label>a (top-left) <input type="range" id="gwA" min="-3" max="3" step="0.01" value="3"><output id="gwAo"></output></label>
@@ -1619,7 +1631,7 @@
           ctx.lineTo(ox+s*3.4*vx, oy-s*3.4*vy);
           ctx.stroke(); ctx.setLineDash([]);
           label(ctx,"λ=" + (Math.round(lam*10)/10).toFixed(1),
-                ox+s*3.4*vx+vy*20, oy-s*3.4*vy+vx*20, cols[i], "center");
+                ox+s*2.55*vx-vy*26, oy-s*2.55*vy-vx*26, cols[i], "center");
         });
         eigText="eigenvalues λ = " + fmt(lams[0]) + ", " + fmt(lams[1]);
         if(Math.abs(det)<0.005) eigText += " — one is zero: space has flattened (singular, rank &lt; 2)";
@@ -1638,8 +1650,9 @@
       var e=P(1,0), n2=P(0,1);
       arrow(ctx,ox,oy,e[0],e[1],AMB,4);
       arrow(ctx,ox,oy,n2[0],n2[1],PINK,4);
-      label(ctx,"Aî · col 1", e[0]+12, e[1]-12, AMB);
-      label(ctx,"Aĵ · col 2", n2[0]+12, n2[1]+20, PINK);
+      var eL=Math.hypot(a,c)||1, nL=Math.hypot(b,d)||1;
+      label(ctx,"Aî · col 1", e[0]+(a/eL)*14+(c/eL)*18, e[1]-(c/eL)*14+(a/eL)*18, AMB);
+      label(ctx,"Aĵ · col 2", n2[0]+(b/nL)*14-(d/nL)*22, n2[1]-(d/nL)*14-(b/nL)*22, PINK);
       ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(ox,oy,4,0,7); ctx.fill();
       ctx.restore();
       var flip = det<-0.005 ? " (negative: orientation flipped)" :
@@ -1939,7 +1952,7 @@
           ctx.moveTo(ox-s*3.2*vx,oy+s*3.2*vy);
           ctx.lineTo(ox+s*3.2*vx,oy-s*3.2*vy);
           ctx.stroke(); ctx.setLineDash([]);
-          label("λ = "+fmt(e.value),ox+s*3.2*vx+vy*22,oy-s*3.2*vy+vx*22,cols[i],"center");
+          label("λ = "+fmt(e.value),ox+s*2.45*vx-vy*28,oy-s*2.45*vy-vx*28,cols[i],"center");
         });
         eigText="eigenvalues λ = "+vals.map(fmt).join(", ");
       }
@@ -1968,8 +1981,9 @@
     var e1=P(1,0),e2=P(0,1);
     arrow(ox,oy,e1[0],e1[1],AMB);
     arrow(ox,oy,e2[0],e2[1],TEAL);
-    label("Aî · col 1",e1[0]+12,e1[1]-12,AMB);
-    label("Aĵ · col 2",e2[0]+12,e2[1]+20,TEAL);
+    var eL=Math.hypot(a,c)||1,nL=Math.hypot(b,d)||1;
+    label("Aî · col 1",e1[0]+(a/eL)*14+(c/eL)*18,e1[1]-(c/eL)*14+(a/eL)*18,AMB);
+    label("Aĵ · col 2",e2[0]+(b/nL)*14-(d/nL)*22,e2[1]-(d/nL)*14-(b/nL)*22,TEAL);
     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(ox,oy,4,0,7); ctx.fill();
     ctx.restore();
     $("amxReadout").innerHTML=readout;
