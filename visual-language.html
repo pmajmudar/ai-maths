@@ -31,7 +31,7 @@
   table{border-collapse:collapse;width:100%;margin:16px 0;font:14.5px/1.5 system-ui}
   th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
   th{background:rgba(255,255,255,.05)}
-  figure{width:min(1080px,94vw);margin:26px 0 26px 50%;transform:translateX(-50%)}
+  figure{width:min(940px,100%);margin:26px auto}
   figure svg{width:100%;height:auto;display:block;background:#0b0e13;
              border:1px solid var(--line);border-radius:12px}
   figcaption{font:14.5px/1.6 system-ui;color:var(--muted);text-align:center;
@@ -76,7 +76,7 @@
     main{padding:20px 16px 48px !important}
     h1{font-size:32px !important;line-height:1.15}
     h2{font-size:24px !important;margin-top:36px}
-    figure{width:calc(100vw - 16px);margin:22px 0 22px 50%;transform:translateX(-50%)}
+    figure{width:100%;margin:22px 0}
     figcaption{font-size:14px;text-align:left;padding:0 4px}
     .grid{grid-template-columns:1fr !important;gap:14px}
     .controls{gap:10px}
@@ -135,6 +135,21 @@
   table.aligned-eq td.al-rhs{text-align:left}
   .eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;justify-items:center}
   @media (max-width:700px){.eq-grid{gap:14px 6px}}
+</style>
+
+<style>
+/* Desktop figure sizing v2: centred in column, no breakout overflow */
+figure{width:min(940px,100%);max-width:100%;margin:28px auto;transform:none}
+.def figure,.proof figure,.breakout figure,details figure{width:100%;max-width:100%;margin:16px auto;transform:none}
+figure svg,figure canvas{max-width:100%}
+figcaption{max-width:100%}
+.controls{max-width:100%;box-sizing:border-box}
+.controls label{min-width:0}
+figure .grid{max-width:100%}
+@media (max-width:700px){
+  figure{width:100%;margin:22px 0;transform:none}
+  .def figure,.proof figure{width:100%;margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -209,7 +224,7 @@
         <line x1="25" y1="70" x2="150" y2="25" stroke="#8ab4ff" stroke-width="4" marker-end="url(#ah1)"/>
         <circle cx="25" cy="70" r="4" fill="#e8ecf3"/>
         <text x="95" y="30" font="700 17px Georgia" fill="#8ab4ff">x</text>
-        <text x="25" y="88" font="12px system-ui" fill="#a7b3c4">origin</text>
+        <text x="25" y="88" font="15px system-ui" fill="#a7b3c4">origin</text>
       </svg>
       <p><b>Vector — arrow.</b> Origin dot, shaft, head. Length is magnitude; label at the shaft.</p>
     </div>
@@ -219,7 +234,7 @@
           <rect x="45" y="12" width="30" height="22" fill="#ffb454"/><rect x="77" y="12" width="30" height="22" fill="#ffb454" opacity=".65"/><rect x="109" y="12" width="30" height="22" fill="#ffb454" opacity=".4"/>
           <rect x="45" y="36" width="30" height="22" fill="#ffb454" opacity=".55"/><rect x="77" y="36" width="30" height="22" fill="#ffb454" opacity=".9"/><rect x="109" y="36" width="30" height="22" fill="#ffb454" opacity=".3"/>
         </g>
-        <text x="92" y="78" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">W · 2 × 3</text>
+        <text x="92" y="78" text-anchor="middle" font="15px system-ui" fill="#a7b3c4">W · 2 × 3</text>
       </svg>
       <p><b>Matrix — grid.</b> Cells shaded by magnitude, sign by hue. Shape labelled underneath: rows × cols.</p>
     </div>
@@ -228,7 +243,7 @@
         <polygon points="55,30 135,30 155,15 75,15" fill="#6ee7c8" opacity=".45"/>
         <polygon points="135,30 155,15 155,60 135,75" fill="#6ee7c8" opacity=".3"/>
         <rect x="55" y="30" width="80" height="45" fill="#6ee7c8" opacity=".7"/>
-        <text x="100" y="89" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">H · B × T × C</text>
+        <text x="100" y="89" text-anchor="middle" font="15px system-ui" fill="#a7b3c4">H · B × T × C</text>
       </svg>
       <p><b>Tensor — block.</b> Extruded grid. Every axis named in the shape label, in order.</p>
     </div>
@@ -237,7 +252,7 @@
         <path d="M15,78 C60,78 70,18 100,18 C130,18 140,78 185,78 Z" fill="#2dd4bf" opacity=".45"/>
         <path d="M15,78 C60,78 70,18 100,18 C130,18 140,78 185,78" fill="none" stroke="#2dd4bf" stroke-width="3"/>
         <line x1="100" y1="18" x2="100" y2="78" stroke="#a3e635" stroke-dasharray="4 4"/>
-        <text x="106" y="30" font="13px system-ui" fill="#a3e635">mean</text>
+        <text x="106" y="30" font="15px system-ui" fill="#a3e635">mean</text>
       </svg>
       <p><b>Distribution — filled curve.</b> Area is mass. Mean marked, spread visible. Bars for discrete.</p>
     </div>
@@ -263,16 +278,16 @@
         <line x1="117" y1="32" x2="147" y2="32" stroke="#6ee7c8" stroke-width="3" marker-end="url(#ah2)"/>
         <line x1="147" y1="52" x2="117" y2="52" stroke="#ff8ab0" stroke-width="3" marker-end="url(#ah3)"/>
         <line x1="82" y1="52" x2="52" y2="52" stroke="#ff8ab0" stroke-width="3" marker-end="url(#ah3)"/>
-        <text x="100" y="80" text-anchor="middle" font="12px system-ui" fill="#a7b3c4">forward → · ← backward</text>
+        <text x="100" y="80" text-anchor="middle" font="15px system-ui" fill="#a7b3c4">forward → · ← backward</text>
       </svg>
       <p><b>Graph — nodes and edges.</b> Forward teal above, backward pink below. Values on forward edges, adjoints on backward.</p>
     </div>
     <div class="shape">
       <svg viewBox="0 0 200 90" role="img" aria-label="Architecture blocks frozen and trainable">
         <rect x="18" y="25" width="70" height="40" rx="8" fill="#64748b"/>
-        <text x="53" y="50" text-anchor="middle" font="600 13px system-ui" fill="#e8ecf3">W₀ frozen</text>
+        <text x="53" y="50" text-anchor="middle" font="600 15px system-ui" fill="#e8ecf3">W₀ frozen</text>
         <rect x="112" y="25" width="70" height="40" rx="8" fill="#4ade80"/>
-        <text x="147" y="50" text-anchor="middle" font="600 13px system-ui" fill="#10240f">BA train</text>
+        <text x="147" y="50" text-anchor="middle" font="600 15px system-ui" fill="#10240f">BA train</text>
       </svg>
       <p><b>Architecture — blocks.</b> Slate frozen, green trainable, shapes inside or under each block.</p>
     </div>
@@ -294,7 +309,7 @@
       <line x1="235" y1="120" x2="215" y2="230" stroke="#6ee7c8" stroke-width="3" stroke-dasharray="5 5"/>
       <text x="205" y="105" font="700 18px Georgia" fill="#8ab4ff">x (data)</text>
       <text x="150" y="255" font="700 18px Georgia" fill="#ffb454">w (weights)</text>
-      <text x="228" y="180" font="13px system-ui" fill="#6ee7c8">projection</text>
+      <text x="228" y="180" font="15px system-ui" fill="#6ee7c8">projection</text>
       <!-- matrix -->
       <text x="370" y="36" font="600 15px system-ui" fill="#e8ecf3">Matrix × vector</text>
       <g>
@@ -302,13 +317,13 @@
         <rect x="380" y="106" width="42" height="34" fill="#ffb454" opacity=".5"/><rect x="424" y="106" width="42" height="34" fill="#ffb454" opacity=".9"/><rect x="468" y="106" width="42" height="34" fill="#ffb454" opacity=".3"/>
         <rect x="380" y="142" width="42" height="34" fill="#ffb454" opacity=".35"/><rect x="424" y="142" width="42" height="34" fill="#ffb454" opacity=".45"/><rect x="468" y="142" width="42" height="34" fill="#ffb454" opacity=".8"/>
       </g>
-      <text x="445" y="200" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">W · 3 × 3</text>
+      <text x="445" y="200" text-anchor="middle" font="15px system-ui" fill="#a7b3c4">W · 3 × 3</text>
       <text x="535" y="128" font="20px system-ui" fill="#e8ecf3">×</text>
       <g><rect x="565" y="70" width="34" height="34" fill="#8ab4ff"/><rect x="565" y="106" width="34" height="34" fill="#8ab4ff" opacity=".7"/><rect x="565" y="142" width="34" height="34" fill="#8ab4ff" opacity=".45"/></g>
-      <text x="582" y="200" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">x · 3</text>
+      <text x="582" y="200" text-anchor="middle" font="15px system-ui" fill="#a7b3c4">x · 3</text>
       <text x="620" y="128" font="20px system-ui" fill="#e8ecf3">=</text>
       <g><rect x="650" y="70" width="34" height="34" fill="#6ee7c8"/><rect x="650" y="106" width="34" height="34" fill="#6ee7c8" opacity=".65"/><rect x="650" y="142" width="34" height="34" fill="#6ee7c8" opacity=".85"/></g>
-      <text x="667" y="200" text-anchor="middle" font="13px system-ui" fill="#a7b3c4">h · 3</text>
+      <text x="667" y="200" text-anchor="middle" font="15px system-ui" fill="#a7b3c4">h · 3</text>
       <!-- gradient -->
       <text x="740" y="36" font="600 15px system-ui" fill="#e8ecf3">Gradient step</text>
       <g fill="none" stroke="#8ab4ff">
@@ -319,7 +334,7 @@
       <text x="810" y="157" text-anchor="middle" font-size="18" fill="#a3e635">★</text>
       <circle cx="862" cy="88" r="6" fill="#c4b5fd"/>
       <line x1="862" y1="88" x2="828" y2="128" stroke="#ff8ab0" stroke-width="4" marker-end="url(#mG)"/>
-      <text x="838" y="80" font="13px system-ui" fill="#ff8ab0">−∇L</text>
+      <text x="838" y="80" font="15px system-ui" fill="#ff8ab0">−∇L</text>
     </svg>
     <figcaption><b>The language in one figure.</b> Data blue, weights amber, activations
     teal, gradients pink, truth a green star. Notice the shapes under every block and
@@ -373,8 +388,8 @@
       <text x="450" y="118" text-anchor="middle" font-size="20" fill="#a3e635">★</text>
       <polyline id="trail" points="" fill="none" stroke="#ff8ab0" stroke-width="3"/>
       <circle id="walker" cx="90" cy="60" r="8" fill="#c4b5fd" stroke="#e8ecf3" stroke-width="2"/>
-      <text x="90" y="42" font="13px system-ui" fill="#c4b5fd">iterate</text>
-      <text x="466" y="118" font="13px system-ui" fill="#a3e635">minimum</text>
+      <text x="90" y="42" font="15px system-ui" fill="#c4b5fd">iterate</text>
+      <text x="466" y="118" font="15px system-ui" fill="#a3e635">minimum</text>
     </svg>
     <figcaption><b>Motion demo.</b> The iterate zig-zags across the valley walls and
     crawls along the floor. Notice the trail: pink, because descent follows the gradient.</figcaption>
@@ -392,7 +407,7 @@
   <div class="tag">5 · Figure anatomy</div>
   <h2>Every figure, same skeleton</h2>
   <ul>
-    <li><b>Breakout width.</b> Figures span up to 1080px, wider than the text column.
+    <li><b>Figure width.</b> Figures span up to 940px, centred in the text column, capped near their drawn size.
     Definition mini-panels stay inside their box.</li>
     <li><b>Panel pairs and filmstrips</b> for before/after and multi-step transforms.
     Arrows and colours track identity across panels; panel titles state the step.</li>
@@ -409,8 +424,8 @@
         <marker id="dB" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker></defs>
         <line x1="40" y1="120" x2="240" y2="45" stroke="#8ab4ff" stroke-width="4" marker-end="url(#dA)"/>
         <line x1="40" y1="120" x2="230" y2="120" stroke="#ffb454" stroke-width="4" marker-end="url(#dB)"/>
-        <text x="200" y="38" font="600 14px system-ui" fill="#8ab4ff">x · data</text>
-        <text x="160" y="142" font="600 14px system-ui" fill="#ffb454">w · weights</text>
+        <text x="200" y="38" font="600 15px system-ui" fill="#8ab4ff">x · data</text>
+        <text x="160" y="142" font="600 15px system-ui" fill="#ffb454">w · weights</text>
       </svg>
       <ul>
         <li>Semantic colours, direct labels</li>
@@ -423,8 +438,8 @@
       <svg viewBox="0 0 320 150" role="img" aria-label="Bad figure example with unlabelled similar colours">
         <line x1="40" y1="120" x2="240" y2="45" stroke="#7dd87d" stroke-width="3"/>
         <line x1="40" y1="120" x2="230" y2="120" stroke="#d87d7d" stroke-width="3"/>
-        <text x="250" y="50" font="12px system-ui" fill="#a7b3c4">series 1</text>
-        <text x="250" y="122" font="12px system-ui" fill="#a7b3c4">series 2</text>
+        <text x="250" y="50" font="15px system-ui" fill="#a7b3c4">series 1</text>
+        <text x="250" y="122" font="15px system-ui" fill="#a7b3c4">series 2</text>
       </svg>
       <ul>
         <li>Decorative red/green, no meaning</li>
@@ -446,7 +461,7 @@
     <li><b>Text alternatives:</b> each figure has an <code>aria-label</code> and a caption
     that states its conclusion in words.</li>
     <li><b>Motion:</b> no autoplay loops; play is opt-in; reduced-motion settings honoured.</li>
-    <li><b>Size:</b> figure text stays legible at breakout width and on mobile;
+    <li><b>Size:</b> figure text stays legible at figure width and on mobile;
     nothing essential below 12px.</li>
   </ul>
   <p class="note"><b>The test:</b> cover the caption. If a reader who knows this page

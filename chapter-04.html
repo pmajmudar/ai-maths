@@ -106,10 +106,10 @@
 
 <style>
   /* Figures break out wider than the text column */
-  figure{width:min(1080px,94vw);margin:28px 0 28px 50%;transform:translateX(-50%)}
+  figure{width:min(940px,100%);margin:28px auto}
   figure svg{width:100%;height:auto;display:block}
   figure canvas{width:100%;height:auto;display:block}
-  figcaption{font-size:15px;max-width:820px}
+  figcaption{font-size:15px;max-width:100%}
   .def figure,.breakout figure{width:100%;margin:16px 0;transform:none}
   @media (max-width:820px){figure{width:100%;margin:20px 0;transform:none}}
 </style>
@@ -121,7 +121,7 @@
     main{padding:20px 16px 48px !important}
     h1{font-size:32px !important;line-height:1.15}
     h2{font-size:24px !important;margin-top:36px}
-    figure{width:calc(100vw - 16px);margin:22px 0 22px 50%;transform:translateX(-50%)}
+    figure{width:100%;margin:22px 0}
     figcaption{font-size:14px;text-align:left;padding:0 4px}
     .grid{grid-template-columns:1fr !important;gap:14px}
     .controls{gap:10px}
@@ -189,6 +189,21 @@
   table.aligned-eq td.al-rhs{text-align:left}
   .eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;justify-items:center}
   @media (max-width:700px){.eq-grid{gap:14px 6px}}
+</style>
+
+<style>
+/* Desktop figure sizing v2: centred in column, no breakout overflow */
+figure{width:min(940px,100%);max-width:100%;margin:28px auto;transform:none}
+.def figure,.proof figure,.breakout figure,details figure{width:100%;max-width:100%;margin:16px auto;transform:none}
+figure svg,figure canvas{max-width:100%}
+figcaption{max-width:100%}
+.controls{max-width:100%;box-sizing:border-box}
+.controls label{min-width:0}
+figure .grid{max-width:100%}
+@media (max-width:700px){
+  figure{width:100%;margin:22px 0;transform:none}
+  .def figure,.proof figure{width:100%;margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -260,7 +275,7 @@
     <p>Each partial derivative is a slope along one axis: due east, due north. The gradient packs those slopes into one arrow.</p>
   </div>
 
-  <figure class="deffig">
+  <figure class="deffig" style="max-width:813px">
   <div class="panels">
 <svg viewBox="0 0 390 290" role="img" aria-label="Partial derivative as the slope of a slice holding y fixed">
     <defs><marker id="ah1-p1" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker>
@@ -324,7 +339,7 @@
     <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>t</mi><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\phi(t)=f(x+tu)</annotation></semantics></math></span>.</p>
   </div>
 
-  <figure class="deffig">
+  <figure class="deffig" style="max-width:798px">
   <svg viewBox="0 0 760 250" role="img" aria-label="Directional derivative as projection of gradient onto a unit direction">
     <defs><marker id="ah2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8ab0"/></marker>
     <marker id="ah2b" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker>
@@ -370,7 +385,7 @@
     <li><b>Magnitude:</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi>f</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|\nabla f\|</annotation></semantics></math></span> is the steepest rate itself.</li>
     <li><b>Level sets:</b> gradient perpendicular; directional derivative zero along them.</li>
   </ul>
-  <figure>
+  <figure style="max-width:798px">
     <canvas id="gradfield" width="760" height="460" role="img" aria-label="Interactive gradient field with directional derivative and descent trail"></canvas>
     <figcaption>Figure 1 — Level sets of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mi>y</mi><mo>+</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x,y)=x^2+3xy+2y^2</annotation></semantics></math></span> with gradient arrows.
     Drag the point, use the sliders, or press Play to follow gradient descent (−∇f) with its trail: the thick arrow is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\nabla f</annotation></semantics></math></span> at that point,
@@ -404,7 +419,7 @@
     <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math></span> in front of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup></mrow><annotation encoding="application/x-tex">f&#x27;&#x27;</annotation></semantics></math></span> is the most common Taylor error.</p>
   </div>
 
-  <figure class="deffig">
+  <figure class="deffig" style="max-width:798px">
   <svg viewBox="0 0 760 290" role="img" aria-label="Taylor linear and quadratic approximations to a curve">
     <line x1="60" y1="250" x2="710" y2="250" stroke="#2a3345"/>
     <path d="M90,235 C240,225 360,175 470,105 C540,60 640,45 700,48" fill="none" stroke="#8ab4ff" stroke-width="3.5"/>
@@ -464,125 +479,125 @@
   
 <figure>
 <div class="panels">
-<svg viewBox="0 0 280 275" role="img" aria-label="Input perturbation vector h" style="background:#121826;border:1px solid var(--line);border-radius:12px"><g transform="translate(74,0)">
+<svg viewBox="-8 0 288 275" role="img" aria-label="Input perturbation vector h" style="background:#121826;border:1px solid var(--line);border-radius:12px"><g transform="translate(74,0)">
   <defs><marker id="arrJ-p1" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs>
   <text x="40" y="34" fill="#8ab4ff" font-family="system-ui" font-size="15" font-weight="600">input h</text>
-  <g font-family="system-ui" font-size="14" text-anchor="middle">
-    <rect x="40" y="55" width="52" height="38" rx="7" fill="#274b73"/><text x="66" y="79" fill="#fff">h1</text>
-    <rect x="40" y="103" width="52" height="38" rx="7" fill="#2e6f5e"/><text x="66" y="127" fill="#fff">h2</text>
-    <rect x="40" y="151" width="52" height="38" rx="7" fill="#7a4a21"/><text x="66" y="175" fill="#fff">h3</text>
-    <rect x="40" y="199" width="52" height="38" rx="7" fill="#6b3a63"/><text x="66" y="223" fill="#fff">h4</text>
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
+    <rect x="40" y="55" width="52" height="38" rx="7" fill="#274b73"/><text x="66" y="79" fill="#fff">h₁</text>
+    <rect x="40" y="103" width="52" height="38" rx="7" fill="#2e6f5e"/><text x="66" y="127" fill="#fff">h₂</text>
+    <rect x="40" y="151" width="52" height="38" rx="7" fill="#7a4a21"/><text x="66" y="175" fill="#fff">h₃</text>
+    <rect x="40" y="199" width="52" height="38" rx="7" fill="#6b3a63"/><text x="66" y="223" fill="#fff">h₄</text>
   </g>
   <line x1="112" y1="146" x2="168" y2="146" stroke="#e8ecf3" stroke-width="2" marker-end="url(#arrJ-p1)"/>
-  <text x="250" y="34" fill="#ffb454" font-family="system-ui" font-size="15" font-weight="600">Jacobian J (m × n): cell (i, j) = ∂F_i/∂x_j</text>
-  <g font-family="system-ui" font-size="12.5" text-anchor="middle">
+  <text x="250" y="34" fill="#ffb454" font-family="system-ui" font-size="15" font-weight="600">Jacobian J (m × n)</text>
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
     <!-- rows: outputs, cols coloured by input -->
     <g>
-      <rect x="185" y="55" width="62" height="38" rx="6" fill="#274b73"/><text x="216" y="79" fill="#fff">∂F1/∂x1</text>
-      <rect x="255" y="55" width="62" height="38" rx="6" fill="#2e6f5e"/><text x="286" y="79" fill="#fff">∂F1/∂x2</text>
-      <rect x="325" y="55" width="62" height="38" rx="6" fill="#7a4a21"/><text x="356" y="79" fill="#fff">∂F1/∂x3</text>
-      <rect x="395" y="55" width="62" height="38" rx="6" fill="#6b3a63"/><text x="426" y="79" fill="#fff">∂F1/∂x4</text>
-      <rect x="185" y="103" width="62" height="38" rx="6" fill="#274b73" opacity=".75"/><text x="216" y="127" fill="#fff">∂F2/∂x1</text>
-      <rect x="255" y="103" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".75"/><text x="286" y="127" fill="#fff">∂F2/∂x2</text>
-      <rect x="325" y="103" width="62" height="38" rx="6" fill="#7a4a21" opacity=".75"/><text x="356" y="127" fill="#fff">∂F2/∂x3</text>
-      <rect x="395" y="103" width="62" height="38" rx="6" fill="#6b3a63" opacity=".75"/><text x="426" y="127" fill="#fff">∂F2/∂x4</text>
-      <rect x="185" y="151" width="62" height="38" rx="6" fill="#274b73" opacity=".5"/><text x="216" y="175" fill="#fff">∂F3/∂x1</text>
-      <rect x="255" y="151" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".5"/><text x="286" y="175" fill="#fff">∂F3/∂x2</text>
-      <rect x="325" y="151" width="62" height="38" rx="6" fill="#7a4a21" opacity=".5"/><text x="356" y="175" fill="#fff">∂F3/∂x3</text>
-      <rect x="395" y="151" width="62" height="38" rx="6" fill="#6b3a63" opacity=".5"/><text x="426" y="175" fill="#fff">∂F3/∂x4</text>
+      <rect x="185" y="55" width="62" height="38" rx="6" fill="#274b73"/><text x="216" y="79" fill="#fff">∂F₁/∂x₁</text>
+      <rect x="255" y="55" width="62" height="38" rx="6" fill="#2e6f5e"/><text x="286" y="79" fill="#fff">∂F₁/∂x₂</text>
+      <rect x="325" y="55" width="62" height="38" rx="6" fill="#7a4a21"/><text x="356" y="79" fill="#fff">∂F₁/∂x₃</text>
+      <rect x="395" y="55" width="62" height="38" rx="6" fill="#6b3a63"/><text x="426" y="79" fill="#fff">∂F₁/∂x₄</text>
+      <rect x="185" y="103" width="62" height="38" rx="6" fill="#274b73" opacity=".75"/><text x="216" y="127" fill="#fff">∂F₂/∂x₁</text>
+      <rect x="255" y="103" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".75"/><text x="286" y="127" fill="#fff">∂F₂/∂x₂</text>
+      <rect x="325" y="103" width="62" height="38" rx="6" fill="#7a4a21" opacity=".75"/><text x="356" y="127" fill="#fff">∂F₂/∂x₃</text>
+      <rect x="395" y="103" width="62" height="38" rx="6" fill="#6b3a63" opacity=".75"/><text x="426" y="127" fill="#fff">∂F₂/∂x₄</text>
+      <rect x="185" y="151" width="62" height="38" rx="6" fill="#274b73" opacity=".5"/><text x="216" y="175" fill="#fff">∂F₃/∂x₁</text>
+      <rect x="255" y="151" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".5"/><text x="286" y="175" fill="#fff">∂F₃/∂x₂</text>
+      <rect x="325" y="151" width="62" height="38" rx="6" fill="#7a4a21" opacity=".5"/><text x="356" y="175" fill="#fff">∂F₃/∂x₃</text>
+      <rect x="395" y="151" width="62" height="38" rx="6" fill="#6b3a63" opacity=".5"/><text x="426" y="175" fill="#fff">∂F₃/∂x₄</text>
     </g>
-    <text x="321" y="222" fill="#9aa7ba">column j (one colour) = how every output responds to x_j</text>
-    <text x="321" y="244" fill="#9aa7ba">row i = gradient of output F_i</text>
+    <text x="321" y="222" fill="#9aa7ba">column j: one input, every output</text>
+    <text x="321" y="244" fill="#9aa7ba">row i: gradient of Fᵢ</text>
   </g>
   <line x1="478" y1="146" x2="534" y2="146" stroke="#e8ecf3" stroke-width="2" marker-end="url(#arrJ-p1)"/>
   <text x="560" y="34" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">output change J h</text>
-  <g font-family="system-ui" font-size="13" text-anchor="middle">
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
     <rect x="560" y="55" width="150" height="38" rx="7" fill="#1d3a34"/><text x="635" y="79" fill="#c9f5e8">row 1 · h</text>
     <rect x="560" y="103" width="150" height="38" rx="7" fill="#1d3a34" opacity=".8"/><text x="635" y="127" fill="#c9f5e8">row 2 · h</text>
     <rect x="560" y="151" width="150" height="38" rx="7" fill="#1d3a34" opacity=".6"/><text x="635" y="175" fill="#c9f5e8">row 3 · h</text>
   </g>
-  <text x="635" y="222" fill="#9aa7ba" font-family="system-ui" font-size="12.5" text-anchor="middle">each output change is</text>
-  <text x="635" y="244" fill="#9aa7ba" font-family="system-ui" font-size="12.5" text-anchor="middle">one row dotted with h</text>
+  <text x="635" y="222" fill="#9aa7ba" font-family="system-ui" font-size="14.5" text-anchor="middle">each output change is</text>
+  <text x="635" y="244" fill="#9aa7ba" font-family="system-ui" font-size="14.5" text-anchor="middle">one row dotted with h</text>
 </g></svg>
-<svg viewBox="170 0 305 275" role="img" aria-label="Jacobian grid: rows are outputs, columns are inputs" style="background:#121826;border:1px solid var(--line);border-radius:12px">
+<svg viewBox="162 0 313 275" role="img" aria-label="Jacobian grid: rows are outputs, columns are inputs" style="background:#121826;border:1px solid var(--line);border-radius:12px">
   <defs><marker id="arrJ-p2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs>
   <text x="30" y="34" fill="#8ab4ff" font-family="system-ui" font-size="15" font-weight="600">input perturbation h</text>
-  <g font-family="system-ui" font-size="14" text-anchor="middle">
-    <rect x="40" y="55" width="52" height="38" rx="7" fill="#274b73"/><text x="66" y="79" fill="#fff">h1</text>
-    <rect x="40" y="103" width="52" height="38" rx="7" fill="#2e6f5e"/><text x="66" y="127" fill="#fff">h2</text>
-    <rect x="40" y="151" width="52" height="38" rx="7" fill="#7a4a21"/><text x="66" y="175" fill="#fff">h3</text>
-    <rect x="40" y="199" width="52" height="38" rx="7" fill="#6b3a63"/><text x="66" y="223" fill="#fff">h4</text>
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
+    <rect x="40" y="55" width="52" height="38" rx="7" fill="#274b73"/><text x="66" y="79" fill="#fff">h₁</text>
+    <rect x="40" y="103" width="52" height="38" rx="7" fill="#2e6f5e"/><text x="66" y="127" fill="#fff">h₂</text>
+    <rect x="40" y="151" width="52" height="38" rx="7" fill="#7a4a21"/><text x="66" y="175" fill="#fff">h₃</text>
+    <rect x="40" y="199" width="52" height="38" rx="7" fill="#6b3a63"/><text x="66" y="223" fill="#fff">h₄</text>
   </g>
   <line x1="112" y1="146" x2="168" y2="146" stroke="#e8ecf3" stroke-width="2" marker-end="url(#arrJ-p2)"/>
   <text x="185" y="34" fill="#ffb454" font-family="system-ui" font-size="15" font-weight="600">Jacobian J (m × n)</text>
-  <g font-family="system-ui" font-size="12.5" text-anchor="middle">
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
     <!-- rows: outputs, cols coloured by input -->
     <g>
-      <rect x="185" y="55" width="62" height="38" rx="6" fill="#274b73"/><text x="216" y="79" fill="#fff">∂F1/∂x1</text>
-      <rect x="255" y="55" width="62" height="38" rx="6" fill="#2e6f5e"/><text x="286" y="79" fill="#fff">∂F1/∂x2</text>
-      <rect x="325" y="55" width="62" height="38" rx="6" fill="#7a4a21"/><text x="356" y="79" fill="#fff">∂F1/∂x3</text>
-      <rect x="395" y="55" width="62" height="38" rx="6" fill="#6b3a63"/><text x="426" y="79" fill="#fff">∂F1/∂x4</text>
-      <rect x="185" y="103" width="62" height="38" rx="6" fill="#274b73" opacity=".75"/><text x="216" y="127" fill="#fff">∂F2/∂x1</text>
-      <rect x="255" y="103" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".75"/><text x="286" y="127" fill="#fff">∂F2/∂x2</text>
-      <rect x="325" y="103" width="62" height="38" rx="6" fill="#7a4a21" opacity=".75"/><text x="356" y="127" fill="#fff">∂F2/∂x3</text>
-      <rect x="395" y="103" width="62" height="38" rx="6" fill="#6b3a63" opacity=".75"/><text x="426" y="127" fill="#fff">∂F2/∂x4</text>
-      <rect x="185" y="151" width="62" height="38" rx="6" fill="#274b73" opacity=".5"/><text x="216" y="175" fill="#fff">∂F3/∂x1</text>
-      <rect x="255" y="151" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".5"/><text x="286" y="175" fill="#fff">∂F3/∂x2</text>
-      <rect x="325" y="151" width="62" height="38" rx="6" fill="#7a4a21" opacity=".5"/><text x="356" y="175" fill="#fff">∂F3/∂x3</text>
-      <rect x="395" y="151" width="62" height="38" rx="6" fill="#6b3a63" opacity=".5"/><text x="426" y="175" fill="#fff">∂F3/∂x4</text>
+      <rect x="185" y="55" width="62" height="38" rx="6" fill="#274b73"/><text x="216" y="79" fill="#fff">∂F₁/∂x₁</text>
+      <rect x="255" y="55" width="62" height="38" rx="6" fill="#2e6f5e"/><text x="286" y="79" fill="#fff">∂F₁/∂x₂</text>
+      <rect x="325" y="55" width="62" height="38" rx="6" fill="#7a4a21"/><text x="356" y="79" fill="#fff">∂F₁/∂x₃</text>
+      <rect x="395" y="55" width="62" height="38" rx="6" fill="#6b3a63"/><text x="426" y="79" fill="#fff">∂F₁/∂x₄</text>
+      <rect x="185" y="103" width="62" height="38" rx="6" fill="#274b73" opacity=".75"/><text x="216" y="127" fill="#fff">∂F₂/∂x₁</text>
+      <rect x="255" y="103" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".75"/><text x="286" y="127" fill="#fff">∂F₂/∂x₂</text>
+      <rect x="325" y="103" width="62" height="38" rx="6" fill="#7a4a21" opacity=".75"/><text x="356" y="127" fill="#fff">∂F₂/∂x₃</text>
+      <rect x="395" y="103" width="62" height="38" rx="6" fill="#6b3a63" opacity=".75"/><text x="426" y="127" fill="#fff">∂F₂/∂x₄</text>
+      <rect x="185" y="151" width="62" height="38" rx="6" fill="#274b73" opacity=".5"/><text x="216" y="175" fill="#fff">∂F₃/∂x₁</text>
+      <rect x="255" y="151" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".5"/><text x="286" y="175" fill="#fff">∂F₃/∂x₂</text>
+      <rect x="325" y="151" width="62" height="38" rx="6" fill="#7a4a21" opacity=".5"/><text x="356" y="175" fill="#fff">∂F₃/∂x₃</text>
+      <rect x="395" y="151" width="62" height="38" rx="6" fill="#6b3a63" opacity=".5"/><text x="426" y="175" fill="#fff">∂F₃/∂x₄</text>
     </g>
     <text x="321" y="222" fill="#9aa7ba">column j: one input, every output</text>
     <text x="321" y="244" fill="#9aa7ba">row i: gradient of F_i</text>
   </g>
   <line x1="478" y1="146" x2="534" y2="146" stroke="#e8ecf3" stroke-width="2" marker-end="url(#arrJ-p2)"/>
   <text x="560" y="34" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">output change J h</text>
-  <g font-family="system-ui" font-size="13" text-anchor="middle">
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
     <rect x="560" y="55" width="150" height="38" rx="7" fill="#1d3a34"/><text x="635" y="79" fill="#c9f5e8">row 1 · h</text>
     <rect x="560" y="103" width="150" height="38" rx="7" fill="#1d3a34" opacity=".8"/><text x="635" y="127" fill="#c9f5e8">row 2 · h</text>
     <rect x="560" y="151" width="150" height="38" rx="7" fill="#1d3a34" opacity=".6"/><text x="635" y="175" fill="#c9f5e8">row 3 · h</text>
   </g>
-  <text x="635" y="222" fill="#9aa7ba" font-family="system-ui" font-size="12.5" text-anchor="middle">each output change is</text>
-  <text x="635" y="244" fill="#9aa7ba" font-family="system-ui" font-size="12.5" text-anchor="middle">one row dotted with h</text>
+  <text x="635" y="222" fill="#9aa7ba" font-family="system-ui" font-size="14.5" text-anchor="middle">each output change is</text>
+  <text x="635" y="244" fill="#9aa7ba" font-family="system-ui" font-size="14.5" text-anchor="middle">one row dotted with h</text>
 </svg>
 <svg viewBox="0 0 280 275" role="img" aria-label="Output change J h, one row dotted with h per entry" style="background:#121826;border:1px solid var(--line);border-radius:12px"><g transform="translate(-470,0)">
   <defs><marker id="arrJ-p3" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs>
   <text x="30" y="34" fill="#8ab4ff" font-family="system-ui" font-size="15" font-weight="600">input perturbation h</text>
-  <g font-family="system-ui" font-size="14" text-anchor="middle">
-    <rect x="40" y="55" width="52" height="38" rx="7" fill="#274b73"/><text x="66" y="79" fill="#fff">h1</text>
-    <rect x="40" y="103" width="52" height="38" rx="7" fill="#2e6f5e"/><text x="66" y="127" fill="#fff">h2</text>
-    <rect x="40" y="151" width="52" height="38" rx="7" fill="#7a4a21"/><text x="66" y="175" fill="#fff">h3</text>
-    <rect x="40" y="199" width="52" height="38" rx="7" fill="#6b3a63"/><text x="66" y="223" fill="#fff">h4</text>
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
+    <rect x="40" y="55" width="52" height="38" rx="7" fill="#274b73"/><text x="66" y="79" fill="#fff">h₁</text>
+    <rect x="40" y="103" width="52" height="38" rx="7" fill="#2e6f5e"/><text x="66" y="127" fill="#fff">h₂</text>
+    <rect x="40" y="151" width="52" height="38" rx="7" fill="#7a4a21"/><text x="66" y="175" fill="#fff">h₃</text>
+    <rect x="40" y="199" width="52" height="38" rx="7" fill="#6b3a63"/><text x="66" y="223" fill="#fff">h₄</text>
   </g>
   <line x1="112" y1="146" x2="168" y2="146" stroke="#e8ecf3" stroke-width="2" marker-end="url(#arrJ-p3)"/>
-  <text x="250" y="34" fill="#ffb454" font-family="system-ui" font-size="15" font-weight="600">Jacobian J (m × n): cell (i, j) = ∂F_i/∂x_j</text>
-  <g font-family="system-ui" font-size="12.5" text-anchor="middle">
+  <text x="250" y="34" fill="#ffb454" font-family="system-ui" font-size="15" font-weight="600">Jacobian J (m × n)</text>
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
     <!-- rows: outputs, cols coloured by input -->
     <g>
-      <rect x="185" y="55" width="62" height="38" rx="6" fill="#274b73"/><text x="216" y="79" fill="#fff">∂F1/∂x1</text>
-      <rect x="255" y="55" width="62" height="38" rx="6" fill="#2e6f5e"/><text x="286" y="79" fill="#fff">∂F1/∂x2</text>
-      <rect x="325" y="55" width="62" height="38" rx="6" fill="#7a4a21"/><text x="356" y="79" fill="#fff">∂F1/∂x3</text>
-      <rect x="395" y="55" width="62" height="38" rx="6" fill="#6b3a63"/><text x="426" y="79" fill="#fff">∂F1/∂x4</text>
-      <rect x="185" y="103" width="62" height="38" rx="6" fill="#274b73" opacity=".75"/><text x="216" y="127" fill="#fff">∂F2/∂x1</text>
-      <rect x="255" y="103" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".75"/><text x="286" y="127" fill="#fff">∂F2/∂x2</text>
-      <rect x="325" y="103" width="62" height="38" rx="6" fill="#7a4a21" opacity=".75"/><text x="356" y="127" fill="#fff">∂F2/∂x3</text>
-      <rect x="395" y="103" width="62" height="38" rx="6" fill="#6b3a63" opacity=".75"/><text x="426" y="127" fill="#fff">∂F2/∂x4</text>
-      <rect x="185" y="151" width="62" height="38" rx="6" fill="#274b73" opacity=".5"/><text x="216" y="175" fill="#fff">∂F3/∂x1</text>
-      <rect x="255" y="151" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".5"/><text x="286" y="175" fill="#fff">∂F3/∂x2</text>
-      <rect x="325" y="151" width="62" height="38" rx="6" fill="#7a4a21" opacity=".5"/><text x="356" y="175" fill="#fff">∂F3/∂x3</text>
-      <rect x="395" y="151" width="62" height="38" rx="6" fill="#6b3a63" opacity=".5"/><text x="426" y="175" fill="#fff">∂F3/∂x4</text>
+      <rect x="185" y="55" width="62" height="38" rx="6" fill="#274b73"/><text x="216" y="79" fill="#fff">∂F₁/∂x₁</text>
+      <rect x="255" y="55" width="62" height="38" rx="6" fill="#2e6f5e"/><text x="286" y="79" fill="#fff">∂F₁/∂x₂</text>
+      <rect x="325" y="55" width="62" height="38" rx="6" fill="#7a4a21"/><text x="356" y="79" fill="#fff">∂F₁/∂x₃</text>
+      <rect x="395" y="55" width="62" height="38" rx="6" fill="#6b3a63"/><text x="426" y="79" fill="#fff">∂F₁/∂x₄</text>
+      <rect x="185" y="103" width="62" height="38" rx="6" fill="#274b73" opacity=".75"/><text x="216" y="127" fill="#fff">∂F₂/∂x₁</text>
+      <rect x="255" y="103" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".75"/><text x="286" y="127" fill="#fff">∂F₂/∂x₂</text>
+      <rect x="325" y="103" width="62" height="38" rx="6" fill="#7a4a21" opacity=".75"/><text x="356" y="127" fill="#fff">∂F₂/∂x₃</text>
+      <rect x="395" y="103" width="62" height="38" rx="6" fill="#6b3a63" opacity=".75"/><text x="426" y="127" fill="#fff">∂F₂/∂x₄</text>
+      <rect x="185" y="151" width="62" height="38" rx="6" fill="#274b73" opacity=".5"/><text x="216" y="175" fill="#fff">∂F₃/∂x₁</text>
+      <rect x="255" y="151" width="62" height="38" rx="6" fill="#2e6f5e" opacity=".5"/><text x="286" y="175" fill="#fff">∂F₃/∂x₂</text>
+      <rect x="325" y="151" width="62" height="38" rx="6" fill="#7a4a21" opacity=".5"/><text x="356" y="175" fill="#fff">∂F₃/∂x₃</text>
+      <rect x="395" y="151" width="62" height="38" rx="6" fill="#6b3a63" opacity=".5"/><text x="426" y="175" fill="#fff">∂F₃/∂x₄</text>
     </g>
-    <text x="321" y="222" fill="#9aa7ba">column j (one colour) = how every output responds to x_j</text>
-    <text x="321" y="244" fill="#9aa7ba">row i = gradient of output F_i</text>
+    <text x="321" y="222" fill="#9aa7ba">column j: one input, every output</text>
+    <text x="321" y="244" fill="#9aa7ba">row i: gradient of Fᵢ</text>
   </g>
   <line x1="478" y1="146" x2="534" y2="146" stroke="#e8ecf3" stroke-width="2" marker-end="url(#arrJ-p3)"/>
   <text x="560" y="34" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">output J h</text>
-  <g font-family="system-ui" font-size="13" text-anchor="middle">
+  <g font-family="system-ui" font-size="14.5" text-anchor="middle">
     <rect x="560" y="55" width="150" height="38" rx="7" fill="#1d3a34"/><text x="635" y="79" fill="#c9f5e8">row 1 · h</text>
     <rect x="560" y="103" width="150" height="38" rx="7" fill="#1d3a34" opacity=".8"/><text x="635" y="127" fill="#c9f5e8">row 2 · h</text>
     <rect x="560" y="151" width="150" height="38" rx="7" fill="#1d3a34" opacity=".6"/><text x="635" y="175" fill="#c9f5e8">row 3 · h</text>
   </g>
-  <text x="635" y="222" fill="#9aa7ba" font-family="system-ui" font-size="12.5" text-anchor="middle">each output change is</text>
-  <text x="635" y="244" fill="#9aa7ba" font-family="system-ui" font-size="12.5" text-anchor="middle">one row dotted with h</text>
+  <text x="635" y="222" fill="#9aa7ba" font-family="system-ui" font-size="14.5" text-anchor="middle">each output change is</text>
+  <text x="635" y="244" fill="#9aa7ba" font-family="system-ui" font-size="14.5" text-anchor="middle">one row dotted with h</text>
 </g></svg>
 </div>
 <figcaption>Figure — The Jacobian as a grid. Colour tracks one input coordinate down its column. Read across a row to get one output's gradient; read down a column to see everywhere one input acts. Notice the shape: m rows for m outputs, n columns for n inputs. Most Jacobian bugs are transposes of this picture.</figcaption>
@@ -653,7 +668,7 @@
     or mixing the signs.</p>
   </div>
 
-  <figure class="deffig">
+  <figure class="deffig" style="max-width:802px">
   <div class="panels">
 <svg style="flex:1.27 1 340px" viewBox="10 15 420 215" role="img" aria-label="Positive eigenvalues give a bowl; mixed signs give a saddle">
     <g font="600 16px system-ui" text-anchor="middle">
@@ -759,7 +774,7 @@
   </div>
   
 
-  <figure class="deffig">
+  <figure class="deffig" style="max-width:813px">
   <div class="panels">
     <svg viewBox="0 0 380 150" role="img" aria-label="JVP pushes a perturbation forward through the Jacobian">
       <defs><marker id="ah5" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker></defs>
@@ -802,12 +817,12 @@
   <text x="30" y="312" fill="#ff8ab0" font-family="system-ui" font-size="15" font-weight="600">backward: adjoints ←</text>
   <g font-family="system-ui" text-anchor="middle">
     <!-- nodes -->
-    <g font-size="14">
-      <rect x="35" y="120" width="86" height="62" rx="10" fill="#274b73"/><text x="78" y="146" fill="#fff" font-weight="600">x</text><text x="78" y="167" fill="#cfe2ff" font-size="12">(1.0, 0.5)</text>
-      <rect x="205" y="120" width="86" height="62" rx="10" fill="#7a4a21"/><text x="248" y="146" fill="#fff" font-weight="600">z = Wx+b</text><text x="248" y="167" fill="#ffe1c2" font-size="12">(0.40, 0.15)</text>
-      <rect x="375" y="120" width="86" height="62" rx="10" fill="#2e6f5e"/><text x="418" y="146" fill="#fff" font-weight="600">h = tanh z</text><text x="418" y="167" fill="#c9f5e8" font-size="12">(.380, .149)</text>
-      <rect x="545" y="120" width="86" height="62" rx="10" fill="#6b3a63"/><text x="588" y="146" fill="#fff" font-weight="600">ŷ = v·h+c</text><text x="588" y="167" fill="#ffd7ea" font-size="12">0.218</text>
-      <rect x="665" y="120" width="70" height="62" rx="10" fill="#8a3324"/><text x="700" y="146" fill="#fff" font-weight="600">loss</text><text x="700" y="167" fill="#ffd9d2" font-size="12">0.305</text>
+    <g font-size="14.5">
+      <rect x="35" y="120" width="86" height="62" rx="10" fill="#274b73"/><text x="78" y="146" fill="#fff" font-weight="600">x</text><text x="78" y="167" fill="#cfe2ff" font-size="14.5">(1.0, 0.5)</text>
+      <rect x="205" y="120" width="86" height="62" rx="10" fill="#7a4a21"/><text x="248" y="146" fill="#fff" font-weight="600">z = Wx+b</text><text x="248" y="167" fill="#ffe1c2" font-size="14.5">(0.40, 0.15)</text>
+      <rect x="375" y="120" width="86" height="62" rx="10" fill="#2e6f5e"/><text x="418" y="146" fill="#fff" font-weight="600">h = tanh z</text><text x="418" y="167" fill="#c9f5e8" font-size="14.5">(.380, .149)</text>
+      <rect x="545" y="120" width="86" height="62" rx="10" fill="#6b3a63"/><text x="588" y="146" fill="#fff" font-weight="600">ŷ = v·h+c</text><text x="588" y="167" fill="#ffd7ea" font-size="14.5">0.218</text>
+      <rect x="665" y="120" width="70" height="62" rx="10" fill="#8a3324"/><text x="700" y="146" fill="#fff" font-weight="600">loss</text><text x="700" y="167" fill="#ffd9d2" font-size="14.5">0.305</text>
     </g>
     <!-- forward arrows -->
     <g stroke="#6ee7c8" stroke-width="2.5">
@@ -816,7 +831,7 @@
       <line x1="464" y1="138" x2="540" y2="138" marker-end="url(#arrF-p1)"/>
       <line x1="634" y1="138" x2="660" y2="138" marker-end="url(#arrF-p1)"/>
     </g>
-    <g fill="#6ee7c8" font-size="11.5">
+    <g fill="#6ee7c8" font-size="14.5">
       <text x="162" y="126">W, b</text><text x="332" y="126">tanh</text>
       <text x="502" y="126">v, c</text><text x="647" y="126">½(ŷ−y)²</text>
     </g>
@@ -827,32 +842,32 @@
       <line x1="370" y1="168" x2="297" y2="168" marker-end="url(#arrB-p1)"/>
       <line x1="200" y1="168" x2="127" y2="168" marker-end="url(#arrB-p1)"/>
     </g>
-    <g fill="#ff8ab0" font-size="11.5">
+    <g fill="#ff8ab0" font-size="14.5">
       <text x="647" y="196">1</text>
       <text x="502" y="196">ŷ̄ = −0.782</text>
       <text x="332" y="196">h̄ = (−.469, .313)</text>
       <text x="162" y="196">z̄ = (−.401, .306)</text>
       <text x="78" y="214">x̄ = (−.130, .172)</text>
     </g>
-    <text x="240" y="262" fill="#9aa7ba" font-size="13">adjoint in × local derivative</text>
-    <text x="240" y="284" fill="#9aa7ba" font-size="13">= adjoint out · W̄ = z̄ xᵀ</text>
+    <text x="240" y="262" fill="#9aa7ba" font-size="14.5">adjoint in × local derivative</text>
+    <text x="240" y="284" fill="#9aa7ba" font-size="14.5">= adjoint out · W̄ = z̄ xᵀ</text>
   </g>
 </svg>
-<svg viewBox="335 0 425 330" role="img" aria-label="Computational graph, hidden to loss: forward values and backward adjoints" style="background:#121826;border:1px solid var(--line);border-radius:12px">
+<svg viewBox="528 0 232 330" role="img" aria-label="Computational graph, hidden to loss: forward values and backward adjoints" style="background:#121826;border:1px solid var(--line);border-radius:12px">
   <defs>
     <marker id="arrF-p2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker>
     <marker id="arrB-p2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8ab0"/></marker>
   </defs>
-  <text x="360" y="32" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">forward: values →</text>
-  <text x="360" y="312" fill="#ff8ab0" font-family="system-ui" font-size="15" font-weight="600">backward: adjoints ←</text>
+  <text x="545" y="32" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">forward: values →</text>
+  <text x="545" y="312" fill="#ff8ab0" font-family="system-ui" font-size="15" font-weight="600">backward: adjoints ←</text>
   <g font-family="system-ui" text-anchor="middle">
     <!-- nodes -->
-    <g font-size="14">
-      <rect x="35" y="120" width="86" height="62" rx="10" fill="#274b73"/><text x="78" y="146" fill="#fff" font-weight="600">x</text><text x="78" y="167" fill="#cfe2ff" font-size="12">(1.0, 0.5)</text>
-      <rect x="205" y="120" width="86" height="62" rx="10" fill="#7a4a21"/><text x="248" y="146" fill="#fff" font-weight="600">z = Wx+b</text><text x="248" y="167" fill="#ffe1c2" font-size="12">(0.40, 0.15)</text>
-      <rect x="375" y="120" width="86" height="62" rx="10" fill="#2e6f5e"/><text x="418" y="146" fill="#fff" font-weight="600">h = tanh z</text><text x="418" y="167" fill="#c9f5e8" font-size="12">(.380, .149)</text>
-      <rect x="545" y="120" width="86" height="62" rx="10" fill="#6b3a63"/><text x="588" y="146" fill="#fff" font-weight="600">ŷ = v·h+c</text><text x="588" y="167" fill="#ffd7ea" font-size="12">0.218</text>
-      <rect x="665" y="120" width="70" height="62" rx="10" fill="#8a3324"/><text x="700" y="146" fill="#fff" font-weight="600">loss</text><text x="700" y="167" fill="#ffd9d2" font-size="12">0.305</text>
+    <g font-size="14.5">
+      <rect x="35" y="120" width="86" height="62" rx="10" fill="#274b73"/><text x="78" y="146" fill="#fff" font-weight="600">x</text><text x="78" y="167" fill="#cfe2ff" font-size="14.5">(1.0, 0.5)</text>
+      <rect x="205" y="120" width="86" height="62" rx="10" fill="#7a4a21"/><text x="248" y="146" fill="#fff" font-weight="600">z = Wx+b</text><text x="248" y="167" fill="#ffe1c2" font-size="14.5">(0.40, 0.15)</text>
+      <rect x="375" y="120" width="86" height="62" rx="10" fill="#2e6f5e"/><text x="418" y="146" fill="#fff" font-weight="600">h = tanh z</text><text x="418" y="167" fill="#c9f5e8" font-size="14.5">(.380, .149)</text>
+      <rect x="545" y="120" width="86" height="62" rx="10" fill="#6b3a63"/><text x="588" y="146" fill="#fff" font-weight="600">ŷ = v·h+c</text><text x="588" y="167" fill="#ffd7ea" font-size="14.5">0.218</text>
+      <rect x="665" y="120" width="70" height="62" rx="10" fill="#8a3324"/><text x="700" y="146" fill="#fff" font-weight="600">loss</text><text x="700" y="167" fill="#ffd9d2" font-size="14.5">0.305</text>
     </g>
     <!-- forward arrows -->
     <g stroke="#6ee7c8" stroke-width="2.5">
@@ -861,7 +876,7 @@
       <line x1="464" y1="138" x2="540" y2="138" marker-end="url(#arrF-p2)"/>
       <line x1="634" y1="138" x2="660" y2="138" marker-end="url(#arrF-p2)"/>
     </g>
-    <g fill="#6ee7c8" font-size="11.5">
+    <g fill="#6ee7c8" font-size="14.5">
       <text x="162" y="126">W, b</text><text x="332" y="126">tanh</text>
       <text x="502" y="126">v, c</text><text x="647" y="126">½(ŷ−y)²</text>
     </g>
@@ -872,15 +887,15 @@
       <line x1="370" y1="168" x2="297" y2="168" marker-end="url(#arrB-p2)"/>
       <line x1="200" y1="168" x2="127" y2="168" marker-end="url(#arrB-p2)"/>
     </g>
-    <g fill="#ff8ab0" font-size="11.5">
+    <g fill="#ff8ab0" font-size="14.5">
       <text x="647" y="196">1</text>
       <text x="502" y="196">ŷ̄ = −0.782</text>
       <text x="332" y="196">h̄ = (−.469, .313)</text>
       <text x="162" y="196">z̄ = (−.401, .306)</text>
       <text x="78" y="214">x̄ = (−.130, .172)</text>
     </g>
-    <text x="545" y="262" fill="#9aa7ba" font-size="13">seed: loss adjoint = 1</text>
-    <text x="545" y="284" fill="#9aa7ba" font-size="13">parameter grad: v̄ = ŷ̄ h</text>
+    <text x="545" y="262" fill="#9aa7ba" font-size="14.5">seed: loss adjoint = 1</text>
+    <text x="545" y="284" fill="#9aa7ba" font-size="14.5">parameter grad: v̄ = ŷ̄ h</text>
   </g>
 </svg>
 </div>
@@ -1014,7 +1029,7 @@
     difference</b> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(f(x+h)-f(x-h))/(2h)</annotation></semantics></math></span>, using points on both sides.</p>
   </div>
 
-  <figure class="deffig">
+  <figure class="deffig" style="max-width:798px">
   <svg viewBox="0 0 760 290" role="img" aria-label="Forward and central difference secants against the tangent">
     <line x1="60" y1="250" x2="710" y2="250" stroke="#2a3345"/>
     <path d="M90,240 C260,232 400,185 520,110 C590,66 660,50 705,52" fill="none" stroke="#8ab4ff" stroke-width="3.5"/>
@@ -1026,9 +1041,9 @@
     <text x="270" y="272" fill="#6ee7c8" font="19px system-ui">x−h</text>
     <text x="420" y="272" fill="#e8ecf3" font="19px system-ui">x</text>
     <text x="548" y="272" fill="#ffb454" font="19px system-ui">x+h</text>
-    <text x="572" y="68" fill="#ffb454" font="20px system-ui">forward secant</text>
-    <text x="572" y="118" fill="#6ee7c8" font="20px system-ui">central secant</text>
-    <text x="572" y="144" fill="#e8ecf3" font="20px system-ui">tangent f′(x)</text>
+    <text x="575" y="60" fill="#ffb454" font="18px system-ui" stroke="#121826" stroke-width="5" paint-order="stroke">forward secant</text>
+    <text x="575" y="112" fill="#6ee7c8" font="18px system-ui" stroke="#121826" stroke-width="5" paint-order="stroke">central secant</text>
+    <text x="575" y="140" fill="#e8ecf3" font="18px system-ui" stroke="#121826" stroke-width="5" paint-order="stroke">tangent f′(x)</text>
   </svg>
   <figcaption>The central secant straddles x, so curvature errors on the two sides
   cancel. The forward secant cannot.</figcaption>
@@ -1051,7 +1066,7 @@
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">h=0.1</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.5\times10^{-5}</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">h=0.01</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.5\times10^{-7}</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">h=0.001</annotation></semantics></math></span>,
   reaches about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6\times10^{-11}</annotation></semantics></math></span> near <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">h=10^{-5}</annotation></semantics></math></span>, then <i>worsens</i> to
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.6</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.6\times10^{-9}</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">h=10^{-8}</annotation></semantics></math></span> as roundoff takes over. The figure shows the V-shape. Its minimum is the practical <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>.</p>
-  <figure>
+  <figure style="max-width:798px">
     <canvas id="findiff" width="760" height="400" role="img" aria-label="Interactive finite-difference error against step size"></canvas>
     <figcaption>Figure 2 — Absolute error of forward (orange) and central (teal)
     differences for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math></span>, against step size <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> on log–log axes. Central
@@ -1090,7 +1105,7 @@
   <p><b>Residual connections</b> change the product structure. A residual block
   computes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y=x+F(x)</annotation></semantics></math></span>, whose Jacobian is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><msub><mi>J</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">I+J_F</annotation></semantics></math></span>: identity plus the block Jacobian. The adjoint becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>+</mo><msubsup><mi>J</mi><mi>F</mi><mi mathvariant="normal">⊤</mi></msubsup><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar x=\bar y+J_F^\top\bar y</annotation></semantics></math></span> . An unmodified copy of the signal always flows backwards, however small <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">J_F</annotation></semantics></math></span> is. Products of such terms expand into a sum over paths, including the pure-identity path. Depth adds terms instead of only multiplying factors. That is why residual architectures train at depths plain stacks cannot.</p>
 
-  <figure class="deffig">
+  <figure class="deffig" style="max-width:813px">
   <div class="panels">
     <svg viewBox="0 0 380 175" role="img" aria-label="Adjoint shrinking through layers when each factor is below one">
       <defs><marker id="ah7" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker></defs>
@@ -1134,7 +1149,7 @@
     <li><b>Both:</b> normalisation layers keep activation and adjoint scales sane
     through depth.</li>
   </ul>
-  <figure>
+  <figure style="max-width:798px">
     <canvas id="depth" width="760" height="380" role="img" aria-label="Interactive adjoint magnitude against network depth"></canvas>
     <figcaption>Figure 3 — Adjoint magnitude after passing backwards through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> layers,
     each scaling by a factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>: the product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mi>L</mi></msup></mrow><annotation encoding="application/x-tex">s^L</annotation></semantics></math></span> on a log scale. Only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> very
@@ -1400,7 +1415,7 @@ function setupCanvas(c){const w=c.width,h=c.height;c.width=w*2;c.height=h*2;
     x.moveTo(px(lx0),py(ly0));x.lineTo(px(lx0),py(ly1));x.stroke();
     x.fillStyle='#9aa7ba';x.font='16px system-ui';
     x.fillText('log10 h',W-80,H-16);x.fillText('log10 |error|',12,24);
-    [[true,'#6ee7c8','central'],[false,'#ffb454','forward']].forEach(([cen,col,lab],k)=>{
+    [[false,'#ffb454','forward'],[true,'#6ee7c8','central']].forEach(([cen,col,lab],k)=>{
       x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();
       for(let i=0;i<=200;i++){const lh2=lx0+(lx1-lx0)*i/200;
         const e=Math.max(err(Math.pow(10,lh2),cen),1e-13);
@@ -1420,15 +1435,17 @@ function setupCanvas(c){const w=c.width,h=c.height;c.width=w*2;c.height=h*2;
 (function(){
   const c=document.getElementById('depth');
   const [x,W,H]=setupCanvas(c);
-  const px=v=>70+v/100*(W-100), py=v=>H-45-(v+14)/16*(H-80); // log10 from -14..2
+  const px=v=>70+v/100*(W-100), py=v=>H-45-(v+10)/12*(H-80); // log10 from -10..2
   function draw(){
     const s=+document.getElementById('ds').value, L=+document.getElementById('dl').value;
     document.getElementById('dsOut').textContent=s.toFixed(2);
     document.getElementById('dlOut').textContent=L;
     x.clearRect(0,0,W,H);
     x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=1;
-    x.beginPath();x.moveTo(px(0),py(-14));x.lineTo(px(100),py(-14));
-    x.moveTo(px(0),py(-14));x.lineTo(px(0),py(2));x.stroke();
+    x.beginPath();x.moveTo(px(0),py(-10));x.lineTo(px(100),py(-10));
+    x.moveTo(px(0),py(-10));x.lineTo(px(0),py(2));x.stroke();
+    x.font='15px system-ui';[0,25,50,75,100].forEach(v=>x.fillText(v,px(v)-8,H-24));
+    [0,-5,-10].forEach(v=>x.fillText(v,34,py(v)+5));
     x.fillStyle='#9aa7ba';x.font='16px system-ui';
     x.fillText('depth L',W-80,H-16);x.fillText('log10 |adjoint|',12,24);
     // residual identity path
@@ -1437,17 +1454,17 @@ function setupCanvas(c){const w=c.width,h=c.height;c.width=w*2;c.height=h*2;
     x.fillStyle='#6ee7c8';x.fillText('residual identity path',W-220,py(0)-8);
     // adjoint bars at every 5 layers, up to current depth
     const barW=Math.max(3,(px(5)-px(0))*0.55);
-    for(let l=5;l<=L;l+=5){const v=Math.max(Math.min(l*Math.log10(s),2),-14);
+    for(let l=5;l<=L;l+=5){const v=Math.max(Math.min(l*Math.log10(s),2),-10);
       x.fillStyle=v>=0?'rgba(110,231,200,.55)':'rgba(255,180,84,.55)';
       x.fillRect(px(l)-barW/2,Math.min(py(v),py(0)),barW,Math.abs(py(0)-py(v)));}
     // s^L curve
     x.strokeStyle='#ffb454';x.beginPath();
-    for(let l=0;l<=100;l++){const v=Math.max(l*Math.log10(s),-14);
+    for(let l=0;l<=100;l++){const v=Math.max(l*Math.log10(s),-10);
       l===0?x.moveTo(px(l),py(v)):x.lineTo(px(l),py(Math.min(v,2)));}
-    x.stroke();x.fillStyle='#ffb454';x.fillText('plain stack s^L',W-160,py(-13));
+    x.stroke();x.fillStyle='#ffb454';x.fillText('plain stack sᴸ',W-170,py(-9.2));
     const mag=Math.pow(s,L);
     x.fillStyle='#fff';x.beginPath();
-    x.arc(px(L),py(Math.max(Math.min(Math.log10(mag),2),-14)),5,0,7);x.fill();
+    x.arc(px(L),py(Math.max(Math.min(Math.log10(mag),2),-10)),5,0,7);x.fill();
     document.getElementById('depthReadout').innerHTML=
       'After <b>'+L+'</b> layers at scale <b>'+s.toFixed(2)+'</b>, adjoint magnitude ≈ <b>'+
       mag.toExponential(2)+'</b> of its starting value.';
