@@ -238,7 +238,7 @@
     <li><b>Chapter 3:</b> singular values — how much a transformation stretches space.</li>
   </ul>
   <div class="principle"><h3>The principle of the chapter</h3>
-    <p><b>The chain rule is message passing.</b> Each quantity receives a message: — "the loss changes this fast when you change" — It passes messages back to its inputs, scaled by local derivatives. Gradients, Jacobians and Hessians are the bookkeeping for vectors and curvature.</p>
+    <p><b>The chain rule is message passing.</b> Each quantity receives a message — "the loss changes this fast when you change" — and passes messages back to its inputs, scaled by local derivatives. Gradients, Jacobians and Hessians are the bookkeeping for vectors and curvature.</p>
   </div>
 </section>
 
@@ -277,9 +277,9 @@
     <ellipse cx="590" cy="160" rx="98" ry="58" fill="none" stroke="#8ab4ff" stroke-width="2" opacity=".7"/>
     <ellipse cx="590" cy="160" rx="52" ry="30" fill="none" stroke="#8ab4ff" stroke-width="2" opacity=".45"/>
     <circle cx="665" cy="105" r="6" fill="#ffb454"/>
-    <line x1="665" y1="105" x2="725" y2="58" stroke="#ffb454" stroke-width="3.5" marker-end="url(#ah1-p1)"/>
+    <line x1="665" y1="105" x2="725" y2="58" stroke="#ff8ab0" stroke-width="3.5" marker-end="url(#ah1-p1)"/>
     <line x1="665" y1="105" x2="612" y2="72" stroke="#6ee7c8" stroke-width="3" marker-end="url(#ah1b-p1)"/>
-    <text x="690" y="48" fill="#ffb454" font="600 15px system-ui">∇f</text>
+    <text x="690" y="48" fill="#ff8ab0" font="600 15px system-ui">∇f</text>
     <text x="545" y="62" fill="#6ee7c8" font="16px system-ui">tangent: D=0</text>
     <text x="560" y="272" fill="#9aa7ba" font="16px system-ui">level curves f = const</text>
   </svg>
@@ -298,9 +298,9 @@
     <ellipse cx="590" cy="160" rx="98" ry="58" fill="none" stroke="#8ab4ff" stroke-width="2" opacity=".7"/>
     <ellipse cx="590" cy="160" rx="52" ry="30" fill="none" stroke="#8ab4ff" stroke-width="2" opacity=".45"/>
     <circle cx="665" cy="105" r="6" fill="#ffb454"/>
-    <line x1="665" y1="105" x2="725" y2="58" stroke="#ffb454" stroke-width="3.5" marker-end="url(#ah1-p2)"/>
+    <line x1="665" y1="105" x2="725" y2="58" stroke="#ff8ab0" stroke-width="3.5" marker-end="url(#ah1-p2)"/>
     <line x1="665" y1="105" x2="612" y2="72" stroke="#6ee7c8" stroke-width="3" marker-end="url(#ah1b-p2)"/>
-    <text x="690" y="48" fill="#ffb454" font="600 15px system-ui">∇f</text>
+    <text x="690" y="48" fill="#ff8ab0" font="600 15px system-ui">∇f</text>
     <text x="545" y="62" fill="#6ee7c8" font="16px system-ui">tangent: D=0</text>
     <text x="560" y="272" fill="#9aa7ba" font="16px system-ui">level curves f = const</text>
   </svg>
@@ -326,16 +326,16 @@
 
   <figure class="deffig">
   <svg viewBox="0 0 760 250" role="img" aria-label="Directional derivative as projection of gradient onto a unit direction">
-    <defs><marker id="ah2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker>
+    <defs><marker id="ah2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8ab0"/></marker>
     <marker id="ah2b" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker>
     <marker id="ah2c" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8ab0"/></marker></defs>
     <line x1="90" y1="205" x2="700" y2="205" stroke="#2a3345"/>
-    <line x1="150" y1="205" x2="470" y2="55" stroke="#ffb454" stroke-width="4" marker-end="url(#ah2)"/>
+    <line x1="150" y1="205" x2="470" y2="55" stroke="#ff8ab0" stroke-width="4" marker-end="url(#ah2)"/>
     <line x1="150" y1="205" x2="610" y2="120" stroke="#6ee7c8" stroke-width="4" marker-end="url(#ah2b)"/>
     <line x1="150" y1="205" x2="438" y2="152" stroke="#ff8ab0" stroke-width="6" marker-end="url(#ah2c)"/>
     <line x1="470" y1="55" x2="438" y2="152" stroke="#9aa7ba" stroke-dasharray="5 5"/>
     <circle cx="150" cy="205" r="6" fill="#e8ecf3"/>
-    <text x="455" y="42" fill="#ffb454" font="600 21px system-ui">∇f</text>
+    <text x="455" y="42" fill="#ff8ab0" font="600 21px system-ui">∇f</text>
     <text x="618" y="112" fill="#6ee7c8" font="600 22px system-ui">u (unit)</text>
     <text x="285" y="190" fill="#ff8ab0" font="600 21px system-ui">projection = ∇f · u = Dᵤf</text>
     <text x="120" y="232" fill="#9aa7ba" font="18px system-ui">x</text>
@@ -371,7 +371,7 @@
     <li><b>Level sets:</b> gradient perpendicular; directional derivative zero along them.</li>
   </ul>
   <figure>
-    <canvas id="gradfield" width="760" height="460"></canvas>
+    <canvas id="gradfield" width="760" height="460" role="img" aria-label="Interactive gradient field with directional derivative and descent trail"></canvas>
     <figcaption>Figure 1 — Level sets of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mi>y</mi><mo>+</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x,y)=x^2+3xy+2y^2</annotation></semantics></math></span> with gradient arrows.
     Drag the point, use the sliders, or press Play to follow gradient descent (−∇f) with its trail: the thick arrow is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\nabla f</annotation></semantics></math></span> at that point,
     always perpendicular to the level curve through it. The readout compares the
@@ -441,7 +441,7 @@
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">(</mo><mn>2</mn><mo>⋅</mo><mn>0.01</mn><mo>+</mo><mn>8</mn><mo>⋅</mo><mn>0.01</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\tfrac12(2\cdot0.01+8\cdot0.01)=0.05</annotation></semantics></math></span>, predicting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.45</mn></mrow><annotation encoding="application/x-tex">4.45</annotation></semantics></math></span> — exact, because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span>
   <i>is</i> quadratic and the expansion terminates. For non-quadratic losses the
   quadratic model is an approximation whose error grows like <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>h</mi><msup><mi mathvariant="normal">∥</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\|h\|^3</annotation></semantics></math></span>, which is why
-  trust regions exist.</p>
+  damped Newton variants exist.</p>
   <div class="note"><p><b>Convention warning.</b> Some authors define the quadratic model
   without the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math></span>, absorbing it into <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span>. This book writes
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>h</mi><mi mathvariant="normal">⊤</mi></msup><mi>H</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\tfrac12 h^\top H h</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> the matrix of second partials. Check the convention before checking the algebra in any other source.</p></div>
@@ -643,7 +643,7 @@
   Along an eigenvector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> with eigenvalue <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>, this is exactly <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>:
   <b>eigenvalues are principal curvatures</b>, the second derivatives along the
   landscape's natural axes. This is Chapter 2's quadratic-form picture applied to the Hessian: all eigenvalues positive means the local quadratic model is a bowl, curving up in every direction; mixed signs mean a saddle, up along some axes and down along others. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x,y)=x^2+4y^2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>8</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H=\mathrm{diag}(2,8)</annotation></semantics></math></span>: curvature
-  2 along <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, 8 along <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, condition number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>8</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\kappa=8/2=4</annotation></semantics></math></span> . The valley is four times steeper across than along. Chapter 5 turns that ratio into learning-rate limits.</p>
+  2 along <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, 8 along <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, condition number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>8</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\kappa=8/2=4</annotation></semantics></math></span> . The curvature across the valley is four times the curvature along it. Chapter 5 turns that ratio into learning-rate limits.</p>
   <div class="def"><h3>Definition — critical point, positive definite</h3>
     <p>A <b>critical point</b> is a point where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>f</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nabla f=0</annotation></semantics></math></span>: flat in every direction,
     to first order. A symmetric matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> is <b>positive definite</b> if
@@ -730,7 +730,7 @@
   <details class="breakout"><summary>Breakout — Newton's method preview</summary>
     <p>Trust the quadratic model completely and its minimum has a closed form. Minimising <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">∇</mi><msup><mi>f</mi><mi mathvariant="normal">⊤</mi></msup><mi>h</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>h</mi><mi mathvariant="normal">⊤</mi></msup><mi>H</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">f(x)+\nabla f^\top h+\tfrac12 h^\top Hh</annotation></semantics></math></span> over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> means
     setting its gradient <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>f</mi><mo>+</mo><mi>H</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\nabla f+Hh</annotation></semantics></math></span> to zero, giving the <b>Newton step</b>
-    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo>−</mo><msup><mi>H</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi mathvariant="normal">∇</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">h=-H^{-1}\nabla f</annotation></semantics></math></span>. On a pure quadratic, one step lands on the minimum, whatever the condition number. The catch is cost and fragility. Forming and inverting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><msup><mn>0</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">10^8</annotation></semantics></math></span> parameters is impossible. Away from a minimum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> may be indefinite. The model's "minimum" is then a saddle direction. Chapter 5 covers the compromises: momentum, Adam, quasi-Newton methods, trust regions.</p>
+    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo>−</mo><msup><mi>H</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi mathvariant="normal">∇</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">h=-H^{-1}\nabla f</annotation></semantics></math></span>. On a pure quadratic, one step lands on the minimum, whatever the condition number. The catch is cost and fragility. Forming and inverting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><msup><mn>0</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">10^8</annotation></semantics></math></span> parameters is impossible. Away from a minimum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> may be indefinite. The model's "minimum" is then a saddle direction. Chapter 5 covers the practical compromises: momentum, Adam, and preconditioning.</p>
   </details>
 </section>
 
@@ -794,11 +794,11 @@
 <div class="panels">
 <svg style="flex:1.13 1 320px;background:#121826;border:1px solid var(--line);border-radius:12px" viewBox="0 0 480 330" role="img" aria-label="Computational graph, input to hidden: forward values and backward adjoints">
   <defs>
-    <marker id="arrF-p1" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker>
-    <marker id="arrB-p1" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker>
+    <marker id="arrF-p1" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker>
+    <marker id="arrB-p1" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8ab0"/></marker>
   </defs>
-  <text x="30" y="32" fill="#ffb454" font-family="system-ui" font-size="15" font-weight="600">forward: values →</text>
-  <text x="30" y="312" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">backward: adjoints ←</text>
+  <text x="30" y="32" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">forward: values →</text>
+  <text x="30" y="312" fill="#ff8ab0" font-family="system-ui" font-size="15" font-weight="600">backward: adjoints ←</text>
   <g font-family="system-ui" text-anchor="middle">
     <!-- nodes -->
     <g font-size="14">
@@ -809,24 +809,24 @@
       <rect x="665" y="120" width="70" height="62" rx="10" fill="#8a3324"/><text x="700" y="146" fill="#fff" font-weight="600">loss</text><text x="700" y="167" fill="#ffd9d2" font-size="12">0.305</text>
     </g>
     <!-- forward arrows -->
-    <g stroke="#ffb454" stroke-width="2.5">
+    <g stroke="#6ee7c8" stroke-width="2.5">
       <line x1="124" y1="138" x2="200" y2="138" marker-end="url(#arrF-p1)"/>
       <line x1="294" y1="138" x2="370" y2="138" marker-end="url(#arrF-p1)"/>
       <line x1="464" y1="138" x2="540" y2="138" marker-end="url(#arrF-p1)"/>
       <line x1="634" y1="138" x2="660" y2="138" marker-end="url(#arrF-p1)"/>
     </g>
-    <g fill="#ffb454" font-size="11.5">
+    <g fill="#6ee7c8" font-size="11.5">
       <text x="162" y="126">W, b</text><text x="332" y="126">tanh</text>
       <text x="502" y="126">v, c</text><text x="647" y="126">½(ŷ−y)²</text>
     </g>
     <!-- backward arrows -->
-    <g stroke="#6ee7c8" stroke-width="2.5">
+    <g stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5">
       <line x1="660" y1="168" x2="637" y2="168" marker-end="url(#arrB-p1)"/>
       <line x1="540" y1="168" x2="467" y2="168" marker-end="url(#arrB-p1)"/>
       <line x1="370" y1="168" x2="297" y2="168" marker-end="url(#arrB-p1)"/>
       <line x1="200" y1="168" x2="127" y2="168" marker-end="url(#arrB-p1)"/>
     </g>
-    <g fill="#6ee7c8" font-size="11.5">
+    <g fill="#ff8ab0" font-size="11.5">
       <text x="647" y="196">1</text>
       <text x="502" y="196">ŷ̄ = −0.782</text>
       <text x="332" y="196">h̄ = (−.469, .313)</text>
@@ -839,11 +839,11 @@
 </svg>
 <svg viewBox="335 0 425 330" role="img" aria-label="Computational graph, hidden to loss: forward values and backward adjoints" style="background:#121826;border:1px solid var(--line);border-radius:12px">
   <defs>
-    <marker id="arrF-p2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker>
-    <marker id="arrB-p2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker>
+    <marker id="arrF-p2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker>
+    <marker id="arrB-p2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8ab0"/></marker>
   </defs>
-  <text x="360" y="32" fill="#ffb454" font-family="system-ui" font-size="15" font-weight="600">forward: values →</text>
-  <text x="360" y="312" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">backward: adjoints ←</text>
+  <text x="360" y="32" fill="#6ee7c8" font-family="system-ui" font-size="15" font-weight="600">forward: values →</text>
+  <text x="360" y="312" fill="#ff8ab0" font-family="system-ui" font-size="15" font-weight="600">backward: adjoints ←</text>
   <g font-family="system-ui" text-anchor="middle">
     <!-- nodes -->
     <g font-size="14">
@@ -854,24 +854,24 @@
       <rect x="665" y="120" width="70" height="62" rx="10" fill="#8a3324"/><text x="700" y="146" fill="#fff" font-weight="600">loss</text><text x="700" y="167" fill="#ffd9d2" font-size="12">0.305</text>
     </g>
     <!-- forward arrows -->
-    <g stroke="#ffb454" stroke-width="2.5">
+    <g stroke="#6ee7c8" stroke-width="2.5">
       <line x1="124" y1="138" x2="200" y2="138" marker-end="url(#arrF-p2)"/>
       <line x1="294" y1="138" x2="370" y2="138" marker-end="url(#arrF-p2)"/>
       <line x1="464" y1="138" x2="540" y2="138" marker-end="url(#arrF-p2)"/>
       <line x1="634" y1="138" x2="660" y2="138" marker-end="url(#arrF-p2)"/>
     </g>
-    <g fill="#ffb454" font-size="11.5">
+    <g fill="#6ee7c8" font-size="11.5">
       <text x="162" y="126">W, b</text><text x="332" y="126">tanh</text>
       <text x="502" y="126">v, c</text><text x="647" y="126">½(ŷ−y)²</text>
     </g>
     <!-- backward arrows -->
-    <g stroke="#6ee7c8" stroke-width="2.5">
+    <g stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5">
       <line x1="660" y1="168" x2="637" y2="168" marker-end="url(#arrB-p2)"/>
       <line x1="540" y1="168" x2="467" y2="168" marker-end="url(#arrB-p2)"/>
       <line x1="370" y1="168" x2="297" y2="168" marker-end="url(#arrB-p2)"/>
       <line x1="200" y1="168" x2="127" y2="168" marker-end="url(#arrB-p2)"/>
     </g>
-    <g fill="#6ee7c8" font-size="11.5">
+    <g fill="#ff8ab0" font-size="11.5">
       <text x="647" y="196">1</text>
       <text x="502" y="196">ŷ̄ = −0.782</text>
       <text x="332" y="196">h̄ = (−.469, .313)</text>
@@ -883,7 +883,7 @@
   </g>
 </svg>
 </div>
-<figcaption>Figure — One graph, two passes, using the tiny network from Section 7. Orange carries values forward. Teal carries adjoints backward: the sensitivity of the loss to each quantity. Notice the seed: the loss adjoint is 1, and every other adjoint is built from it by local multiplications. Parameter gradients are by-products of the backward pass, not a separate computation.</figcaption>
+<figcaption>Figure — One graph, two passes, using the tiny network from Section 7. Teal solid arrows carry values forward. Pink dashed arrows carry adjoints backward: the sensitivity of the loss to each quantity. Notice the seed: the loss adjoint is 1, and every other adjoint is built from it by local multiplications. Parameter gradients are by-products of the backward pass, not a separate computation.</figcaption>
 </figure>
 <p>Direction matters. Count the cost. Suppose the loss depends on
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><msup><mn>0</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">n=10^8</annotation></semantics></math></span> parameters through a computation costing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> operations. Forward mode propagates one perturbation direction per pass. The full gradient takes
@@ -1040,7 +1040,7 @@
     <p>So the central difference errs by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h^2)</annotation></semantics></math></span>, while the same expansion shows the
     forward difference errs by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>h</mi><mn>2</mn></mfrac><msup><mi>f</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tfrac{h}{2}f&#x27;&#x27;(x)=O(h)</annotation></semantics></math></span>. Halving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> quarters the
     central error but only halves the forward error. <b>Memorise the technique:</b>
-    symmetry cancels even terms — Antithetic variates use the same move.</p>
+    symmetry cancels even terms — Antithetic variates — pairing each random draw with its mirror image so errors cancel — use the same move.</p>
   </div>
   <p>But <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> cannot shrink forever. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x+h)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x-h)</annotation></semantics></math></span> come from floating-point arithmetic. Subtracting nearly equal numbers destroys significant digits: catastrophic cancellation. Truncation error falls like <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">h^2</annotation></semantics></math></span> while roundoff grows like <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi mathvariant="normal">/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\varepsilon/h</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>≈</mo><mn>2</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\varepsilon\approx2\times10^{-16}</annotation></semantics></math></span> in double
   precision. Balance the two. The optimal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> around <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ε</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup><mo>≈</mo><mn>6</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\varepsilon^{1/3}\approx
@@ -1051,7 +1051,7 @@
   reaches about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6\times10^{-11}</annotation></semantics></math></span> near <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">h=10^{-5}</annotation></semantics></math></span>, then <i>worsens</i> to
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.6</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.6\times10^{-9}</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">h=10^{-8}</annotation></semantics></math></span> as roundoff takes over. The figure shows the V-shape. Its minimum is the practical <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>.</p>
   <figure>
-    <canvas id="findiff" width="760" height="400"></canvas>
+    <canvas id="findiff" width="760" height="400" role="img" aria-label="Interactive finite-difference error against step size"></canvas>
     <figcaption>Figure 2 — Absolute error of forward (orange) and central (teal)
     differences for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math></span>, against step size <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> on log–log axes. Central
     differences fall with slope 2, forward with slope 1, until floating-point roundoff
@@ -1134,7 +1134,7 @@
     through depth.</li>
   </ul>
   <figure>
-    <canvas id="depth" width="760" height="380"></canvas>
+    <canvas id="depth" width="760" height="380" role="img" aria-label="Interactive adjoint magnitude against network depth"></canvas>
     <figcaption>Figure 3 — Adjoint magnitude after passing backwards through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> layers,
     each scaling by a factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>: the product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mi>L</mi></msup></mrow><annotation encoding="application/x-tex">s^L</annotation></semantics></math></span> on a log scale. Only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> very
     close to 1 survives depth; sigmoid layers (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≤</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">s\le0.25</annotation></semantics></math></span>) vanish almost immediately.
@@ -1335,9 +1335,9 @@ function setupCanvas(c){const w=c.width,h=c.height;c.width=w*2;c.height=h*2;
     // chosen point, gradient arrow, direction arrow
     const g=grad(gx,gy),gn=Math.hypot(g[0],g[1]);
     const u=[Math.cos(th),Math.sin(th)];
-    x.strokeStyle='#ff8ab0';x.lineWidth=2.5;x.beginPath();
+    x.strokeStyle='#ffb454';x.lineWidth=2.5;x.beginPath();
     x.moveTo(px(gx),py(gy));x.lineTo(px(gx+u[0]*0.55),py(gy+u[1]*0.55));x.stroke();
-    x.strokeStyle='#ffb454';x.lineWidth=3.5;x.beginPath();
+    x.strokeStyle='#ff8ab0';x.lineWidth=3.5;x.beginPath();
     x.moveTo(px(gx),py(gy));
     x.lineTo(px(gx+g[0]/Math.max(gn,1e-9)*0.7),py(gy+g[1]/Math.max(gn,1e-9)*0.7));x.stroke();
     x.fillStyle='#fff';x.beginPath();x.arc(px(gx),py(gy),5,0,7);x.fill();
@@ -1345,7 +1345,7 @@ function setupCanvas(c){const w=c.width,h=c.height;c.width=w*2;c.height=h*2;
     document.getElementById('gradReadout').innerHTML=
       'f = <b>'+f(gx,gy).toFixed(3)+'</b> · ∇f = <b>('+g[0].toFixed(2)+', '+g[1].toFixed(2)+
       ')</b> · ‖∇f‖ = <b>'+gn.toFixed(3)+'</b> · directional derivative D<sub>u</sub>f = <b>'+
-      du.toFixed(3)+'</b> (pink direction; orange arrow is ∇f)'+(steps?' · descent steps <b>'+steps+'</b>':'');
+      du.toFixed(3)+'</b> (amber direction; pink arrow is ∇f)'+(steps?' · descent steps <b>'+steps+'</b>':'');
   }
   const gxEl=document.getElementById('gx'),gyEl=document.getElementById('gy');
   const playBtn=document.getElementById('gradPlay');

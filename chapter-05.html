@@ -257,8 +257,8 @@
   <div class="tag">2 · The model surface</div>
   <h2>The quadratic model</h2>
   <p>Near any point, a smooth loss looks like its Taylor expansion (Chapter 4):
-  constant, plus linear, plus quadratic. Dropping the constant and keeping the rest
-  Keep the linear and quadratic terms. That is the <b>quadratic model</b>:</p>
+  constant, plus linear, plus quadratic. Dropping the constant and keeping the
+  linear and quadratic terms gives the <b>quadratic model</b>:</p>
   <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>x</mi><mi mathvariant="normal">⊤</mi></msup><mi>H</mi><mi>x</mi><mo>−</mo><msup><mi>b</mi><mi mathvariant="normal">⊤</mi></msup><mi>x</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(x)=\tfrac12 x^\top Hx-b^\top x+c</annotation></semantics></math></span></div>
   <p>Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">x\in\mathbb{R}^d</annotation></semantics></math></span> is the parameter vector, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> is a symmetric
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>×</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">d\times d</annotation></semantics></math></span> matrix (the curvature), <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> is a vector (the tilt), and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> a
@@ -467,7 +467,7 @@
   direction anywhere in the network throttles learning everywhere.</p>
 
   <figure>
-    <canvas id="valley" width="760" height="440"></canvas>
+    <canvas id="valley" width="760" height="440" role="img" aria-label="Interactive gradient descent in an ill-conditioned valley"></canvas>
     <div class="grid" style="margin-top:14px">
       <div class="controls">
         <label>Condition number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span> <output id="kOut"></output>
@@ -637,11 +637,12 @@
     <li>Steep coordinates (large gradients) take smaller effective steps.</li>
     <li>Quiet coordinates take larger ones.</li>
   </ul>
-  <p>In Section 3's language: a cheap diagonal approximation to preconditioning.
-  It repairs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span> without forming the Hessian. The family:</p>
+  <p>This is <b>preconditioning</b> — rescaling the geometry so the problem looks
+  better conditioned before stepping (defined fully in Section 10) — in its cheap
+  diagonal form. It repairs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span> without forming the Hessian. The family:</p>
   <ul>
     <li><b>AdaGrad</b> — accumulates squared gradients forever. Steps only shrink.
-    Good for sparse features, fatal for long training.</li>
+    Good for sparse features, but on long nonconvex training the ever-shrinking steps can stall progress.</li>
     <li><b>RMSProp</b> — exponential moving average instead of a sum. Old gradients fade.</li>
     <li><b>Adam</b> — RMSProp's rescaling plus momentum's averaging, plus bias
     correction (derived below).</li>
@@ -718,7 +719,7 @@
   half-precision training.</p>
 
   <figure>
-    <canvas id="race" width="760" height="420"></canvas>
+    <canvas id="race" width="760" height="420" role="img" aria-label="Interactive optimiser race: SGD, momentum and Adam"></canvas>
     <div class="grid" style="margin-top:14px">
       <div class="controls">
         <label>Condition number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span> <output id="rKOut"></output>
@@ -785,7 +786,7 @@
 
   <p>Noise has a second consequence: a <b>noise floor</b>. Near a minimum the true
   gradient vanishes but the minibatch gradient does not. Constant-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> SGD bounces
-  around the minimum in a ball whose radius grows with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\eta\sigma^2/B</annotation></semantics></math></span>. It never settles.
+  around the minimum in a ball whose radius grows with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>η</mi><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>B</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\eta\sigma^2/B}</annotation></semantics></math></span>. It never settles.
   Remedies:</p>
   <ul>
     <li><b>Decay <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span></b> over time — shrinks the ball.</li>
@@ -820,7 +821,7 @@
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>η</mi><mi>max</mi><mo>⁡</mo></msub><mo>+</mo><msub><mi>η</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(\eta_{\max}+\eta_{\min})/2</annotation></semantics></math></span>. Figure 3 plots both with a warmup phase.</p>
 
   <figure>
-    <canvas id="sched" width="760" height="320"></canvas>
+    <canvas id="sched" width="760" height="320" role="img" aria-label="Interactive learning-rate schedules with warmup and decay"></canvas>
     <div class="controls" style="margin-top:14px">
       <label>Warmup fraction of training <output id="wOut"></output>
         <input type="range" id="wSlider" min="0" max="0.3" step="0.01" value="0.05"></label>

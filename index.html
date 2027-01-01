@@ -169,7 +169,11 @@
   .eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;justify-items:center}
   @media (max-width:700px){.eq-grid{gap:14px 6px}}
 </style>
-</head><body><main>
+<style>
+  main.wrap{max-width:940px;margin:0 auto;padding:28px 20px 80px}
+  @media (max-width:700px){main.wrap{padding:20px 16px 48px}}
+</style>
+</head><body><main class="wrap">
 <header>
   <div class="kicker">An interactive mini-book</div>
   <h1>Essential Maths for AI</h1>
@@ -177,8 +181,9 @@
   actually recurs in modern ML/AI engineering, explained through geometry, physics
   and information. Every concept is defined before it is used, every load-bearing
   result is derived line by line, and every chapter ends with practice questions
-  and worked solutions. Every visualisation is live: drag the sliders and watch
-  the mathematics move.</p>
+  and worked solutions. Many visualisations are live — drag the sliders and watch
+  the mathematics move — alongside static diagrams where a fixed picture
+  teaches better.</p>
 </header>
 <nav class="toc">
   <a href="chapter-01.html"><b>Chapter 1 — Vectors, dot products, norms, projections.</b>
@@ -191,6 +196,8 @@
   Sensitivity and the chain rule as message passing. Autograd, dead and exploding gradients.</a><br>
   <a href="chapter-05.html"><b>Chapter 5 — Optimisation landscapes and curvature.</b>
   Energy surfaces, conditioning, momentum as physics. Learning rates, Adam, warmup, clipping.</a>
+  <a href="visual-language.html"><b>Visual language for AI/ML maths.</b>
+  The colour, shape and motion conventions used in every figure in the book.</a><br>
 </nav>
 <p>Read in order: each chapter uses only what earlier chapters defined. Chapters 6–14 —
 probability, the objective-function family tree, information theory, softmax geometry,

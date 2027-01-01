@@ -204,6 +204,12 @@
   .defpanels .op{align-self:center;font:600 22px system-ui;color:#9aa3b2}
   .panel-note{text-align:center;font:500 15px system-ui;line-height:1.55;margin-top:8px}
 </style>
+<style>
+  figure.mmfig{width:min(760px,94vw)}
+  figure.mmfig .defpanels{flex-wrap:nowrap}
+  figure.mmfig .defpanels svg{flex:1 1 0;min-width:0}
+  @media (max-width:700px){figure.mmfig{width:100%}figure.mmfig .defpanels{flex-wrap:wrap}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -372,7 +378,7 @@
 </ul>
 <p>Chapter 3 turns that observation
   into the definition of rank.</p>
-  <figure>
+  <figure class="mmfig">
 <div class="defpanels" role="img" aria-label="Matrix multiplication shapes diagram">
     <svg viewBox="20 5 170 235" role="img" aria-label="A, 3 by 4">
 <text x="105" y="28" text-anchor="middle" font="600 17px system-ui" fill="#6ab0f5">A</text>
@@ -903,13 +909,14 @@
   <li><b>positive definite</b> (PD) if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) &gt; 0</annotation></semantics></math></span> for every non-zero <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>;</li>
   <li><b>positive semidefinite</b> (PSD) if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) \ge 0</annotation></semantics></math></span> for all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>;</li>
   <li><b>negative definite</b> (ND) if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) &lt; 0</annotation></semantics></math></span> for every non-zero <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>;</li>
+  <li><b>negative semidefinite</b> (NSD) if <i>f</i>(<i>x</i>) ≤ 0 for all <i>x</i>;</li>
   <li><b>indefinite</b> if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span> takes both signs.</li>
 </ul>
 <p>Note <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(0) = 0</annotation></semantics></math></span> always. The
     question is what happens in every other direction.</p>
   
   <figure class="defdiagram"><div class="defpanels quad"><svg viewBox="0 0 185 195" role="img" aria-label="Positive definite: elliptical level sets, minimum"><text x="90" y="26" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">PD</text><text x="90" y="44" font-size="15" fill="#9aa7ba" text-anchor="middle">all λ &gt; 0</text><ellipse cx="90" cy="115" rx="62" ry="34" fill="none" stroke="#6ee7c8" stroke-width="2.5"/><ellipse cx="90" cy="115" rx="42" ry="23" fill="none" stroke="#6ee7c8" stroke-width="2.5"/><ellipse cx="90" cy="115" rx="22" ry="12" fill="none" stroke="#6ee7c8" stroke-width="2.5"/><circle cx="90" cy="115" r="4" fill="#e8ecf3"/><text x="90" y="173" font-size="16" fill="#6ee7c8" text-anchor="middle">minimum</text></svg><svg viewBox="185 0 185 195" role="img" aria-label="Positive semidefinite: parallel lines, flat trough"><text x="275" y="26" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">PSD</text><text x="275" y="44" font-size="15" fill="#9aa7ba" text-anchor="middle">λ ≥ 0, some 0</text><line x1="220" y1="62" x2="220" y2="168" stroke="#8ab4ff" stroke-width="2.5"/><line x1="245" y1="62" x2="245" y2="168" stroke="#8ab4ff" stroke-width="2.5"/><line x1="275" y1="62" x2="275" y2="168" stroke="#8ab4ff" stroke-width="2.5"/><line x1="305" y1="62" x2="305" y2="168" stroke="#8ab4ff" stroke-width="2.5"/><line x1="330" y1="62" x2="330" y2="168" stroke="#8ab4ff" stroke-width="2.5"/><text x="275" y="173" font-size="16" fill="#8ab4ff" text-anchor="middle">flat trough</text></svg><svg viewBox="370 0 185 195" role="img" aria-label="Indefinite: hyperbolic level sets, saddle"><text x="460" y="26" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">Indefinite</text><text x="460" y="44" font-size="15" fill="#9aa7ba" text-anchor="middle">mixed signs</text><path d="M 395 101 Q 460 115 525 101" fill="none" stroke="#ffb454" stroke-width="2.5"/><path d="M 395 129 Q 460 115 525 129" fill="none" stroke="#ff8ab0" stroke-width="2.5"/><path d="M 395 85 Q 460 115 525 85" fill="none" stroke="#ffb454" stroke-width="2.5"/><path d="M 395 145 Q 460 115 525 145" fill="none" stroke="#ff8ab0" stroke-width="2.5"/><path d="M 395 67 Q 460 115 525 67" fill="none" stroke="#ffb454" stroke-width="2.5"/><path d="M 395 163 Q 460 115 525 163" fill="none" stroke="#ff8ab0" stroke-width="2.5"/><circle cx="460" cy="115" r="4" fill="#e8ecf3"/><text x="460" y="173" font-size="16" fill="#ffb454" text-anchor="middle">saddle</text></svg><svg viewBox="555 0 205 195" role="img" aria-label="Negative definite: elliptical level sets, maximum"><text x="645" y="26" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">ND</text><text x="645" y="44" font-size="15" fill="#9aa7ba" text-anchor="middle">all λ &lt; 0</text><ellipse cx="645" cy="115" rx="62" ry="34" fill="none" stroke="#ff8ab0" stroke-width="2.5"/><ellipse cx="645" cy="115" rx="42" ry="23" fill="none" stroke="#ff8ab0" stroke-width="2.5"/><ellipse cx="645" cy="115" rx="22" ry="12" fill="none" stroke="#ff8ab0" stroke-width="2.5"/><circle cx="645" cy="115" r="4" fill="#e8ecf3"/><text x="645" y="173" font-size="16" fill="#ff8ab0" text-anchor="middle">maximum</text></svg></div>
-    <figcaption>Figure — eigenvalue signs decide the surface: bowl, trough, saddle or cap. Level sets shown; the full contour picture returns below.</figcaption></figure>
+    <figcaption>Figure — eigenvalue signs decide the surface: bowl, trough, saddle, cap or ridge (NSD, the mirror of PSD, is in the table below). Level sets shown; the full contour picture returns below.</figcaption></figure>
 </div>
 
   <h3>Eigen-directions uncouple the bowl</h3>
@@ -935,13 +942,15 @@
         <td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><annotation encoding="application/x-tex">\left(\begin{array}{cc}1&amp;2\\2&amp;1\end{array}\right)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>3</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 3, -1</annotation></semantics></math></span></td></tr>
     <tr><td>all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">&lt; 0</annotation></semantics></math></span></td><td>negative definite</td><td>cap; unique maximum at origin</td><td>upside-down bowl</td>
         <td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>2</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>2</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><annotation encoding="application/x-tex">\left(\begin{array}{cc}-2&amp;1\\1&amp;-2\end{array}\right)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\lambda = -1, -3</annotation></semantics></math></span></td></tr>
+    <tr><td>all ≤ 0, some = 0</td><td>negative semidefinite</td><td>flat ridge; maximum along a line</td><td>upside-down rain gutter</td>
+        <td>(−1 −1; −1 −1), λ = −2, 0</td></tr>
   </table>
 
   <figure>
     <canvas id="qlCanvas" width="760" height="440" aria-label="Interactive quadratic landscape explorer"></canvas>
     <div class="ix-controls">
-      <label>λ₁ (curvature, amber axis) <input type="range" id="qlL1" min="-4" max="4" step="0.1" value="4"><output id="qlL1o"></output></label>
-      <label>λ₂ (curvature, pink axis) <input type="range" id="qlL2" min="-4" max="4" step="0.01" value="2"><output id="qlL2o"></output></label>
+      <label>λ₁ (eigenvalue; curvature 2λ₁, amber axis) <input type="range" id="qlL1" min="-4" max="4" step="0.1" value="4"><output id="qlL1o"></output></label>
+      <label>λ₂ (eigenvalue; curvature 2λ₂, pink axis) <input type="range" id="qlL2" min="-4" max="4" step="0.01" value="2"><output id="qlL2o"></output></label>
       <label>θ (eigen-axis angle, degrees) <input type="range" id="qlTh" min="-90" max="90" step="1" value="45"><output id="qlTho"></output></label>
     </div>
     <div class="ix-presets">
@@ -1080,7 +1089,7 @@
     elliptical contours, minimum at the centre; the ellipse is short along the steep
     eigen-direction. Second panel: indefinite, hyperbolic contours, a saddle. Third panel:
     positive semidefinite, parallel contours, a flat trough. In each panel the
-    arrows are eigen-directions and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> is the curvature along them.</figcaption>
+    arrows are eigen-directions; each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> is the <b>eigenvalue</b> along its direction; the curvature (second derivative) along that direction is 2λ, since the Hessian is 2<i>A</i>.</figcaption>
   </figure>
 
   <h3>Gradient, Hessian, and the shifted bowl</h3>
@@ -1146,7 +1155,7 @@
   </figure>
 
 
-  <h3>The Rayleigh quotient: curvature in a direction</h3>
+  <h3>The Rayleigh quotient: half the curvature in a direction</h3>
   <figure class="defdiagram"><div class="defpanels" role="img" aria-label="Rayleigh quotient between extreme eigenvalues">
     <svg viewBox="15 5 330 215" role="img" aria-label="Direction u on the unit circle">
 <text x="30" y="28" font-size="15" fill="#e8ecf3" font-weight="700">Direction u on the unit circle</text>
@@ -1187,7 +1196,7 @@
 <defs><marker id="ah71" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs>
 </svg>
     </div><div class="panel-note" style="color:#9aa7ba">Always between λmin and λmax; the ends are hit at eigenvectors.</div>
-    <figcaption>Figure — pick a direction u. The quotient reports curvature along it, trapped between the extreme eigenvalues.</figcaption></figure>
+    <figcaption>Figure — pick a direction u. The quotient reports the eigenvalue-like value along it — half the curvature, since curvature is twice the quotient — trapped between the extreme eigenvalues.</figcaption></figure>
 
   <p>Pick a unit vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>. The value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi mathvariant="normal">⊤</mi></msup><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x^\top A x</annotation></semantics></math></span> is the height of the surface
   one unit from the origin in direction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, and twice that is the curvature along
@@ -1203,8 +1212,7 @@
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>min</mi><mo>⁡</mo></msub><mo>≤</mo><mi>R</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">\lambda_{\min} \le R(x) \le \lambda_{\max}</annotation></semantics></math></span>, with equality at the corresponding
   eigenvectors.</li>
 </ul>
-<p>The maximum curvature direction is the top eigenvector; the minimum
-  is the bottom one. Example: running example, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x=(3,4)</annotation></semantics></math></span>:
+<p>The direction of maximum curvature (2λ<sub>max</sub>) is the top eigenvector; the direction of minimum curvature (2λ<sub>min</sub>) is the bottom one. Example: running example, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x=(3,4)</annotation></semantics></math></span>:
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi mathvariant="normal">⊤</mi></msup><mi>A</mi><mi>x</mi><mo>=</mo><mn>99</mn></mrow><annotation encoding="application/x-tex">x^\top Ax=99</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi mathvariant="normal">⊤</mi></msup><mi>x</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">x^\top x=25</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>99</mn><mi mathvariant="normal">/</mi><mn>25</mn><mo>=</mo><mn>3.96</mn></mrow><annotation encoding="application/x-tex">R(x)=99/25=3.96</annotation></semantics></math></span>, close to
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\lambda_{\max}=4</annotation></semantics></math></span> because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math></span> points near the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math></span> direction.
   Chapter 3 uses this fact twice: PCA picks the direction of maximum variance, and
