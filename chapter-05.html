@@ -207,6 +207,16 @@ figure .grid{max-width:100%}
   .def figure,.proof figure{width:100%;margin-left:0}
 }
 </style>
+<style>
+/* Round-2 desktop figure fixes (ch.5): equal panels, slider labels */
+.panels>svg,.panels.pair>svg{flex:1 1 0;min-width:0}
+.controls label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.controls input[type=range]{flex:1 1 100%;order:3}
+.controls output{margin-left:auto}
+@media (max-width:700px){
+  .panels>svg,.panels.pair>svg{flex:1 1 100%;min-width:0}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -388,7 +398,7 @@ figure .grid{max-width:100%}
     to the minimum is in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>. Gradient descent follows steepness, not distance —
     that sentence explains most slow training.</p>
   </div>
-  <figure style="max-width:708px"><div class="panels pair"><svg viewBox="0 0 330 412" role="img" aria-label="Well-conditioned bowl, kappa equals 1: circular contours and a straight descent path" style="background:#12151d;border-radius:12px">
+  <figure style="max-width:708px"><div class="panels pair"><svg viewBox="0 10 330 394" role="img" aria-label="Well-conditioned bowl, kappa equals 1: circular contours and a straight descent path" style="background:#12151d;border-radius:12px">
     <text x="165" y="34" fill="#7bd88a" font-size="17" font-weight="600" font-family="system-ui" text-anchor="middle">Well-conditioned: κ = 1</text>
     <text x="165" y="56" fill="#9aa3b2" font-size="14.5" font-family="system-ui" text-anchor="middle">λmax = λmin · circular contours</text>
     <circle cx="165" cy="205" r="35" fill="none" stroke="#3d5a80" stroke-width="1.6"/><circle cx="165" cy="205" r="70" fill="none" stroke="#3d5a80" stroke-width="1.6"/><circle cx="165" cy="205" r="105" fill="none" stroke="#3d5a80" stroke-width="1.6"/><circle cx="165" cy="205" r="140" fill="none" stroke="#3d5a80" stroke-width="1.6"/>
@@ -398,10 +408,10 @@ figure .grid{max-width:100%}
     <circle cx="44.0" cy="174.8" r="6" fill="#ff8ab0"/>
     <text x="44" y="161" fill="#ff8ab0" font-size="14.5" font-family="system-ui" text-anchor="middle">start</text>
     <polygon points="165.0,194.0 167.6,201.4 175.5,201.6 169.3,206.4 171.5,213.9 165.0,209.5 158.5,213.9 160.7,206.4 154.5,201.6 162.4,201.4" fill="#f2f2f2" stroke="#12151d" stroke-width="1"/>
-    <text x="182" y="200" fill="#f2f2f2" font-size="14.5" font-family="system-ui">minimum</text>
+    <text x="184" y="188" fill="#f2f2f2" font-size="14.5" font-family="system-ui" stroke="#12151d" stroke-width="5" paint-order="stroke">minimum</text>
     <text x="165" y="374" fill="#7bd88a" font-size="14.5" font-family="system-ui" text-anchor="middle">η = 0.5: error halves each step</text>
     <text x="165" y="396" fill="#7bd88a" font-size="14.5" font-family="system-ui" text-anchor="middle">straight in</text>
-  </svg><svg viewBox="0 0 330 412" role="img" aria-label="Ill-conditioned valley, kappa equals 30: elongated contours and a zig-zag descent path from the same start" style="background:#12151d;border-radius:12px">
+  </svg><svg viewBox="0 10 330 394" role="img" aria-label="Ill-conditioned valley, kappa equals 30: elongated contours and a zig-zag descent path from the same start" style="background:#12151d;border-radius:12px">
     <text x="165" y="34" fill="#e8b34b" font-size="17" font-weight="600" font-family="system-ui" text-anchor="middle">Ill-conditioned: κ = 30</text>
     <text x="165" y="56" fill="#9aa3b2" font-size="14.5" font-family="system-ui" text-anchor="middle">λmax = 30 λmin · axis ratio √30 ≈ 5.5</text>
     <ellipse cx="165" cy="205" rx="35" ry="6.4" fill="none" stroke="#3d5a80" stroke-width="1.6"/><ellipse cx="165" cy="205" rx="70" ry="12.8" fill="none" stroke="#3d5a80" stroke-width="1.6"/><ellipse cx="165" cy="205" rx="105" ry="19.2" fill="none" stroke="#3d5a80" stroke-width="1.6"/><ellipse cx="165" cy="205" rx="140" ry="25.6" fill="none" stroke="#3d5a80" stroke-width="1.6"/>
@@ -411,7 +421,7 @@ figure .grid{max-width:100%}
     <circle cx="44.0" cy="174.8" r="6" fill="#ff8ab0"/>
     <text x="44" y="161" fill="#ff8ab0" font-size="14.5" font-family="system-ui" text-anchor="middle">start</text>
     <polygon points="165.0,194.0 167.6,201.4 175.5,201.6 169.3,206.4 171.5,213.9 165.0,209.5 158.5,213.9 160.7,206.4 154.5,201.6 162.4,201.4" fill="#f2f2f2" stroke="#12151d" stroke-width="1"/>
-    <text x="182" y="200" fill="#f2f2f2" font-size="14.5" font-family="system-ui">minimum</text>
+    <text x="184" y="188" fill="#f2f2f2" font-size="14.5" font-family="system-ui" stroke="#12151d" stroke-width="5" paint-order="stroke">minimum</text>
     <text x="165" y="374" fill="#e8b34b" font-size="14.5" font-family="system-ui" text-anchor="middle">best η = 2/31 ≈ 0.065</text>
     <text x="165" y="396" fill="#e8b34b" font-size="14.5" font-family="system-ui" text-anchor="middle">still zig-zagging after 14 steps</text>
   </svg></div><figcaption>Figure — same start, same scale, two surfaces. κ = 1 panel:, contours are
@@ -482,14 +492,14 @@ figure .grid{max-width:100%}
   direction anywhere in the network throttles learning everywhere.</p>
 
   <figure style="max-width:798px">
-    <canvas id="valley" width="760" height="340" role="img" aria-label="Interactive gradient descent in an ill-conditioned valley"></canvas>
-    <div class="grid" style="margin-top:14px">
+    <canvas id="valley" width="760" height="260" role="img" aria-label="Interactive gradient descent in an ill-conditioned valley"></canvas>
+    <div class="grid" style="margin-top:14px;grid-template-columns:1.15fr .85fr">
       <div class="controls">
-        <label>Condition number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span> <output id="kOut"></output>
+        <label>κ · condition number <output id="kOut"></output>
           <input type="range" id="kSlider" min="1" max="100" step="1" value="30"></label>
-        <label>Learning rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> <output id="etaOut"></output>
+        <label>η · learning rate <output id="etaOut"></output>
           <input type="range" id="etaSlider" min="0.005" max="0.12" step="0.005" value="0.04"></label>
-        <label>Momentum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span> <output id="betaOut"></output>
+        <label>β · momentum <output id="betaOut"></output>
           <input type="range" id="betaSlider" min="0" max="0.95" step="0.05" value="0"></label>
       </div>
       <div class="controls">
@@ -535,9 +545,9 @@ figure .grid{max-width:100%}
 <path d="M70,185 Q330,195 590,95" fill="none" stroke="#6ee7c8" stroke-width="2" stroke-dasharray="7 5"/>
 <circle cx="250" cy="198" r="6" fill="#fff"/>
 <text x="238" y="228" font-size="17">x</text>
-<text x="412" y="44" fill="#ffb454" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">upper bound · + (L/2)‖δ‖²</text>
-<text x="412" y="126" fill="#6ee7c8" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">lower bound · − (L/2)‖δ‖²</text>
-<text x="430" y="82" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">f itself</text>
+<text x="70" y="66" fill="#ffb454" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">upper bound · + (L/2)‖δ‖²</text>
+<text x="70" y="122" fill="#6ee7c8" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">lower bound · − (L/2)‖δ‖²</text>
+<text x="70" y="94" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">f itself</text>
 <text x="70" y="32" fill="#9aa7ba" font-size="17">slope can change, but by at most L per unit distance</text>
 </g></svg><figcaption>Figure — smoothness as a sandwich. The tangent-line prediction at x may miss, but by no more than a quadratic term set by L. That bound is the descent lemma.</figcaption></figure>
 
@@ -737,11 +747,11 @@ figure .grid{max-width:100%}
     <canvas id="race" width="760" height="340" role="img" aria-label="Interactive optimiser race: SGD, momentum and Adam"></canvas>
     <div class="grid" style="margin-top:14px">
       <div class="controls">
-        <label>Condition number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span> <output id="rKOut"></output>
+        <label>κ · condition number <output id="rKOut"></output>
           <input type="range" id="rK" min="1" max="100" step="1" value="40"></label>
-        <label>SGD / momentum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> <output id="rEtaOut"></output>
+        <label>η · SGD / momentum <output id="rEtaOut"></output>
           <input type="range" id="rEta" min="0.005" max="0.1" step="0.005" value="0.03"></label>
-        <label>Adam <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> <output id="rAdamOut"></output>
+        <label>η · Adam <output id="rAdamOut"></output>
           <input type="range" id="rAdam" min="0.01" max="0.3" step="0.01" value="0.08"></label>
       </div>
       <div class="controls">
@@ -785,7 +795,7 @@ figure .grid{max-width:100%}
 <defs><marker id="mbA" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb454"/></marker>
 <marker id="mbT" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ee7c8"/></marker></defs>
 <g font-family="system-ui" font-size="14.5" fill="#e8ecf3">
-<circle cx="150" cy="190" r="6" fill="#fff"/><text x="118" y="218" font-size="17">current x</text>
+<circle cx="150" cy="190" r="6" fill="#fff"/><text x="118" y="218" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">current x</text>
 <g stroke="#6ee7c8" stroke-width="2.5" opacity="0.85">
 <line x1="150" y1="190" x2="430" y2="70" marker-end="url(#mbT)"/>
 <line x1="150" y1="190" x2="390" y2="150" marker-end="url(#mbT)"/>
@@ -794,9 +804,9 @@ figure .grid{max-width:100%}
 <line x1="150" y1="190" x2="455" y2="175" marker-end="url(#mbT)"/></g>
 <line x1="150" y1="190" x2="440" y2="122" stroke="#ffb454" stroke-width="5" marker-end="url(#mbA)"/>
 <ellipse cx="432" cy="122" rx="62" ry="48" fill="none" stroke="#ff8ab0" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="438" y="112" fill="#ffb454" font-size="17">true gradient ∇f</text>
-<text x="330" y="52" fill="#6ee7c8" font-size="17">minibatch estimates g<tspan baseline-shift="sub" font-size="12">B</tspan></text>
-<text x="438" y="196" fill="#ff8ab0" font-size="17">spread ∝ σ/√B</text>
+<text x="508" y="112" fill="#ffb454" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">true gradient ∇f</text>
+<text x="315" y="44" fill="#6ee7c8" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">minibatch estimates g<tspan baseline-shift="sub" font-size="12">B</tspan></text>
+<text x="508" y="196" fill="#ff8ab0" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">spread ∝ σ/√B</text>
 </g></svg><figcaption>Figure — minibatch gradients scatter around the true gradient. The estimate is unbiased: right on average, wrong every step. Quadrupling B halves the spread.</figcaption></figure>
 
   <p>Noise has a second consequence: a <b>noise floor</b>. Near a minimum the true
@@ -865,11 +875,11 @@ figure .grid{max-width:100%}
 <circle cx="300" cy="140" r="92" fill="rgba(110,231,200,.07)" stroke="#6ee7c8" stroke-width="2.5"/>
 <circle cx="300" cy="140" r="5" fill="#fff"/>
 <line x1="300" y1="140" x2="392" y2="140" stroke="#9aa7ba" stroke-dasharray="5 4"/>
-<text x="330" y="130" fill="#9aa7ba" font-size="17">radius c</text>
+<text x="322" y="164" fill="#9aa7ba" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">radius c</text>
 <line x1="300" y1="140" x2="560" y2="52" stroke="#ff8ab0" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#cP)"/>
 <line x1="300" y1="140" x2="386" y2="111" stroke="#6ee7c8" stroke-width="5" marker-end="url(#cT)"/>
-<text x="500" y="40" fill="#ff8ab0" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">g · ‖g‖ &gt; c</text>
-<text x="372" y="96" fill="#6ee7c8" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">clipped · ‖·‖ = c, same direction</text>
+<text x="505" y="36" fill="#ff8ab0" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">g · ‖g‖ &gt; c</text>
+<text x="412" y="128" fill="#6ee7c8" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">clipped · ‖·‖ = c</text><text x="412" y="152" fill="#9aa7ba" font-size="17" stroke="#12151d" stroke-width="5" paint-order="stroke">same direction</text>
 <text x="70" y="244" fill="#9aa7ba" font-size="17">inside the ball: unchanged · outside: radial projection</text>
 </g></svg><figcaption>Figure — clipping by global norm is radial projection onto a ball. Direction survives; magnitude is capped. Normal steps inside the ball are untouched.</figcaption></figure>
 
@@ -1147,7 +1157,7 @@ function retina(c){
     document.getElementById('kOut').textContent=k;
     document.getElementById('etaOut').textContent=eta.toFixed(3);
     document.getElementById('betaOut').textContent=beta.toFixed(2);
-    x.clearRect(0,0,W,H);
+    x.clearRect(0,0,W,H);x.save();x.beginPath();x.rect(4,4,W-8,H-8);x.clip();
     x.strokeStyle='rgba(138,180,255,.35)';x.lineWidth=1;
     [0.02,0.08,0.2,0.45,0.9,1.6].forEach(function(lv){
       x.beginPath();
@@ -1160,9 +1170,10 @@ function retina(c){
     x.fillStyle='#ffb454';
     path.forEach(function(p){x.beginPath();x.arc(X(p[0]),Y(p[1]),3,0,2*Math.PI);x.fill();});
     x.fillStyle='#6ee7c8';x.beginPath();x.arc(X(0),Y(0),5,0,2*Math.PI);x.fill();
-    if(isFinite(px)&&isFinite(py)){x.fillStyle='#fff';x.beginPath();
+    if(isFinite(px)&&isFinite(py)&&Math.abs(px)<1.78&&Math.abs(py)<0.6){x.fillStyle='#fff';x.beginPath();
       x.arc(X(px),Y(py),5,0,2*Math.PI);x.fill();
       x.strokeStyle='#ffb454';x.lineWidth=2;x.stroke();}
+    x.restore();
     document.getElementById('vSteps').textContent=steps;
     const d=Math.hypot(px,py);
     document.getElementById('vDist').textContent=isFinite(d)?d.toFixed(3):'diverged';
@@ -1217,12 +1228,23 @@ function retina(c){
     });
     function trace(stepFn,color){
       let p=[-1.6,0.45], st=stepFn.init();
+      const bx=(W/2-6)/195, by=(H/2-6)/195; // plot-area bounds in data units
       x.strokeStyle=color;x.lineWidth=2.5;x.beginPath();x.moveTo(X(p[0]),Y(p[1]));
-      for(let i=0;i<nSteps;i++){ p=stepFn.step(p,st,i+1,k,eta,aeta);
-        if(Math.abs(p[0])>3||Math.abs(p[1])>3) break;
-        x.lineTo(X(p[0]),Y(p[1])); }
+      for(let i=0;i<nSteps;i++){ const q=stepFn.step(p,st,i+1,k,eta,aeta);
+        if(!isFinite(q[0])||!isFinite(q[1])||Math.abs(q[0])>bx||Math.abs(q[1])>by){
+          // clip the segment where it leaves the plot area, then stop
+          let t=1;
+          if(q[0]>bx)t=Math.min(t,(bx-p[0])/(q[0]-p[0]));
+          if(q[0]<-bx)t=Math.min(t,(-bx-p[0])/(q[0]-p[0]));
+          if(q[1]>by)t=Math.min(t,(by-p[1])/(q[1]-p[1]));
+          if(q[1]<-by)t=Math.min(t,(-by-p[1])/(q[1]-p[1]));
+          if(isFinite(t)&&t>0)x.lineTo(X(p[0]+t*(q[0]-p[0])),Y(p[1]+t*(q[1]-p[1])));
+          p=q; break;
+        }
+        p=q; x.lineTo(X(p[0]),Y(p[1])); }
       x.stroke();
-      x.fillStyle=color;x.beginPath();x.arc(X(p[0]),Y(p[1]),4.5,0,2*Math.PI);x.fill();
+      if(Math.abs(p[0])<=bx&&Math.abs(p[1])<=by){
+        x.fillStyle=color;x.beginPath();x.arc(X(p[0]),Y(p[1]),4.5,0,2*Math.PI);x.fill(); }
     }
     trace({init:function(){return{};},
       step:function(p,st,t,k,eta){return [p[0]-eta*p[0], p[1]-eta*k*p[1]];}},'#ffb454');
@@ -1242,8 +1264,20 @@ function retina(c){
         }
         return out;}},'#ff8ab0');
     x.fillStyle='#e8ecf3';x.beginPath();x.arc(X(0),Y(0),5,0,2*Math.PI);x.fill();
+    x.restore();
+    // legend inside the plot, top-right clear of the contours
+    x.fillStyle='rgba(11,14,19,.82)';x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=1;
+    x.beginPath();x.rect(W-188,14,174,74);x.fill();x.stroke();
+    x.font='600 15px system-ui';x.textBaseline='middle';
+    [['#ffb454','SGD'],['#6ee7c8','momentum β=0.9'],['#ff8ab0','Adam']].forEach(function(row,i){
+      const ly=32+i*22;
+      x.strokeStyle=row[0];x.lineWidth=3;x.beginPath();
+      x.moveTo(W-174,ly);x.lineTo(W-146,ly);x.stroke();
+      x.fillStyle=row[0];x.beginPath();x.arc(W-160,ly,3.5,0,2*Math.PI);x.fill();
+      x.fillStyle='#e8ecf3';x.fillText(row[1],W-138,ly);
+    });
+    x.textBaseline='alphabetic';
   }
-  x.restore();
   function stopRace(){if(raceAnim){cancelAnimationFrame(raceAnim);raceAnim=null;}
     playBtn.disabled=false;playBtn.textContent='▶ Play race';}
   playBtn.addEventListener('click',function(){

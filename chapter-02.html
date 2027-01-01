@@ -255,6 +255,11 @@
     .defpanels.quad>svg{flex-basis:44%;min-width:min(150px,100%)}
     .panels.six{grid-template-columns:repeat(2,1fr)}
   }
+
+  /* round-2 desktop fixes */
+  .defpanels.assembly{flex-wrap:nowrap;max-width:760px;margin-inline:auto}
+  .defpanels.assembly>svg{min-width:0}
+  @media (max-width:700px){.defpanels.assembly{flex-wrap:wrap}.defpanels.assembly>svg{flex:1 1 44%}}
 </style>
 </head>
 <body>
@@ -378,7 +383,7 @@
 </div>
 
   <figure class="gwfig">
-    <canvas id="gwCanvas" width="760" height="440" aria-label="Interactive grid warp playground"></canvas>
+    <canvas id="gwCanvas" width="760" height="400" aria-label="Interactive grid warp playground"></canvas>
     <div class="ix-controls">
       <label>a (top-left) <input type="range" id="gwA" min="-3" max="3" step="0.01" value="3"><output id="gwAo"></output></label>
       <label>b (top-right) <input type="range" id="gwB" min="-3" max="3" step="0.01" value="1"><output id="gwBo"></output></label>
@@ -539,14 +544,14 @@
 <line x1="90" y1="95" x2="90.0" y2="69.0" stroke="#f5c542" stroke-width="3.5" marker-end="url(#arrT1)"/>
 <line x1="90" y1="95" x2="64.0" y2="95.0" stroke="#e86a92" stroke-width="3.5" marker-end="url(#arrT1)"/>
 <text x="90" y="202" text-anchor="middle" font="600 17px system-ui" fill="#e8e6e0">Rotate 90°</text>
-<text x="90" y="222" text-anchor="middle" font="15px system-ui" fill="#9aa3b2">axes swap</text></g></g></svg><svg viewBox="0 0 190 235" role="img" aria-label="Stretch transformation panel" style="flex:19 1 0;max-width:228px"><defs><marker id="arrT2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8e6e0"/></marker></defs><g transform="translate(-190,0)"><g><rect x="200" y="8" width="160" height="172" rx="10" fill="rgba(255,255,255,0.03)" stroke="#333a47"/>
+<text x="90" y="222" text-anchor="middle" font="15px system-ui" fill="#9aa3b2">axes swap</text></g></g></svg><svg viewBox="0 0 190 235" role="img" aria-label="Stretch transformation panel" style="flex:19 1 0;max-width:228px"><defs><marker id="arrT2" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8e6e0"/></marker></defs><g transform="translate(-190,0)"><g><rect x="200" y="8" width="160" height="172" rx="10" fill="rgba(255,255,255,0.03)" stroke="#333a47"/><clipPath id="cliparrT2"><rect x="200" y="8" width="160" height="172" rx="10"/></clipPath><g clip-path="url(#cliparrT2)" transform="translate(280 95) scale(0.94) translate(-280 -95)">
 <polyline points="196.8,131.4 196.8,58.6" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="196.8,131.4 363.2,131.4" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="238.4,131.4 238.4,58.6" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="196.8,113.2 363.2,113.2" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="280.0,131.4 280.0,58.6" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="196.8,95.0 363.2,95.0" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="321.6,131.4 321.6,58.6" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="196.8,76.8 363.2,76.8" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="363.2,131.4 363.2,58.6" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="196.8,58.6 363.2,58.6" stroke="#7bd88a" stroke-width="1.4" opacity="0.55" fill="none"/>
-<line x1="280" y1="95" x2="321.6" y2="95.0" stroke="#f5c542" stroke-width="3.5" marker-end="url(#arrT2)"/>
+</g><line x1="280" y1="95" x2="321.6" y2="95.0" stroke="#f5c542" stroke-width="3.5" marker-end="url(#arrT2)"/>
 <line x1="280" y1="95" x2="280.0" y2="76.8" stroke="#e86a92" stroke-width="3.5" marker-end="url(#arrT2)"/>
 <text x="280" y="202" text-anchor="middle" font="600 17px system-ui" fill="#e8e6e0">Stretch</text>
-<text x="280" y="222" text-anchor="middle" font="15px system-ui" fill="#9aa3b2">x × 1.6, y × 0.7</text></g></g></svg><svg viewBox="0 0 190 235" role="img" aria-label="Shear transformation panel" style="flex:19 1 0;max-width:228px"><defs><marker id="arrT3" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8e6e0"/></marker></defs><g transform="translate(-380,0)"><g><rect x="390" y="8" width="160" height="172" rx="10" fill="rgba(255,255,255,0.03)" stroke="#333a47"/>
+<text x="280" y="222" text-anchor="middle" font="15px system-ui" fill="#9aa3b2">x × 1.6, y × 0.7</text></g></g></svg><svg viewBox="0 0 190 235" role="img" aria-label="Shear transformation panel" style="flex:19 1 0;max-width:228px"><defs><marker id="arrT3" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8e6e0"/></marker></defs><g transform="translate(-380,0)"><g><rect x="390" y="8" width="160" height="172" rx="10" fill="rgba(255,255,255,0.03)" stroke="#333a47"/><clipPath id="cliparrT3"><rect x="390" y="8" width="160" height="172" rx="10"/></clipPath><g clip-path="url(#cliparrT3)" transform="translate(470 95) scale(0.86) translate(-470 -95)">
 <polyline points="376.4,147.0 459.6,43.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="376.4,147.0 480.4,147.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="402.4,147.0 485.6,43.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="397.2,121.0 501.2,121.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="428.4,147.0 511.6,43.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="418.0,95.0 522.0,95.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="454.4,147.0 537.6,43.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="438.8,69.0 542.8,69.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="480.4,147.0 563.6,43.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/><polyline points="459.6,43.0 563.6,43.0" stroke="#f0a35e" stroke-width="1.4" opacity="0.55" fill="none"/>
-<line x1="470" y1="95" x2="496.0" y2="95.0" stroke="#f5c542" stroke-width="3.5" marker-end="url(#arrT3)"/>
+</g><line x1="470" y1="95" x2="496.0" y2="95.0" stroke="#f5c542" stroke-width="3.5" marker-end="url(#arrT3)"/>
 <line x1="470" y1="95" x2="490.8" y2="69.0" stroke="#e86a92" stroke-width="3.5" marker-end="url(#arrT3)"/>
 <text x="470" y="202" text-anchor="middle" font="600 17px system-ui" fill="#e8e6e0">Shear</text>
 <text x="470" y="222" text-anchor="middle" font="15px system-ui" fill="#9aa3b2">top slides</text></g></g></svg><svg viewBox="0 0 190 235" role="img" aria-label="Project transformation panel" style="flex:19 1 0;max-width:228px"><defs><marker id="arrT4" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8e6e0"/></marker></defs><g transform="translate(-570,0)"><g><rect x="580" y="8" width="160" height="172" rx="10" fill="rgba(255,255,255,0.03)" stroke="#333a47"/>
@@ -583,7 +588,7 @@
   <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><msub><mi>e</mi><mi>j</mi></msub><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>B</mi><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">ABe_j = A(Be_j)</annotation></semantics></math></span>.</p>
 
   <figure>
-    <canvas id="matfig" width="760" height="430"></canvas>
+    <canvas id="matfig" width="760" height="400"></canvas>
     <div class="controls" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px 18px;max-width:100%">
       <label>a (top-left) <input type="range" id="ma" min="-2" max="2" step="0.05" value="1.4"><output id="mao"></output></label>
       <label>b (top-right) <input type="range" id="mb" min="-2" max="2" step="0.05" value="0.6"><output id="mbo"></output></label>
@@ -749,7 +754,7 @@
     is called an <b>orthogonal matrix</b> and satisfies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mi mathvariant="normal">⊤</mi></msup><mi>Q</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">Q^\top Q = I</annotation></semantics></math></span>.</li>
 </ul>
   
-  <figure class="defdiagram"><div class="defpanels"><svg viewBox="0 0 235 195" role="img" aria-label="Step 1: Q transpose rotates into eigen-coordinates" style="flex:24 1 0;max-width:282px"><defs><marker id="ah4a" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs><g transform="translate(10,0)"><text x="105" y="30" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">1 · Qᵀ →</text><text x="105" y="50" font-size="17" fill="#9aa7ba" text-anchor="middle">rotate into eigen-coordinates</text><line x1="49" y1="70" x2="49" y2="180" stroke="#2a3345"/><line x1="49" y1="69" x2="161" y2="69" stroke="#2a3345"/><line x1="77" y1="70" x2="77" y2="180" stroke="#2a3345"/><line x1="49" y1="97" x2="161" y2="97" stroke="#2a3345"/><line x1="105" y1="70" x2="105" y2="180" stroke="#2a3345"/><line x1="49" y1="125" x2="161" y2="125" stroke="#2a3345"/><line x1="133" y1="70" x2="133" y2="180" stroke="#2a3345"/><line x1="49" y1="153" x2="161" y2="153" stroke="#2a3345"/><line x1="161" y1="70" x2="161" y2="180" stroke="#2a3345"/><line x1="49" y1="181" x2="161" y2="181" stroke="#2a3345"/><line x1="105" y1="125" x2="145" y2="85" stroke="#ffb454" stroke-width="4" marker-end="url(#ah4a)"/><line x1="105" y1="125" x2="65" y2="85" stroke="#ff8ab0" stroke-width="4" marker-end="url(#ah4a)"/></g></svg><svg viewBox="0 0 235 195" role="img" aria-label="Step 2: Lambda stretches each axis" style="flex:24 1 0;max-width:282px"><defs><marker id="ah4b" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs><g transform="translate(-230,0)"><text x="335" y="30" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">2 · Λ →</text><text x="335" y="50" font-size="17" fill="#9aa7ba" text-anchor="middle">stretch each axis by λᵢ</text><line x1="279" y1="70" x2="279" y2="180" stroke="#2a3345"/><line x1="279" y1="69" x2="391" y2="69" stroke="#2a3345"/><line x1="307" y1="70" x2="307" y2="180" stroke="#2a3345"/><line x1="279" y1="97" x2="391" y2="97" stroke="#2a3345"/><line x1="335" y1="70" x2="335" y2="180" stroke="#2a3345"/><line x1="279" y1="125" x2="391" y2="125" stroke="#2a3345"/><line x1="363" y1="70" x2="363" y2="180" stroke="#2a3345"/><line x1="279" y1="153" x2="391" y2="153" stroke="#2a3345"/><line x1="391" y1="70" x2="391" y2="180" stroke="#2a3345"/><line x1="279" y1="181" x2="391" y2="181" stroke="#2a3345"/><line x1="335" y1="125" x2="405" y2="125" stroke="#ffb454" stroke-width="4" marker-end="url(#ah4b)"/><line x1="335" y1="125" x2="335" y2="97" stroke="#ff8ab0" stroke-width="4" marker-end="url(#ah4b)"/></g></svg><svg viewBox="0 0 235 195" role="img" aria-label="Step 3: Q rotates back" style="flex:24 1 0;max-width:282px"><defs><marker id="ah4c" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs><g transform="translate(-460,0)"><text x="565" y="30" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">3 · Q</text><text x="565" y="50" font-size="17" fill="#9aa7ba" text-anchor="middle">rotate back</text><line x1="509" y1="70" x2="509" y2="180" stroke="#2a3345"/><line x1="509" y1="69" x2="621" y2="69" stroke="#2a3345"/><line x1="537" y1="70" x2="537" y2="180" stroke="#2a3345"/><line x1="509" y1="97" x2="621" y2="97" stroke="#2a3345"/><line x1="565" y1="70" x2="565" y2="180" stroke="#2a3345"/><line x1="509" y1="125" x2="621" y2="125" stroke="#2a3345"/><line x1="593" y1="70" x2="593" y2="180" stroke="#2a3345"/><line x1="509" y1="153" x2="621" y2="153" stroke="#2a3345"/><line x1="621" y1="70" x2="621" y2="180" stroke="#2a3345"/><line x1="509" y1="181" x2="621" y2="181" stroke="#2a3345"/><line x1="565" y1="125" x2="627" y2="63" stroke="#ffb454" stroke-width="4" marker-end="url(#ah4c)"/><line x1="565" y1="125" x2="545" y2="105" stroke="#ff8ab0" stroke-width="4" marker-end="url(#ah4c)"/></g></svg></div><div style="text-align:center;color:#9aa7ba;font-size:15px;margin-top:4px">A = QΛQᵀ, read right to left</div>
+  <figure class="defdiagram"><div class="defpanels"><svg viewBox="0 12 235 175" role="img" aria-label="Step 1: Q transpose rotates into eigen-coordinates" style="flex:24 1 0;max-width:282px"><defs><marker id="ah4a" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs><g transform="translate(10,0)"><text x="105" y="30" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">1 · Qᵀ →</text><text x="105" y="50" font-size="17" fill="#9aa7ba" text-anchor="middle">rotate into eigen-coordinates</text><line x1="49" y1="70" x2="49" y2="180" stroke="#2a3345"/><line x1="49" y1="69" x2="161" y2="69" stroke="#2a3345"/><line x1="77" y1="70" x2="77" y2="180" stroke="#2a3345"/><line x1="49" y1="97" x2="161" y2="97" stroke="#2a3345"/><line x1="105" y1="70" x2="105" y2="180" stroke="#2a3345"/><line x1="49" y1="125" x2="161" y2="125" stroke="#2a3345"/><line x1="133" y1="70" x2="133" y2="180" stroke="#2a3345"/><line x1="49" y1="153" x2="161" y2="153" stroke="#2a3345"/><line x1="161" y1="70" x2="161" y2="180" stroke="#2a3345"/><line x1="49" y1="181" x2="161" y2="181" stroke="#2a3345"/><line x1="105" y1="125" x2="145" y2="85" stroke="#ffb454" stroke-width="4" marker-end="url(#ah4a)"/><line x1="105" y1="125" x2="65" y2="85" stroke="#ff8ab0" stroke-width="4" marker-end="url(#ah4a)"/></g></svg><svg viewBox="0 12 235 175" role="img" aria-label="Step 2: Lambda stretches each axis" style="flex:24 1 0;max-width:282px"><defs><marker id="ah4b" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs><g transform="translate(-230,0)"><text x="335" y="30" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">2 · Λ →</text><text x="335" y="50" font-size="17" fill="#9aa7ba" text-anchor="middle">stretch each axis by λᵢ</text><line x1="279" y1="70" x2="279" y2="180" stroke="#2a3345"/><line x1="279" y1="69" x2="391" y2="69" stroke="#2a3345"/><line x1="307" y1="70" x2="307" y2="180" stroke="#2a3345"/><line x1="279" y1="97" x2="391" y2="97" stroke="#2a3345"/><line x1="335" y1="70" x2="335" y2="180" stroke="#2a3345"/><line x1="279" y1="125" x2="391" y2="125" stroke="#2a3345"/><line x1="363" y1="70" x2="363" y2="180" stroke="#2a3345"/><line x1="279" y1="153" x2="391" y2="153" stroke="#2a3345"/><line x1="391" y1="70" x2="391" y2="180" stroke="#2a3345"/><line x1="279" y1="181" x2="391" y2="181" stroke="#2a3345"/><line x1="335" y1="125" x2="405" y2="125" stroke="#ffb454" stroke-width="4" marker-end="url(#ah4b)"/><line x1="335" y1="125" x2="335" y2="97" stroke="#ff8ab0" stroke-width="4" marker-end="url(#ah4b)"/></g></svg><svg viewBox="0 12 235 175" role="img" aria-label="Step 3: Q rotates back" style="flex:24 1 0;max-width:282px"><defs><marker id="ah4c" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs><g transform="translate(-460,0)"><text x="565" y="30" font-size="17" fill="#e8ecf3" font-weight="700" text-anchor="middle">3 · Q</text><text x="565" y="50" font-size="17" fill="#9aa7ba" text-anchor="middle">rotate back</text><line x1="509" y1="70" x2="509" y2="180" stroke="#2a3345"/><line x1="509" y1="69" x2="621" y2="69" stroke="#2a3345"/><line x1="537" y1="70" x2="537" y2="180" stroke="#2a3345"/><line x1="509" y1="97" x2="621" y2="97" stroke="#2a3345"/><line x1="565" y1="70" x2="565" y2="180" stroke="#2a3345"/><line x1="509" y1="125" x2="621" y2="125" stroke="#2a3345"/><line x1="593" y1="70" x2="593" y2="180" stroke="#2a3345"/><line x1="509" y1="153" x2="621" y2="153" stroke="#2a3345"/><line x1="621" y1="70" x2="621" y2="180" stroke="#2a3345"/><line x1="509" y1="181" x2="621" y2="181" stroke="#2a3345"/><line x1="565" y1="125" x2="627" y2="63" stroke="#ffb454" stroke-width="4" marker-end="url(#ah4c)"/><line x1="565" y1="125" x2="545" y2="105" stroke="#ff8ab0" stroke-width="4" marker-end="url(#ah4c)"/></g></svg></div><div style="text-align:center;color:#9aa7ba;font-size:15px;margin-top:4px">A = QΛQᵀ, read right to left</div>
     <figcaption>Figure — a symmetric matrix is axis-aligned stretching in a rotated frame: rotate, stretch, rotate back.</figcaption></figure>
 </div>
 
@@ -873,7 +878,7 @@
 </ul>
 
   <figure>
-  <div class="defpanels" role="img" aria-label="Quadratic form assembly line">
+  <div class="defpanels assembly" role="img" aria-label="Quadratic form assembly line">
     <svg viewBox="20 45 130 100" role="img" aria-label="input x, 2 by 1" style="flex:13 1 0;max-width:156px">
   <defs><marker id="plA" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs>
   <g font="600 15px system-ui" text-anchor="middle">
@@ -1017,7 +1022,7 @@
   </table>
 
   <figure>
-    <canvas id="qlCanvas" width="760" height="440" aria-label="Interactive quadratic landscape explorer"></canvas>
+    <canvas id="qlCanvas" width="760" height="400" aria-label="Interactive quadratic landscape explorer"></canvas>
     <div class="ix-controls">
       <label>λ₁ (eigenvalue; curvature 2λ₁, amber axis) <input type="range" id="qlL1" min="-4" max="4" step="0.1" value="4"><output id="qlL1o"></output></label>
       <label>λ₂ (eigenvalue; curvature 2λ₂, pink axis) <input type="range" id="qlL2" min="-4" max="4" step="0.01" value="2"><output id="qlL2o"></output></label>
@@ -1054,17 +1059,17 @@
   <rect x="40" y="38" width="300" height="200" rx="10" fill="rgba(255,255,255,.03)" stroke="#333a47"/>
   <rect x="420" y="38" width="300" height="200" rx="10" fill="rgba(255,255,255,.03)" stroke="#333a47"/>
   <g fill="none" stroke="#6ab0f5" stroke-width="2">
-  <ellipse cx="190" cy="138" rx="118" ry="83" transform="rotate(45 190 138)"/>
-  <ellipse cx="190" cy="138" rx="83" ry="59" transform="rotate(45 190 138)"/>
-  <ellipse cx="190" cy="138" rx="47" ry="33" transform="rotate(45 190 138)"/>
-  <ellipse cx="570" cy="138" rx="83" ry="118"/>
-  <ellipse cx="570" cy="138" rx="59" ry="83"/>
-  <ellipse cx="570" cy="138" rx="33" ry="47"/>
+  <ellipse cx="190" cy="138" rx="104" ry="73" transform="rotate(45 190 138)"/>
+  <ellipse cx="190" cy="138" rx="73" ry="52" transform="rotate(45 190 138)"/>
+  <ellipse cx="190" cy="138" rx="41" ry="29" transform="rotate(45 190 138)"/>
+  <ellipse cx="570" cy="138" rx="73" ry="104"/>
+  <ellipse cx="570" cy="138" rx="52" ry="73"/>
+  <ellipse cx="570" cy="138" rx="29" ry="41"/>
   </g>
-  <line x1="110" y1="218" x2="270" y2="58" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <line x1="110" y1="58" x2="270" y2="218" stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <line x1="570" y1="218" x2="570" y2="58" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <line x1="450" y1="138" x2="690" y2="138" stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="118" y1="210" x2="262" y2="66" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="118" y1="66" x2="262" y2="210" stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="570" y1="210" x2="570" y2="66" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="458" y1="138" x2="682" y2="138" stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5"/>
   <circle cx="190" cy="138" r="4" fill="#e8ecf3"/><circle cx="570" cy="138" r="4" fill="#e8ecf3"/>
   <text x="276" y="54" font="600 15px system-ui" fill="#ffb454">q₁ · λ=4</text>
   <text x="276" y="228" font="600 15px system-ui" fill="#ff8ab0">q₂ · λ=2</text>
@@ -1082,17 +1087,17 @@
   <rect x="40" y="38" width="300" height="200" rx="10" fill="rgba(255,255,255,.03)" stroke="#333a47"/>
   <rect x="420" y="38" width="300" height="200" rx="10" fill="rgba(255,255,255,.03)" stroke="#333a47"/>
   <g fill="none" stroke="#6ab0f5" stroke-width="2">
-  <ellipse cx="190" cy="138" rx="118" ry="83" transform="rotate(45 190 138)"/>
-  <ellipse cx="190" cy="138" rx="83" ry="59" transform="rotate(45 190 138)"/>
-  <ellipse cx="190" cy="138" rx="47" ry="33" transform="rotate(45 190 138)"/>
-  <ellipse cx="570" cy="138" rx="83" ry="118"/>
-  <ellipse cx="570" cy="138" rx="59" ry="83"/>
-  <ellipse cx="570" cy="138" rx="33" ry="47"/>
+  <ellipse cx="190" cy="138" rx="104" ry="73" transform="rotate(45 190 138)"/>
+  <ellipse cx="190" cy="138" rx="73" ry="52" transform="rotate(45 190 138)"/>
+  <ellipse cx="190" cy="138" rx="41" ry="29" transform="rotate(45 190 138)"/>
+  <ellipse cx="570" cy="138" rx="73" ry="104"/>
+  <ellipse cx="570" cy="138" rx="52" ry="73"/>
+  <ellipse cx="570" cy="138" rx="29" ry="41"/>
   </g>
-  <line x1="110" y1="218" x2="270" y2="58" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <line x1="110" y1="58" x2="270" y2="218" stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <line x1="570" y1="218" x2="570" y2="58" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <line x1="450" y1="138" x2="690" y2="138" stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="118" y1="210" x2="262" y2="66" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="118" y1="66" x2="262" y2="210" stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="570" y1="210" x2="570" y2="66" stroke="#ffb454" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <line x1="458" y1="138" x2="682" y2="138" stroke="#ff8ab0" stroke-width="2.5" stroke-dasharray="7 5"/>
   <circle cx="190" cy="138" r="4" fill="#e8ecf3"/><circle cx="570" cy="138" r="4" fill="#e8ecf3"/>
   <text x="276" y="54" font="600 15px system-ui" fill="#ffb454">q₁ · λ=4</text>
   <text x="276" y="228" font="600 15px system-ui" fill="#ff8ab0">q₂ · λ=2</text>
@@ -1136,22 +1141,22 @@
 <div class="defpanels trio"><svg viewBox="0 0 255 260" role="img" aria-label="Positive definite bowl: elliptical contours" style="flex:26 1 0;max-width:306px"><defs><marker id="arr2a" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8e6e0"/></marker></defs><g><rect x="10" y="8" width="230" height="195" rx="10" fill="rgba(255,255,255,0.03)" stroke="#333a47"/>
 <ellipse cx="125" cy="105" rx="95" ry="55" transform="rotate(-38 125 105)" fill="none" stroke="#6ab0f5" stroke-width="2"/><ellipse cx="125" cy="105" rx="68" ry="39" transform="rotate(-38 125 105)" fill="none" stroke="#6ab0f5" stroke-width="2"/><ellipse cx="125" cy="105" rx="40" ry="23" transform="rotate(-38 125 105)" fill="none" stroke="#6ab0f5" stroke-width="2"/><line x1="125" y1="105" x2="187" y2="57" stroke="#f5c542" stroke-width="3.5" marker-end="url(#arr2a)"/>
 <line x1="125" y1="105" x2="77" y2="43" stroke="#e86a92" stroke-width="3.5" marker-end="url(#arr2a)"/>
-<text x="178" y="53" font="16px system-ui" fill="#f5c542">λ=3 steep</text>
-<text x="20" y="35" font="16px system-ui" fill="#e86a92">λ=1 shallow</text>
+<text x="196" y="44" font="16px system-ui" fill="#f5c542" style="paint-order:stroke;stroke:#0b0e13;stroke-width:4px;stroke-linejoin:round">λ=3 steep</text>
+<text x="14" y="27" font="16px system-ui" fill="#e86a92" style="paint-order:stroke;stroke:#0b0e13;stroke-width:4px;stroke-linejoin:round">λ=1 shallow</text>
 <circle cx="125" cy="105" r="4" fill="#e8e6e0"/>
 <text x="125" y="228" text-anchor="middle" font="600 17px system-ui" fill="#e8e6e0">Positive definite — bowl</text>
 <text x="125" y="248" text-anchor="middle" font="14px system-ui" fill="#9aa3b2">ellipses; min at centre</text></g></svg><svg viewBox="255 0 255 260" role="img" aria-label="Indefinite saddle: hyperbolic contours" style="flex:26 1 0;max-width:306px"><defs><marker id="arr2b" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8e6e0"/></marker></defs><g><rect x="265" y="8" width="230" height="195" rx="10" fill="rgba(255,255,255,0.03)" stroke="#333a47"/>
 <path d="M 352 33 Q 372 105 352 177" fill="none" stroke="#f0a35e" stroke-width="2"/><path d="M 408 33 Q 388 105 408 177" fill="none" stroke="#f0a35e" stroke-width="2"/><path d="M 328 33 Q 372 105 328 177" fill="none" stroke="#f0a35e" stroke-width="2"/><path d="M 432 33 Q 388 105 432 177" fill="none" stroke="#f0a35e" stroke-width="2"/><path d="M 300 33 Q 372 105 300 177" fill="none" stroke="#f0a35e" stroke-width="2"/><path d="M 460 33 Q 388 105 460 177" fill="none" stroke="#f0a35e" stroke-width="2"/><line x1="285" y1="33" x2="475" y2="177" stroke="#9aa3b2" stroke-dasharray="5 5"/><line x1="285" y1="177" x2="475" y2="33" stroke="#9aa3b2" stroke-dasharray="5 5"/><line x1="380" y1="105" x2="458" y2="105" stroke="#f5c542" stroke-width="3.5" marker-end="url(#arr2b)"/>
 <line x1="380" y1="105" x2="380" y2="39" stroke="#e86a92" stroke-width="3.5" marker-end="url(#arr2b)"/>
-<text x="410" y="129" font="16px system-ui" fill="#f5c542">λ&gt;0 up</text>
-<text x="388" y="33" font="16px system-ui" fill="#e86a92">λ&lt;0 down</text>
+<text x="424" y="92" font="16px system-ui" fill="#f5c542" style="paint-order:stroke;stroke:#0b0e13;stroke-width:4px;stroke-linejoin:round">λ&gt;0 up</text>
+<text x="398" y="27" font="16px system-ui" fill="#e86a92" style="paint-order:stroke;stroke:#0b0e13;stroke-width:4px;stroke-linejoin:round">λ&lt;0 down</text>
 <circle cx="380" cy="105" r="4" fill="#e8e6e0"/>
 <text x="380" y="228" text-anchor="middle" font="600 17px system-ui" fill="#e8e6e0">Indefinite — saddle</text>
 <text x="380" y="248" text-anchor="middle" font="14px system-ui" fill="#9aa3b2">hyperbolas; up / down</text></g></svg><svg viewBox="510 0 250 260" role="img" aria-label="Semidefinite trough: parallel-line contours" style="flex:25 1 0;max-width:300px"><defs><marker id="arr2c" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8e6e0"/></marker></defs><g><rect x="520" y="8" width="230" height="195" rx="10" fill="rgba(255,255,255,0.03)" stroke="#333a47"/>
 <line x1="519" y1="177" x2="623" y2="33" stroke="#7bd88a" stroke-width="2"/><line x1="543" y1="177" x2="647" y2="33" stroke="#7bd88a" stroke-width="2"/><line x1="565" y1="177" x2="669" y2="33" stroke="#7bd88a" stroke-width="2"/><line x1="601" y1="177" x2="705" y2="33" stroke="#7bd88a" stroke-width="2"/><line x1="623" y1="177" x2="727" y2="33" stroke="#7bd88a" stroke-width="2"/><line x1="647" y1="177" x2="751" y2="33" stroke="#7bd88a" stroke-width="2"/><line x1="635" y1="105" x2="690" y2="29" stroke="#f5c542" stroke-width="3.5" marker-end="url(#arr2c)"/>
 <line x1="635" y1="105" x2="711" y2="160" stroke="#e86a92" stroke-width="3.5" marker-end="url(#arr2c)"/>
-<text x="693" y="25" font="16px system-ui" fill="#f5c542">λ&gt;0</text>
-<text x="695" y="183" font="16px system-ui" fill="#e86a92">λ=0 flat</text>
+<text x="656" y="22" font="16px system-ui" fill="#f5c542" style="paint-order:stroke;stroke:#0b0e13;stroke-width:4px;stroke-linejoin:round">λ&gt;0</text>
+<text x="702" y="196" font="16px system-ui" fill="#e86a92" style="paint-order:stroke;stroke:#0b0e13;stroke-width:4px;stroke-linejoin:round">λ=0 flat</text>
 <circle cx="635" cy="105" r="4" fill="#e8e6e0"/>
 <text x="635" y="228" text-anchor="middle" font="600 17px system-ui" fill="#e8e6e0">Semidefinite — trough</text>
 <text x="635" y="248" text-anchor="middle" font="14px system-ui" fill="#9aa3b2">parallel lines; flat floor</text></g></svg></div>
@@ -1210,7 +1215,7 @@
     shifted sideways. Completing the square finds the shift.</li>
   </ul>
   <figure>
-    <canvas id="tbCanvas" width="760" height="440" aria-label="Interactive translating bowl"></canvas>
+    <canvas id="tbCanvas" width="760" height="400" aria-label="Interactive translating bowl"></canvas>
     <div class="ix-controls">
       <label>b₁ (linear term, East) <input type="range" id="tbB1" min="-6" max="6" step="0.2" value="-4"><output id="tbB1o"></output></label>
       <label>b₂ (linear term, North) <input type="range" id="tbB2" min="-6" max="6" step="0.2" value="0"><output id="tbB2o"></output></label>
@@ -1227,7 +1232,7 @@
 
   <h3>The Rayleigh quotient: half the curvature in a direction</h3>
   <figure class="defdiagram"><div class="defpanels" role="img" aria-label="Rayleigh quotient between extreme eigenvalues">
-    <svg viewBox="15 5 330 215" role="img" aria-label="Direction u on the unit circle" style="flex:33 1 0;max-width:396px">
+    <svg viewBox="20 5 320 215" role="img" aria-label="Direction u on the unit circle" style="flex:32 1 0;max-width:430px">
 <text x="30" y="28" font-size="15" fill="#e8ecf3" font-weight="700">Direction u on the unit circle</text>
 <circle cx="170" cy="125" r="72" fill="none" stroke="#2a3345" stroke-width="2"/>
 <line x1="98" y1="125" x2="242" y2="125" stroke="#ffb454" stroke-width="3"/>
@@ -1246,7 +1251,7 @@
 <text x="575" y="195" font-size="14" fill="#9aa7ba" text-anchor="middle">always between λmin and λmax</text>
 <defs><marker id="ah7" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs>
 </svg>
-    <svg viewBox="405 5 330 215" role="img" aria-label="Rayleigh quotient between lambda min and lambda max" style="flex:33 1 0;max-width:396px">
+    <svg viewBox="410 5 325 215" role="img" aria-label="Rayleigh quotient between lambda min and lambda max" style="flex:33 1 0;max-width:430px">
 <text x="30" y="28" font-size="15" fill="#e8ecf3" font-weight="700">Direction u on the unit circle</text>
 <circle cx="170" cy="125" r="72" fill="none" stroke="#2a3345" stroke-width="2"/>
 <line x1="98" y1="125" x2="242" y2="125" stroke="#ffb454" stroke-width="3"/>
@@ -1265,8 +1270,7 @@
 <text x="575" y="195" font-size="14" fill="#9aa7ba" text-anchor="middle">always between λmin and λmax</text>
 <defs><marker id="ah71" viewBox="0 0 10 10" markerWidth="4.6" markerHeight="4.6" refX="8.6" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf3"/></marker></defs>
 </svg>
-    </div><div class="panel-note" style="color:#9aa7ba">Always between λmin and λmax; the ends are hit at eigenvectors.</div>
-    <figcaption>Figure — pick a direction u. The quotient reports the eigenvalue-like value along it — half the curvature, since curvature is twice the quotient — trapped between the extreme eigenvalues.</figcaption></figure>
+    </div><figcaption>Figure — pick a direction u. The quotient reports the eigenvalue-like value along it — half the curvature, since curvature is twice the quotient — trapped between the extreme eigenvalues.</figcaption></figure>
 
   <p>Pick a unit vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>. The value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi mathvariant="normal">⊤</mi></msup><mi>A</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x^\top A x</annotation></semantics></math></span> is the height of the surface
   one unit from the origin in direction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, and twice that is the curvature along
@@ -1525,7 +1529,7 @@
 // Figure 1: 2x2 matrix acting on the unit circle
 (function(){
   var c = document.getElementById('matfig'); if(!c) return;
-  var W = 760, H = 430;
+  var W = 760, H = 400;
   c.width = W*2; c.height = H*2;  // retina: double backing store, logical coords unchanged
   var ctx = c.getContext('2d');
   var ids = ['ma','mb','mc','md'];
@@ -1560,7 +1564,7 @@
       ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=2.4;
       ctx.beginPath(); ctx.moveTo(o[0],o[1]); ctx.lineTo(p[0],p[1]); ctx.stroke();
       ctx.beginPath(); ctx.arc(p[0],p[1],4,0,7); ctx.fill();
-      ctx.font='600 14px system-ui'; ctx.fillText(label, p[0]+8, p[1]-6);
+      ctx.font='600 15px system-ui'; ctx.fillText(label, p[0]+8, p[1]-6);
     }
     arrow(a,cc,'#6ee7c8','Ae1');
     arrow(b,d,'#8ab4ff','Ae2');
@@ -1572,7 +1576,7 @@
     ctx.fillStyle='#e8ecf3'; ctx.font='600 15px system-ui';
     ctx.fillText('singular values: σ1 = '+s1.toFixed(2)+'   σ2 = '+s2.toFixed(2)+
       (s2<0.02?'   (rank 1: ellipse collapsed)':''), 18, 28);
-    ctx.fillStyle='#9aa7ba'; ctx.font='13px system-ui';
+    ctx.fillStyle='#9aa7ba'; ctx.font='15px system-ui';
     ctx.fillText('grey: unit circle · amber: its image under A', 18, H-14);
   }
   ids.forEach(function(id){ document.getElementById(id).addEventListener('input',draw); });
@@ -1614,7 +1618,7 @@
   /* ---------- 1. Grid warp playground ---------- */
   (function(){
     var cv=$("gwCanvas"); if(!cv) return;
-    var W=760, H=440, ctx=sharpen(cv,W,H);
+    var W=760, H=400, ctx=sharpen(cv,W,H);
     var ids=["gwA","gwB","gwC","gwD"];
     function draw(){
       var v=ids.map(function(id){ return parseFloat($(id).value); });
@@ -1715,7 +1719,7 @@
   /* ---------- 2. Quadratic landscape explorer ---------- */
   (function(){
     var cv=$("qlCanvas"); if(!cv) return;
-    var W=760, H=440, ctx=sharpen(cv,W,H);
+    var W=760, H=400, ctx=sharpen(cv,W,H);
     var off=document.createElement("canvas"); off.width=190; off.height=110;
     var octx=off.getContext("2d");
     function colour(f){ // dark blue -> teal -> amber -> pink, brighter = higher
@@ -1824,7 +1828,7 @@
   /* ---------- 3. Translating bowl ---------- */
   (function(){
     var cv=$("tbCanvas"); if(!cv) return;
-    var W=760, H=440, ctx=sharpen(cv,W,H);
+    var W=760, H=400, ctx=sharpen(cv,W,H);
     var ox=W/2, oy=H/2, s=52, th=Math.PI/4, ct=Math.cos(th), st=Math.sin(th);
     function ellipse(cx,cy,level,style,dashed,width){
       // level = xᵀAx value; semi-axes sqrt(level/4), sqrt(level/2) along eigen-axes
@@ -1861,7 +1865,7 @@
       // arrow origin -> x*
       if(Math.hypot(xs,ys)>0.05) arrow(ctx,ox,oy,ox+s*xs,oy-s*ys,AMB,3);
       ctx.fillStyle=MUT; ctx.beginPath(); ctx.arc(ox,oy,4,0,7); ctx.fill();
-      label(ctx,"origin (old minimum)",ox-10,oy+22,MUT);
+      label(ctx,"origin (old minimum)",ox-14,oy+24,MUT,"right");
       // star at minimum
       var px=ox+s*xs, py=oy-s*ys;
       ctx.fillStyle=AMB; ctx.beginPath();
@@ -1871,7 +1875,7 @@
         k?ctx.lineTo(X,Y):ctx.moveTo(X,Y);
       }
       ctx.closePath(); ctx.fill();
-      label(ctx,"x* = ("+fmt(xs)+", "+fmt(ys)+")",px+(xs>=0?16:-150),py-14,AMB);
+      label(ctx,"x* = ("+fmt(xs)+", "+fmt(ys)+")",px+(xs>=0?18:-18),py-18,AMB,xs>=0?"left":"right");
       $("tbReadout").innerHTML=
         "b = ("+fmt(b1)+", "+fmt(b2)+"), c = "+fmt(c)+" &nbsp;·&nbsp; "+
         "minimum x* = −½A⁻¹b = ("+fmt(xs)+", "+fmt(ys)+") &nbsp;·&nbsp; "+
@@ -1925,7 +1929,7 @@
     }
     // auto-scale so the warped grid fits
     var ext=0.001;
-    [[4,4],[4,-4],[-4,4],[-4,-4],[1,0],[0,1]].forEach(function(pt){
+    [[2,2],[2,-2],[-2,2],[-2,-2],[1,0],[0,1]].forEach(function(pt){
       ext=Math.max(ext,Math.abs(a*pt[0]+b*pt[1]),Math.abs(c*pt[0]+d*pt[1]));
     });
     var ox=W/2,oy=H/2,s=Math.min(46,(Math.min(W,H)/2-24)/ext);
@@ -1933,15 +1937,15 @@
     ctx.save(); ctx.beginPath(); ctx.rect(6,6,W-12,H-12); ctx.clip();
     // faint original grid
     ctx.lineWidth=1; ctx.strokeStyle="rgba(154,167,186,.18)";
-    for(var g=-4;g<=4;g++){
-      ctx.beginPath(); ctx.moveTo(ox+s*g,oy-4*s); ctx.lineTo(ox+s*g,oy+4*s); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(ox-4*s,oy+s*g); ctx.lineTo(ox+4*s,oy+s*g); ctx.stroke();
+    for(var g=-2;g<=2;g++){
+      ctx.beginPath(); ctx.moveTo(ox+s*g,oy-2*s); ctx.lineTo(ox+s*g,oy+2*s); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox-2*s,oy+s*g); ctx.lineTo(ox+2*s,oy+s*g); ctx.stroke();
     }
     // warped grid (data blue)
-    for(var g2=-4;g2<=4;g2++){
+    for(var g2=-2;g2<=2;g2++){
       ctx.strokeStyle=(g2===0)?"#4a5f8a":"rgba(138,180,255,.45)";
       ctx.lineWidth=(g2===0)?2:1;
-      var p1=P(g2,-4),p2=P(g2,4),p3=P(-4,g2),p4=P(4,g2);
+      var p1=P(g2,-2),p2=P(g2,2),p3=P(-2,g2),p4=P(2,g2);
       ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(p3[0],p3[1]); ctx.lineTo(p4[0],p4[1]); ctx.stroke();
     }
@@ -1972,10 +1976,10 @@
           if(n<1e-9) return; vx/=n; vy/=n;
           ctx.strokeStyle=cols[i]; ctx.lineWidth=2.5; ctx.setLineDash([8,6]);
           ctx.beginPath();
-          ctx.moveTo(ox-s*3.2*vx,oy+s*3.2*vy);
-          ctx.lineTo(ox+s*3.2*vx,oy-s*3.2*vy);
+          ctx.moveTo(ox-s*2.6*vx,oy+s*2.6*vy);
+          ctx.lineTo(ox+s*2.6*vx,oy-s*2.6*vy);
           ctx.stroke(); ctx.setLineDash([]);
-          label("λ = "+fmt(e.value),ox+s*2.1*vx-vy*40,oy-s*2.1*vy-vx*40,cols[i],"center");
+          label("λ = "+fmt(e.value),ox+s*2.9*vx-vy*56,oy-s*2.9*vy-vx*56,cols[i],"center");
         });
         eigText="eigenvalues λ = "+vals.map(fmt).join(", ");
       }
@@ -2005,8 +2009,8 @@
     arrow(ox,oy,e1[0],e1[1],AMB);
     arrow(ox,oy,e2[0],e2[1],TEAL);
     var eL=Math.hypot(a,c)||1,nL=Math.hypot(b,d)||1;
-    label("Aî · col 1",e1[0]+(a/eL)*14+(c/eL)*18,e1[1]-(c/eL)*14+(a/eL)*18,AMB);
-    label("Aĵ · col 2",e2[0]+(b/nL)*14-(d/nL)*22,e2[1]-(d/nL)*14-(b/nL)*22,TEAL);
+    label("Aî · col 1",e1[0]+(a/eL)*16+(c/eL)*30,e1[1]-(c/eL)*16+(a/eL)*30,AMB);
+    label("Aĵ · col 2",e2[0]+(b/nL)*16-(d/nL)*34,e2[1]-(d/nL)*16-(b/nL)*34,TEAL);
     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(ox,oy,4,0,7); ctx.fill();
     ctx.restore();
     $("amxReadout").innerHTML=readout;
