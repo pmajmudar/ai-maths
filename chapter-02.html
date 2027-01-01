@@ -1956,7 +1956,7 @@
     ctx.closePath(); ctx.fillStyle="rgba(110,231,200,.16)"; ctx.fill();
     ctx.strokeStyle=TEAL; ctx.lineWidth=2; ctx.stroke();
 
-    var readout;
+    var readout, eigDirs=[];
     if(typeof window.math==="undefined"||!window.math.eigs){
       readout="The any-matrix explorer needs the math.js library (assets/math.js), which did not load — "+
         "this happens in some file previews. Open the page on the live site to use it.";
@@ -1979,7 +1979,7 @@
           ctx.moveTo(ox-s*2.6*vx,oy+s*2.6*vy);
           ctx.lineTo(ox+s*2.6*vx,oy-s*2.6*vy);
           ctx.stroke(); ctx.setLineDash([]);
-          label("λ = "+fmt(e.value),ox+s*2.9*vx-vy*56,oy-s*2.9*vy-vx*56,cols[i],"center");
+          eigDirs.push({vx:vx,vy:vy,value:e.value,color:cols[i]});
         });
         eigText="eigenvalues λ = "+vals.map(fmt).join(", ");
       }
@@ -2008,9 +2008,55 @@
     var e1=P(1,0),e2=P(0,1);
     arrow(ox,oy,e1[0],e1[1],AMB);
     arrow(ox,oy,e2[0],e2[1],TEAL);
-    var eL=Math.hypot(a,c)||1,nL=Math.hypot(b,d)||1;
-    label("Aî · col 1",e1[0]+(a/eL)*16+(c/eL)*30,e1[1]-(c/eL)*16+(a/eL)*30,AMB);
-    label("Aĵ · col 2",e2[0]+(b/nL)*16-(d/nL)*34,e2[1]-(d/nL)*16-(b/nL)*34,TEAL);
+    // Collision-aware labels: λ mid-direction, offset perpendicular;
+    // column labels beyond the arrow tips. Each label tries both sides
+    // (and, for λ, both ends of the eigen-line) and keeps the candidate
+    // farthest from labels already placed, arrow tips and the origin.
+    var placed=[], obstacles=[[ox,oy],e1,e2];
+    function place(text,cands,color){
+      ctx.font="700 16px system-ui";
+      var w=ctx.measureText(text).width, best=null, bestScore=-1e18;
+      cands.forEach(function(cd){
+        var cx=Math.max(w/2+8,Math.min(W-w/2-8,cd[0]));
+        var cy=Math.max(20,Math.min(H-10,cd[1]));
+        var score=0;
+        placed.forEach(function(pl){
+          var dx=Math.abs(cx-pl[0])-(w+pl[2])/2, dy=Math.abs(cy-pl[1])-20;
+          score+=Math.min(dx,dy)*4; // negative when boxes overlap
+        });
+        obstacles.forEach(function(ob){
+          score+=Math.min(90,Math.hypot(cx-ob[0],cy-ob[1]));
+        });
+        if(score>bestScore){bestScore=score;best=[cx,cy];}
+      });
+      label(text,best[0],best[1],color,"center");
+      placed.push([best[0],best[1],w]);
+    }
+    eigDirs.forEach(function(ed){
+      var cands=[];
+      [1,-1].forEach(function(sgn){
+        [1,-1].forEach(function(side){
+          // mid-arrow: 1.35 units along the eigen-direction (at least 72px,
+          // so labels clear the origin when the grid auto-scales down),
+          // 26px to one side
+          var along=Math.max(s*1.35,72);
+          cands.push([ox+sgn*along*ed.vx+side*ed.vy*26,
+                      oy-sgn*along*ed.vy+side*ed.vx*26]);
+        });
+      });
+      place("λ = "+fmt(ed.value),cands,ed.color);
+    });
+    [[e1,a,c,"Aî · col 1",AMB],[e2,b,d,"Aĵ · col 2",TEAL]].forEach(function(col){
+      var tip=col[0], len=Math.hypot(col[1],col[2])||1;
+      var ux=col[1]/len, uy=-col[2]/len; // display-space unit vector
+      var cands=[];
+      [22,40].forEach(function(along){
+        [1,-1].forEach(function(side){
+          cands.push([tip[0]+ux*along-uy*side*22, tip[1]+uy*along+ux*side*22]);
+        });
+      });
+      place(col[3],cands,col[4]);
+    });
     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(ox,oy,4,0,7); ctx.fill();
     ctx.restore();
     $("amxReadout").innerHTML=readout;

@@ -748,17 +748,17 @@ figure .grid{max-width:100%}
     <div class="grid" style="margin-top:14px">
       <div class="controls">
         <label>κ · condition number <output id="rKOut"></output>
-          <input type="range" id="rK" min="1" max="100" step="1" value="40"></label>
+          <input type="range" id="rK" min="1" max="100" step="1" value="60"></label>
         <label>η · SGD / momentum <output id="rEtaOut"></output>
           <input type="range" id="rEta" min="0.005" max="0.1" step="0.005" value="0.03"></label>
         <label>η · Adam <output id="rAdamOut"></output>
-          <input type="range" id="rAdam" min="0.01" max="0.3" step="0.01" value="0.08"></label>
+          <input type="range" id="rAdam" min="0.01" max="0.3" step="0.01" value="0.06"></label>
       </div>
       <div class="controls">
         <div><button id="rPlay">▶ Play race</button></div>
         <p class="note">Three trajectories on the same valley, 80 steps each:
         <b style="color:#ffb454">SGD</b>, <b style="color:#6ee7c8">momentum
-        (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">\beta=0.9</annotation></semantics></math></span>)</b>, <b style="color:#ff8ab0">Adam</b>. Raise <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span>
+        (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">\beta=0.7</annotation></semantics></math></span>)</b>, <b style="color:#ff8ab0">Adam</b>. Raise <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span>
         and watch plain SGD stall while the other two keep moving — for different
         reasons: momentum averages over time, Adam rescales over coordinates.</p>
       </div>
@@ -1159,7 +1159,11 @@ function retina(c){
     document.getElementById('betaOut').textContent=beta.toFixed(2);
     x.clearRect(0,0,W,H);x.save();x.beginPath();x.rect(4,4,W-8,H-8);x.clip();
     x.strokeStyle='rgba(138,180,255,.35)';x.lineWidth=1;
-    [0.02,0.08,0.2,0.45,0.9,1.6].forEach(function(lv){
+    // Contour levels are fractions of f at the start (-1.6, 0.45), so the
+    // outermost contour passes through the start point for every kappa.
+    const f0=0.5*1.6*1.6+0.5*k*0.45*0.45;
+    [0.004,0.015,0.04,0.1,0.25,0.55,1].forEach(function(fr){
+      const lv=fr*f0;
       x.beginPath();
       x.ellipse(X(0),Y(0),Math.sqrt(2*lv)*210,Math.sqrt(2*lv/k)*210,0,0,2*Math.PI);
       x.stroke();
@@ -1221,7 +1225,11 @@ function retina(c){
     document.getElementById('rAdamOut').textContent=aeta.toFixed(2);
     x.clearRect(0,0,W,H);x.save();x.beginPath();x.rect(4,4,W-8,H-8);x.clip();
     x.strokeStyle='rgba(138,180,255,.35)';x.lineWidth=1;
-    [0.02,0.08,0.2,0.45,0.9,1.6].forEach(function(lv){
+    // Levels as fractions of f at the shared start, so every trajectory
+    // begins on the outermost contour and stays inside it.
+    const f0=0.5*1.6*1.6+0.5*k*0.45*0.45;
+    [0.004,0.015,0.04,0.1,0.25,0.55,1].forEach(function(fr){
+      const lv=fr*f0;
       x.beginPath();
       x.ellipse(X(0),Y(0),Math.sqrt(2*lv)*195,Math.sqrt(2*lv/k)*195,0,0,2*Math.PI);
       x.stroke();
@@ -1250,7 +1258,7 @@ function retina(c){
       step:function(p,st,t,k,eta){return [p[0]-eta*p[0], p[1]-eta*k*p[1]];}},'#ffb454');
     trace({init:function(){return{v:[0,0]};},
       step:function(p,st,t,k,eta){
-        st.v=[0.9*st.v[0]-eta*p[0], 0.9*st.v[1]-eta*k*p[1]];
+        st.v=[0.7*st.v[0]-eta*p[0], 0.7*st.v[1]-eta*k*p[1]];
         return [p[0]+st.v[0], p[1]+st.v[1]];}},'#6ee7c8');
     trace({init:function(){return{m:[0,0],v:[0,0]};},
       step:function(p,st,t,k,eta,aeta){
@@ -1267,14 +1275,14 @@ function retina(c){
     x.restore();
     // legend inside the plot, top-right clear of the contours
     x.fillStyle='rgba(11,14,19,.82)';x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=1;
-    x.beginPath();x.rect(W-188,14,174,74);x.fill();x.stroke();
+    x.beginPath();x.rect(W-212,14,198,74);x.fill();x.stroke();
     x.font='600 15px system-ui';x.textBaseline='middle';
-    [['#ffb454','SGD'],['#6ee7c8','momentum β=0.9'],['#ff8ab0','Adam']].forEach(function(row,i){
+    [['#ffb454','SGD'],['#6ee7c8','momentum β=0.7'],['#ff8ab0','Adam']].forEach(function(row,i){
       const ly=32+i*22;
       x.strokeStyle=row[0];x.lineWidth=3;x.beginPath();
-      x.moveTo(W-174,ly);x.lineTo(W-146,ly);x.stroke();
-      x.fillStyle=row[0];x.beginPath();x.arc(W-160,ly,3.5,0,2*Math.PI);x.fill();
-      x.fillStyle='#e8ecf3';x.fillText(row[1],W-138,ly);
+      x.moveTo(W-198,ly);x.lineTo(W-170,ly);x.stroke();
+      x.fillStyle=row[0];x.beginPath();x.arc(W-184,ly,3.5,0,2*Math.PI);x.fill();
+      x.fillStyle='#e8ecf3';x.fillText(row[1],W-162,ly);
     });
     x.textBaseline='alphabetic';
   }
