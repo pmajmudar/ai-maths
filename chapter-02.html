@@ -201,6 +201,17 @@
   @media (max-width:700px){.eq-grid{gap:14px 6px}}
 </style>
 <style>
+  /* Any-matrix explorer (math.js pilot) */
+  .amx-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;
+    font:500 14px system-ui;color:var(--muted);margin-top:12px}
+  .amx-controls label{display:grid;gap:5px}
+  .amx-controls input[type=number]{min-height:44px;padding:8px 10px;font:600 16px system-ui;
+    color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;width:100%;box-sizing:border-box}
+  .amx .ix-presets button{min-height:44px;padding:10px 14px;font-size:14px}
+  @media (max-width:700px){.amx-controls{grid-template-columns:1fr 1fr}}
+</style>
+
+<style>
   .defpanels .op{align-self:center;font:600 22px system-ui;color:#9aa3b2}
   .panel-note{text-align:center;font:500 15px system-ui;line-height:1.55;margin-top:8px}
 </style>
@@ -352,6 +363,31 @@
     Dashed lines: eigen-directions, when they are real. Try this: drive the determinant
     to zero — for example set the second row equal to the first — and watch the whole
     plane flatten onto a line. Then try the rotation preset: no real eigen-direction survives for this angle, because every vector turns. (Exceptions: rotation by 0° or 180°, where directions are preserved or flipped.)</figcaption>
+  </figure>
+
+
+  <figure class="amx">
+    <canvas id="amxCanvas" width="760" height="440" aria-label="Any-matrix explorer: warped grid for the matrix you type"></canvas>
+    <div class="amx-controls">
+      <label>a₁₁ (top-left) <input type="number" id="amxA" step="0.1" value="3" aria-label="Matrix entry a11, top left"></label>
+      <label>a₁₂ (top-right) <input type="number" id="amxB" step="0.1" value="1" aria-label="Matrix entry a12, top right"></label>
+      <label>a₂₁ (bottom-left) <input type="number" id="amxC" step="0.1" value="1" aria-label="Matrix entry a21, bottom left"></label>
+      <label>a₂₂ (bottom-right) <input type="number" id="amxD" step="0.1" value="3" aria-label="Matrix entry a22, bottom right"></label>
+    </div>
+    <div class="ix-presets">
+      <button type="button" class="ghost" data-amx="3,1,1,3">Running example</button>
+      <button type="button" class="ghost" data-amx="0.866,-0.5,0.5,0.866">Rotation 30°</button>
+      <button type="button" class="ghost" data-amx="1,1.5,0,1">Shear</button>
+      <button type="button" class="ghost" data-amx="1,2,2,4">Singular</button>
+      <button type="button" class="ghost" data-amx="1,0,0,-1">Saddle</button>
+    </div>
+    <div class="ix-readout" id="amxReadout" aria-live="polite"></div>
+    <figcaption><b>Figure — any-matrix explorer.</b> Type any 2×2 matrix and read off its
+    eigenvalues, determinant, trace, rank, condition number and quadratic-form class.
+    Blue grid: the plane after the map. Amber and teal dashed lines: real eigen-directions,
+    when they exist. Notice the singular preset: rank drops to 1, κ blows up, and the grid
+    collapses onto a line. Try this: start from the rotation preset and change one entry at
+    a time until real eigenvalues appear — that is the moment a direction stops turning.</figcaption>
   </figure>
 
   <p>One fact makes matrices readable. Apply <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> to a basis vector and you get a
@@ -1808,6 +1844,145 @@
     ["tbB1","tbB2","tbC"].forEach(function(id){ $(id).addEventListener("input",draw); });
     draw();
   })();
+})();
+</script>
+<script src="assets/math.js"></script>
+<script>
+(function(){
+  "use strict";
+  var INK="#e8ecf3",MUT="#9aa7ba",AMB="#ffb454",TEAL="#6ee7c8",BLUE="#8ab4ff",LINE="#2a3345";
+  function $(id){return document.getElementById(id);}
+  var cv=$("amxCanvas"); if(!cv) return;
+  var W=760,H=440; cv.width=W*2; cv.height=H*2;
+  var ctx=cv.getContext("2d");
+  var ids=["amxA","amxB","amxC","amxD"];
+  function fmt(x){ if(!isFinite(x)) return "∞"; var v=Math.round(x*100)/100; return (v===0?0:v).toFixed(2); }
+  function label(text,x,y,color,align){
+    ctx.font="700 16px system-ui"; ctx.textAlign=align||"left";
+    ctx.lineJoin="round"; ctx.lineWidth=5; ctx.strokeStyle="rgba(11,14,19,.88)";
+    ctx.strokeText(text,x,y); ctx.fillStyle=color||INK; ctx.fillText(text,x,y); ctx.textAlign="left";
+  }
+  function arrow(x1,y1,x2,y2,color){
+    var ang=Math.atan2(y2-y1,x2-x1);
+    ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-11*Math.cos(ang-0.42),y2-11*Math.sin(ang-0.42));
+    ctx.lineTo(x2-11*Math.cos(ang+0.42),y2-11*Math.sin(ang+0.42));
+    ctx.closePath(); ctx.fill();
+  }
+  function classify(l1,l2){
+    var tol=1e-9, pos=l1>tol&&l2>tol, neg=l1<-tol&&l2<-tol;
+    if(pos) return "positive definite (PD)";
+    if(neg) return "negative definite (ND)";
+    if(l1>=-tol&&l2>=-tol) return "positive semidefinite (PSD)";
+    if(l1<=tol&&l2<=tol) return "negative semidefinite (NSD)";
+    return "indefinite";
+  }
+  function draw(){
+    var v=ids.map(function(id){ return parseFloat($(id).value); });
+    var a=v[0],b=v[1],c=v[2],d=v[3];
+    ctx.setTransform(2,0,0,2,0,0); ctx.clearRect(0,0,W,H);
+    if(v.some(function(x){return !isFinite(x);})){
+      $("amxReadout").textContent="Enter a number in all four entries.";
+      return;
+    }
+    // auto-scale so the warped grid fits
+    var ext=0.001;
+    [[4,4],[4,-4],[-4,4],[-4,-4],[1,0],[0,1]].forEach(function(pt){
+      ext=Math.max(ext,Math.abs(a*pt[0]+b*pt[1]),Math.abs(c*pt[0]+d*pt[1]));
+    });
+    var ox=W/2,oy=H/2,s=Math.min(46,(Math.min(W,H)/2-24)/ext);
+    function P(x,y){ return [ox+s*(a*x+b*y),oy-s*(c*x+d*y)]; }
+    ctx.save(); ctx.beginPath(); ctx.rect(6,6,W-12,H-12); ctx.clip();
+    // faint original grid
+    ctx.lineWidth=1; ctx.strokeStyle="rgba(154,167,186,.18)";
+    for(var g=-4;g<=4;g++){
+      ctx.beginPath(); ctx.moveTo(ox+s*g,oy-4*s); ctx.lineTo(ox+s*g,oy+4*s); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox-4*s,oy+s*g); ctx.lineTo(ox+4*s,oy+s*g); ctx.stroke();
+    }
+    // warped grid (data blue)
+    for(var g2=-4;g2<=4;g2++){
+      ctx.strokeStyle=(g2===0)?"#4a5f8a":"rgba(138,180,255,.45)";
+      ctx.lineWidth=(g2===0)?2:1;
+      var p1=P(g2,-4),p2=P(g2,4),p3=P(-4,g2),p4=P(4,g2);
+      ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(p3[0],p3[1]); ctx.lineTo(p4[0],p4[1]); ctx.stroke();
+    }
+    // unit square image
+    var q=[P(0,0),P(1,0),P(1,1),P(0,1)];
+    ctx.beginPath();
+    q.forEach(function(pt,i){ i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]); });
+    ctx.closePath(); ctx.fillStyle="rgba(110,231,200,.16)"; ctx.fill();
+    ctx.strokeStyle=TEAL; ctx.lineWidth=2; ctx.stroke();
+
+    var readout;
+    if(typeof window.math==="undefined"||!window.math.eigs){
+      readout="The any-matrix explorer needs the math.js library (assets/math.js), which did not load — "+
+        "this happens in some file previews. Open the page on the live site to use it.";
+    } else {
+      var A=[[a,b],[c,d]];
+      var eig=window.math.eigs(A);
+      var vals=eig.eigenvectors.map(function(e){return e.value;});
+      var complex=vals.some(function(x){return typeof x==="object"&&Math.abs(x.im)>1e-9;});
+      var eigText;
+      if(complex){
+        var re=vals[0].re, im=Math.abs(vals[0].im);
+        eigText="eigenvalues λ = "+fmt(re)+" ± "+fmt(im)+"i (complex — no real eigen-directions)";
+      } else {
+        var cols=[AMB,TEAL];
+        eig.eigenvectors.forEach(function(e,i){
+          var vx=e.vector[0],vy=e.vector[1],n=Math.hypot(vx,vy);
+          if(n<1e-9) return; vx/=n; vy/=n;
+          ctx.strokeStyle=cols[i]; ctx.lineWidth=2.5; ctx.setLineDash([8,6]);
+          ctx.beginPath();
+          ctx.moveTo(ox-s*3.2*vx,oy+s*3.2*vy);
+          ctx.lineTo(ox+s*3.2*vx,oy-s*3.2*vy);
+          ctx.stroke(); ctx.setLineDash([]);
+          label("λ = "+fmt(e.value),ox+s*3.2*vx+vy*22,oy-s*3.2*vy+vx*22,cols[i],"center");
+        });
+        eigText="eigenvalues λ = "+vals.map(fmt).join(", ");
+      }
+      var det=window.math.det(A), tr=window.math.trace(A);
+      // singular values from eigenvalues of A^T A
+      var AtA=[[a*a+c*c,a*b+c*d],[a*b+c*d,b*b+d*d]];
+      var sv=window.math.eigs(AtA).eigenvectors.map(function(e){
+        return Math.sqrt(Math.max(0,typeof e.value==="object"?e.value.re:e.value));
+      }).sort(function(x,y){return y-x;});
+      var tol=1e-9*Math.max(1,sv[0]);
+      var rank=sv.filter(function(x){return x>tol;}).length;
+      var kappa=sv[1]>tol?sv[0]/sv[1]:Infinity;
+      // quadratic-form class from symmetric part S=(A+A^T)/2
+      var S=[[a,(b+c)/2],[(b+c)/2,d]];
+      var sl=window.math.eigs(S).eigenvectors.map(function(e){
+        return typeof e.value==="object"?e.value.re:e.value;
+      });
+      readout="A = [["+fmt(a)+", "+fmt(b)+"], ["+fmt(c)+", "+fmt(d)+"]] &nbsp;·&nbsp; "+eigText+
+        " &nbsp;·&nbsp; det = "+fmt(det)+" &nbsp;·&nbsp; trace = "+fmt(tr)+
+        " &nbsp;·&nbsp; rank = "+rank+" &nbsp;·&nbsp; κ = "+fmt(kappa)+
+        " (σ = "+fmt(sv[0])+", "+fmt(sv[1])+")"+
+        " &nbsp;·&nbsp; quadratic form xᵀAx: "+classify(sl[0],sl[1])+
+        " (classified by the symmetric part (A+Aᵀ)/2)";
+    }
+    // columns as landing arrows (parameters amber / teal pair partner)
+    var e1=P(1,0),e2=P(0,1);
+    arrow(ox,oy,e1[0],e1[1],AMB);
+    arrow(ox,oy,e2[0],e2[1],TEAL);
+    label("Aî · col 1",e1[0]+12,e1[1]-12,AMB);
+    label("Aĵ · col 2",e2[0]+12,e2[1]+20,TEAL);
+    ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(ox,oy,4,0,7); ctx.fill();
+    ctx.restore();
+    $("amxReadout").innerHTML=readout;
+  }
+  ids.forEach(function(id){ $(id).addEventListener("input",draw); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-amx]"),function(btn){
+    btn.addEventListener("click",function(){
+      var v=btn.getAttribute("data-amx").split(",");
+      ids.forEach(function(id,i){ $(id).value=v[i]; });
+      draw();
+    });
+  });
+  draw();
 })();
 </script>
 </body>
